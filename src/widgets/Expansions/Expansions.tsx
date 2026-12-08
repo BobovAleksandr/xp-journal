@@ -14,6 +14,7 @@ const Expansions = ({ expansions }: ExpansionsProps) => {
         {expansions.map((exp) => (
           <li key={exp.id}>
             <GameCard
+              gameId={exp.id}
               name={exp.name}
               slug={exp.slug}
               cover={exp.cover.imageId}

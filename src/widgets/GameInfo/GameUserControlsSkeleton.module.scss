@@ -1,0 +1,31 @@
+@use '@/app/styles/mixins' as *;
+
+// Размеры повторяют настоящие элементы: звезда 32px + отступы 3px/4px, кнопки высотой в контрол
+.stars {
+  display: flex;
+}
+
+.star {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin: 3px var(--space-xs);
+  border-radius: 50%;
+  @include loading-skeleton;
+}
+
+.button,
+.select {
+  display: block;
+  height: var(--control-height);
+  border-radius: var(--border-radius-s);
+  @include loading-skeleton;
+}
+
+.button {
+  width: 13.5rem;
+}
+
+.select {
+  width: 11rem;
+}

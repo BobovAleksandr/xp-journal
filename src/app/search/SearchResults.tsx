@@ -87,6 +87,7 @@ const SearchResults = ({
         {games.map((game) => (
           <li key={game.id} className={styles.item}>
             <GameCard
+              gameId={game.id}
               slug={game.slug}
               cover={game.cover?.imageId}
               name={game.name}

@@ -11,7 +11,9 @@ const HeaderUserSkeleton = () => {
       tabIndex={-1}
     >
       <span className={styles.avatar} />
-      <span className={styles.name} />
+      <span className={styles.name_slot}>
+        <span className={styles.name} />
+      </span>
     </Button>
   );
 };

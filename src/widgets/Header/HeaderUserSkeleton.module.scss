@@ -12,6 +12,13 @@
   @include loading-skeleton;
 }
 
+// Та же ширина, что у имени в ProfileButton
+.name_slot {
+  display: flex;
+  align-items: center;
+  width: 8rem;
+}
+
 .name {
   width: 80px;
   height: var(--font-size-m);

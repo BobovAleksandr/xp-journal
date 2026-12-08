@@ -4,6 +4,7 @@ import cn from "classnames";
 import Logo from "@/shared/components/Logo/Logo";
 import { memo, Suspense } from "react";
 import GamesFilter from "@/features/GamesFilter/ui/GamesFilter/GamesFilter";
+import GamesFilterSkeleton from "@/features/GamesFilter/ui/GamesFilter/GamesFilterSkeleton";
 import HeaderUser from "./HeaderUser";
 import HeaderUserSkeleton from "./HeaderUserSkeleton";
 
@@ -18,7 +19,7 @@ const Header = ({ className }: HeaderProps) => {
         <Logo />
         <div className={styles.filters}>
           <SearchInput />
-          <Suspense fallback={null}>
+          <Suspense fallback={<GamesFilterSkeleton />}>
             <GamesFilter />
           </Suspense>
           <Suspense fallback={<HeaderUserSkeleton />}>

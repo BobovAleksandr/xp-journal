@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { setCachedUserGame } from "@/entities/game/model/userGameCache";
 import styles from "./GamesList.module.scss";
 import cn from "classnames";
 import GameCard from "@/entities/game/ui/GameCard/GameCard";
@@ -20,6 +21,19 @@ type TTabKey = "all" | TUserGameStatusKey;
 
 const GamesList = ({ className, games }: GamesListProps) => {
   const [activeTab, setActiveTab] = useState<TTabKey>("all");
+
+  // Статусы и оценки уже есть в списке — кладём в клиентский кэш, чтобы страница игры
+  // показала их сразу, без скелетона
+  useEffect(() => {
+    games.forEach((game) =>
+      setCachedUserGame(game.id, {
+        loggedIn: true,
+        inCollection: true,
+        status: game.status,
+        rating: game.rating,
+      })
+    );
+  }, [games]);
 
   const counts = games.reduce(
     (acc, game) => {
@@ -88,6 +102,7 @@ const GamesList = ({ className, games }: GamesListProps) => {
             {visibleGames.map((game) => (
               <li key={game.id}>
                 <GameCard
+                  gameId={game.id}
                   slug={game.slug}
                   cover={game.cover?.imageId}
                   name={game.name}

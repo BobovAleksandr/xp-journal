@@ -30,6 +30,7 @@ export default async function SeriesPage({ params, searchParams }: GamePageProps
           {collection.games.map((game) => (
             <li key={game.id}>
               <GameCard
+                gameId={game.id}
                 name={game.name}
                 slug={game.slug}
                 cover={game.cover?.imageId}

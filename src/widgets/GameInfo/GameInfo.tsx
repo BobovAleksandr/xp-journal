@@ -13,6 +13,7 @@ import {
 import GameSiteLinks from "../GameSiteLinks/GameSiteLinks";
 import { Suspense } from "react";
 import GameUserControls from "./GameUserControls";
+import GameUserControlsFallback from "./GameUserControlsFallback";
 import { P } from "@/shared/components/Typography/Typography";
 
 type GameInfoProps = {
@@ -64,7 +65,9 @@ const GameInfo = ({
         />
         {summary && <P className={styles.game_summary}>{summary}</P>}
         <div className={styles.game_interactives}>
-          <Suspense fallback={<div className={styles.controls_placeholder} />}>
+          <Suspense
+            fallback={<GameUserControlsFallback id={id} isReleased={isReleased} />}
+          >
             <GameUserControls id={id} isReleased={isReleased} />
           </Suspense>
           {websites && websites.length > 0 && (

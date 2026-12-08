@@ -34,7 +34,7 @@ const ProfileButton = ({
       ) : (
         <AvatarPlaceholder width={24} height={24} />
       )}
-      {name}
+      <span className={styles.profile_button__name}>{name}</span>
     </Button>
   );
 };

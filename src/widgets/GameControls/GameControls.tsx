@@ -5,7 +5,8 @@ import cn from "classnames";
 import { TUserGameStatusKey } from "@/entities/game/model/constants";
 import StatusSelect from "@/entities/game/ui/StatusSelect/StatusSelect";
 import GameInCollectionControls from "@/entities/game/ui/GameInCollectionControls/GameInCollectionControls";
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
+import { setCachedUserGame } from "@/entities/game/model/userGameCache";
 import { addUserGame } from "@/shared/api/toDb/addUserGame";
 import deleteUserGame from "@/shared/api/toDb/deleteUserGame";
 import { updateUserGame } from "@/shared/api/toDb/updateUserGame";
@@ -45,6 +46,17 @@ const GameControls = ({
   };
 
   const [gameState, dispatch] = useReducer(gameReducer, initialGameState);
+
+  // Запоминаем актуальное состояние: при следующем заходе на страницу игры оно покажется сразу
+  useEffect(() => {
+    if (gameId === undefined) return;
+    setCachedUserGame(gameId, {
+      loggedIn: true,
+      inCollection: gameState.inCollection,
+      status: gameState.status,
+      rating: gameState.rating,
+    });
+  }, [gameId, gameState.inCollection, gameState.status, gameState.rating]);
 
   const addedInCollection = isReleased && gameState.inCollection;
 
