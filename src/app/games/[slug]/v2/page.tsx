@@ -8,6 +8,11 @@ import { notFound } from "next/navigation";
 import Screenshots from "@/widgets/Screenshots/Screenshots";
 import Videos from "@/widgets/Videos/Videos";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 // Экспериментальная версия страницы игры (/games/<slug>/v2). Старая страница не затронута.
 type GamePageProps = {
   params: Promise<{ slug: string }>;

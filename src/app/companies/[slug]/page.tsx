@@ -12,6 +12,11 @@ import { COMPANY_STATUSES } from "@/entities/company/types";
 import Fact from "@/entities/game/ui/Fact/Fact";
 import { PUBLIC_ROUTES } from "@/app/constants";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 countries.registerLocale(ru);
 
 type CompanyPageProps = {

@@ -1,11 +1,14 @@
-"use server";
-
 import styles from "./page.module.scss";
 import getGamesByCollection from "@/shared/api/toIgdb/getGamesByCollection";
 import PageSection from "@/shared/components/PageSection/PageSection";
 import { H1 } from "@/shared/components/Typography/Typography";
 import GameCard from "@/entities/game/ui/GameCard/GameCard";
 import { notFound } from "next/navigation";
+
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
 
 type GamePageProps = {
   params: Promise<{ slug: string }>;
