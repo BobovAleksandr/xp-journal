@@ -10,8 +10,14 @@ import inProgressIcon from "@/shared/assets/pause.svg";
 import completedIcon from "@/shared/assets/check-shape.svg";
 import platinumIcon from "@/shared/assets/medal.svg";
 import toPlayIcon from "@/shared/assets/bookmark.svg";
+import { USER_STATUS_KEYS, type TUserGameStatusKey } from "./filterOptions";
 
-export const USER_GAME_STATUSES = {
+export * from "./filterOptions";
+
+export const USER_GAME_STATUSES: Record<
+  TUserGameStatusKey,
+  { value: string; icon: typeof toPlayIcon }
+> = {
   toPlay: {
     value: 'Хочу пройти',
     icon: toPlayIcon,
@@ -32,37 +38,17 @@ export const USER_GAME_STATUSES = {
     value: 'Не закончена',
     icon: inProgressIcon,
   },
-} as const;
+};
 
 export const BEFORE_RELEASE_STATUSES: TUserGameStatusKey[] = [
   "notCompleted",
   "toPlay",
 ];
 
-export const STATUS_KEYS = Object.keys(USER_GAME_STATUSES) as TUserGameStatusKey[];
+export const STATUS_KEYS: TUserGameStatusKey[] = [...USER_STATUS_KEYS];
 
-export type TUserGameStatusKey = keyof typeof USER_GAME_STATUSES
 
 export type TUserGameStatusValue = typeof USER_GAME_STATUSES[TUserGameStatusKey]
-
-export const GAME_TYPE = {
-  "0": "Основная игра",
-  "1": "DLC",
-  "2": "Дополнение",
-  "3": "Сборник",
-  "4": "Отдельное дополнение",
-  "5": "Мод",
-  "6": "Эпизод",
-  "7": "Сезон",
-  "8": "Ремейк",
-  "11": "Порт",
-  "12": "Форк",
-  "14": "Обновление",
-} as const;
-
-export const GAME_TYPE_KEYS = Object.keys(GAME_TYPE) as TGameType[];
-
-export type TGameType = keyof typeof GAME_TYPE;
 
 export const WEBSITE_TYPE = {
   "1": { title: "Официальный сайт", icon: WebIcon },
@@ -75,10 +61,6 @@ export const WEBSITE_TYPE = {
 } as const;
 
 export type TWebsiteType = keyof typeof WEBSITE_TYPE;
-
-// Максимально возможный рейтинг для игр 
-// Влияет на количество отображаемых звзд на странице игры
-export const MAXIMUM_GAME_RATING = 10;
 
 // Отображаем не все статусы
 export const GAME_STATUS = {

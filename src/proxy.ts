@@ -36,8 +36,8 @@ export default function proxy(req: NextRequest) {
     return response;
   }
 
-  // Если параметры не менялись, сохраняем в куки только если их не было
-  if (!hasFiltersCookie) {
+  // Параметры уже в URL: обновляем куки, если их не было или фильтр изменился
+  if (req.cookies.get('filters')?.value !== urlSearch) {
     const response = NextResponse.next();
     response.cookies.set('filters', urlSearch, {
       secure: process.env.NODE_ENV === "production",

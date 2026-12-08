@@ -13,7 +13,11 @@ type ButtonProps = {
   as?: "button" | "internalLink" | "externalLink";
   icon?: ComponentType<SVGProps<SVGSVGElement>>;
   href?: string;
-} & Omit<HTMLAttributes<HTMLButtonElement | HTMLAnchorElement>, "href">;
+  // Показывает лоадер вместо содержимого и блокирует кнопку; размер и цвета не меняются
+  loading?: boolean;
+} & Omit<HTMLAttributes<HTMLButtonElement | HTMLAnchorElement>, "href"> & {
+  disabled?: boolean;
+};
 
 const Button = ({
   children,
@@ -23,11 +27,19 @@ const Button = ({
   as = "button",
   href,
   type = "button",
+  loading = false,
+  disabled,
   ...rest
 }: ButtonProps) => {
   const Icon = icon;
 
-  const buttonClassName = cn(styles.button, styles[variant], className);
+  const buttonClassName = cn(
+    styles.button,
+    styles[variant],
+    loading && styles.loading,
+    className
+  );
+  const spinner = loading ? <span className={styles.spinner} aria-hidden /> : null;
   const buttonIcon = Icon ? (
     <Icon width="1em" height="1em" className={styles.icon} />
   ) : null;
@@ -37,6 +49,7 @@ const Button = ({
       <Link href={href ?? ""} className={buttonClassName} {...rest}>
         {buttonIcon}
         {children}
+        {spinner}
       </Link>
     );
   }
@@ -52,14 +65,22 @@ const Button = ({
       >
         {buttonIcon}
         {children}
+        {spinner}
       </a>
     );
   }
 
   return (
-    <button className={buttonClassName} type={type} {...rest}>
+    <button
+      className={buttonClassName}
+      type={type}
+      disabled={loading || disabled}
+      aria-busy={loading || undefined}
+      {...rest}
+    >
       {buttonIcon}
       {children}
+      {spinner}
     </button>
   );
 };

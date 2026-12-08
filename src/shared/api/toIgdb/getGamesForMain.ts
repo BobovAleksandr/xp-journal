@@ -1,12 +1,13 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { BASE_URL, ENDPOINTS } from "@/app/constants";
 import { getIgdbHeaders } from "./igdb";
-import { TGameType } from "@/entities/game/model/constants";
+import { buildIgdbWhere } from "@/features/GamesFilter/actions/convertParams";
+import type { TIgdbFilters } from "@/features/GamesFilter/model/types";
 import { TClientGame, TIgdbGames } from "@/entities/game/model/types";
 
 export default async function getGamesForMain(
   ids: number[],
-  gameTypes: TGameType[] = []
+  filters: TIgdbFilters = {}
 ): Promise<TClientGame[]> {
   "use cache";
   cacheLife("hours");
@@ -15,11 +16,8 @@ export default async function getGamesForMain(
   try {
     if (ids.length === 0) return [];
 
-    // Формируем условие фильтрации по типам
-    let whereClause = `id = (${ids.join(',')})`;
-    if (gameTypes.length > 0) {
-      whereClause += ` & game_type = (${gameTypes.join(',')})`;
-    }
+    // Условие: игры пользователя + фильтры (тип, жанр, платформа, дата релиза)
+    const whereClause = [`id = (${ids.join(",")})`, ...buildIgdbWhere(filters)].join(" & ");
 
     const response = await fetch(`${BASE_URL}${ENDPOINTS.GAMES}`, {
       method: 'POST',

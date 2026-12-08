@@ -1,0 +1,70 @@
+@use '@/app/styles/mixins' as *;
+
+.root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-light-50);
+  font-size: var(--font-size-s);
+}
+
+.field {
+  position: relative;
+}
+
+.input {
+  width: 100%;
+  height: var(--control-height);
+  padding-inline: var(--space-m) var(--control-height);
+  border: 2px solid var(--color-accent-10);
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-dark-10);
+  color: var(--color-light-25);
+  font-family: inherit;
+  font-size: var(--font-size-m);
+  @include transition(border-color);
+
+  &::placeholder {
+    color: var(--color-gray-60);
+  }
+
+  &:focus {
+    border-color: var(--color-accent-20);
+    outline: none;
+  }
+}
+
+.toggle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: var(--control-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gray-60);
+  @include transition(color);
+
+  &:hover {
+    cursor: pointer;
+    color: var(--color-light-25);
+  }
+}
+
+.popover {
+  position: absolute;
+  top: 100%;
+  inset-inline-start: 0;
+  z-index: 20;
+  margin-block-start: var(--space-xs);
+}
+
+.popover_end {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}

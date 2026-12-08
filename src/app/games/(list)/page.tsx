@@ -4,7 +4,7 @@ import getGamesForMain from "@/shared/api/toIgdb/getGamesForMain";
 import getCurrentSession from "@/features/Auth/getCurrentSession";
 import { cookies } from "next/headers";
 import { STATUS_KEYS } from "@/entities/game/model/constants";
-import { convertUrlToFilter } from "@/features/GamesFilter/actions/convertParams";
+import { convertUrlToFilter, getIgdbFilters } from "@/features/GamesFilter/actions/convertParams";
 
 export default async function Page({
   searchParams,
@@ -20,8 +20,17 @@ export default async function Page({
   const userId = session?.user.id;
   if (!userId) return null;
 
-  // Игры пользователя с сервера (фильтрация по статусу происходит во вкладках на клиенте)
-  const userGames = await getUserGames(STATUS_KEYS);
+  // Игры пользователя с сервера; фильтры по статусу и оценке — свои данные из БД
+  const allUserGames = await getUserGames(STATUS_KEYS);
+  const ratingFrom = filters.ratingFrom === "" ? 0 : +filters.ratingFrom;
+  const ratingTo = filters.ratingTo === "" ? Infinity : +filters.ratingTo;
+  const userGames = allUserGames.filter(
+    (game) =>
+      (filters.gameStatus.length === 0 ||
+        filters.gameStatus.includes(game.status)) &&
+      game.rating >= ratingFrom &&
+      game.rating <= ratingTo
+  );
 
   // Словарь игр пользователя
   const userGamesMap = new Map(userGames.map((ug) => [ug.id, ug]));
@@ -30,7 +39,7 @@ export default async function Page({
   const userGamesIds = userGames.map((game) => game.id);
 
   // Игры для отображения на странице c IGDB
-  const mainPageGames = await getGamesForMain(userGamesIds, filters.gameType);
+  const mainPageGames = await getGamesForMain(userGamesIds, getIgdbFilters(filters));
 
   // Комбинируем данные с БД и IGDB для отображения на странице
   const userGamesFull = mainPageGames.map((game) => {

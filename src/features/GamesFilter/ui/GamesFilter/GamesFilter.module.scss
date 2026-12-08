@@ -1,46 +1,40 @@
-@use '@/app/styles/mixins.scss' as *;
-
-// Выпадающее меню фильтра — единая карточка с пунктами и кнопками.
+// Выпадающее меню фильтра — единая карточка с полями и кнопками.
 // Селектор через корневой класс, чтобы не менять другие выпадающие меню.
 .filter > ul {
-  min-width: 15rem;
-  padding: var(--space-s);
+  // Панель шире кнопки: выравниваем по правому краю кнопки, чтобы не уезжала за экран
+  right: 0;
+  z-index: 10;
+  width: 28rem;
+  max-width: calc(100vw - 2 * var(--space-m));
+  padding: var(--space-m);
   border: 2px solid var(--color-accent-10);
   border-radius: var(--border-radius-s);
-  background-color: var(--color-dark-10);
+  background-color: var(--color-dark-25);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
   overflow: visible;
 }
 
-.filter_block {
-  gap: 2px;
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
 }
 
-.filter_item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: var(--space-s);
-  padding: var(--space-s) var(--space-m);
-  border-radius: var(--border-radius-xs);
-  color: var(--color-light-25);
-  background-color: transparent;
-  @include transition(background-color);
-  text-wrap: nowrap;
-
-  &:hover {
-    cursor: pointer;
-    background-color: var(--color-accent-10);
-  }
-
-  &:active {
-    background-color: var(--color-accent-20);
-  }
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-m);
 }
 
 .buttons {
   display: flex;
   flex-direction: column;
   gap: var(--space-s);
-  margin-block-start: var(--space-m);
+  margin-block-start: var(--space-l);
+}
+
+.secondary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-s);
 }

@@ -1,0 +1,84 @@
+@use '@/app/styles/mixins' as *;
+
+.calendar {
+  width: 18.5rem;
+  padding: var(--space-s);
+  border: 2px solid var(--color-accent-10);
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-dark-10);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  color: var(--color-light-25);
+  user-select: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-block-end: var(--space-s);
+}
+
+.title {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  font-weight: var(--font-weight-semibold);
+}
+
+.nav {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--border-radius-xs);
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--font-size-l);
+  line-height: 1;
+  @include transition(background-color);
+
+  &:hover {
+    cursor: pointer;
+    background-color: var(--color-accent-10);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.weekday {
+  padding-block: var(--space-xs);
+  text-align: center;
+  color: var(--color-gray-60);
+  font-size: var(--font-size-s);
+}
+
+.day {
+  aspect-ratio: 1;
+  border: 2px solid transparent;
+  border-radius: var(--border-radius-xs);
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--font-size-s);
+  @include transition(background-color);
+
+  &:hover:not(:disabled) {
+    cursor: pointer;
+    background-color: var(--color-accent-10);
+  }
+
+  &:disabled {
+    color: var(--color-gray-40);
+    opacity: 0.5;
+  }
+}
+
+.today {
+  border-color: var(--color-accent-20);
+}
+
+.selected,
+.selected:hover:not(:disabled) {
+  background-color: var(--color-accent-30);
+}

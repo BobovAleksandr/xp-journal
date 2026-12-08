@@ -1,0 +1,127 @@
+@use '@/app/styles/mixins' as *;
+
+$thumb: 1.25rem;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-s);
+}
+
+.label {
+  color: var(--color-light-50);
+  font-size: var(--font-size-s);
+}
+
+.value {
+  color: var(--color-light-25);
+  font-size: var(--font-size-s);
+}
+
+// Область клика по дорожке и цифрам: шире самой линии
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  cursor: pointer;
+}
+
+.slider {
+  position: relative;
+  height: $thumb;
+  margin-inline: calc($thumb / 2);
+}
+
+.track,
+.fill {
+  position: absolute;
+  top: 50%;
+  height: 4px;
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+.track {
+  inset-inline: 0;
+  background-color: var(--color-accent-10);
+}
+
+.fill {
+  background-color: var(--color-accent-40);
+}
+
+// Input шире дорожки на радиус ползунка с каждой стороны, чтобы крайние значения не обрезались
+.input {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc($thumb / -2);
+  width: calc(100% + #{$thumb});
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+  -webkit-appearance: none;
+  appearance: none;
+
+  &:focus {
+    outline: none;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: $thumb;
+    background: transparent;
+  }
+
+  &::-moz-range-track {
+    height: $thumb;
+    background: transparent;
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: $thumb;
+    height: $thumb;
+    border: 3px solid var(--color-dark-25);
+    border-radius: 50%;
+    background-color: var(--color-accent-40);
+    box-shadow: 0 0 0 2px var(--color-accent-40);
+    pointer-events: auto;
+    cursor: pointer;
+    @include transition(background-color);
+  }
+
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: $thumb;
+    height: $thumb;
+    border: 3px solid var(--color-dark-25);
+    border-radius: 50%;
+    background-color: var(--color-accent-40);
+    box-shadow: 0 0 0 2px var(--color-accent-40);
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    background-color: var(--color-light-100);
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    background-color: var(--color-light-100);
+  }
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: calc($thumb / 2 - 0.5ch);
+  color: var(--color-gray-60);
+  font-size: var(--font-size-s);
+  user-select: none;
+}

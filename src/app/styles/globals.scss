@@ -9,6 +9,38 @@
   font-size: inherit;
 }
 
+// Единый стиль полос прокрутки
+// Chrome, Edge, Safari: тонкий скругленный бегунок
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-accent-20);
+
+  &:hover {
+    background-color: var(--color-accent-30);
+  }
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+// Firefox: стандартные свойства (в Chrome они отключили бы webkit-стили выше)
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent-20) transparent;
+  }
+}
+
 html {
   font-size: 16px;
   overflow-y: scroll;

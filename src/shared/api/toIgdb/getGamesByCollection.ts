@@ -1,12 +1,27 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { BASE_URL, ENDPOINTS } from "@/app/constants";
 import { getIgdbHeaders, isValidSlug } from "./igdb";
-import { TGameType } from "@/entities/game/model/constants";
+import type { TIgdbFilters } from "@/features/GamesFilter/model/types";
+import type { TGameType, TGenre, TPlatform } from "@/entities/game/model/filterOptions";
+import type { TIgdbGames } from "@/entities/game/model/types";
 import { TClientCollection, TIgdbCollection } from "@/entities/collection/types";
+
+// Условия на вложенный список игр IGDB не применяет, поэтому проверяем сами
+function matchesFilters(game: TIgdbGames, filters: TIgdbFilters) {
+  const { gameTypes = [], genres = [], platforms = [], releaseRange = {} } = filters;
+  const date = game.first_release_date;
+
+  if (gameTypes.length && !gameTypes.includes(String(game.game_type) as TGameType)) return false;
+  if (genres.length && !game.genres?.some((id) => genres.includes(String(id) as TGenre))) return false;
+  if (platforms.length && !game.platforms?.some((id) => platforms.includes(String(id) as TPlatform))) return false;
+  if (releaseRange.from !== undefined && (date === undefined || date < releaseRange.from)) return false;
+  if (releaseRange.to !== undefined && (date === undefined || date > releaseRange.to)) return false;
+  return true;
+}
 
 export default async function getGamesByCollection(
   collectionSlug: string,
-  gameTypes: TGameType[] = []
+  filters: TIgdbFilters = {}
 ): Promise<TClientCollection | null> {
   "use cache: remote";
   cacheLife("hours");
@@ -23,7 +38,7 @@ export default async function getGamesByCollection(
       method: "POST",
       headers: await getIgdbHeaders(),
       body: `
-        fields name, games.id, games.slug, games.name, games.game_type, games.cover.image_id;
+        fields name, games.id, games.slug, games.name, games.game_type, games.first_release_date, games.genres, games.platforms, games.cover.image_id;
         where ${whereClause};
         limit 500;
       `,
@@ -41,11 +56,7 @@ export default async function getGamesByCollection(
     return {
       name: collection.name,
       games: collection.games
-        .filter(
-          (game) =>
-            gameTypes.length === 0 ||
-            gameTypes.includes(String(game.game_type) as TGameType)
-        )
+        .filter((game) => matchesFilters(game, filters))
         .map(({ id, slug, name, cover }) => ({
           id,
           slug,

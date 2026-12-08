@@ -3,8 +3,8 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { TGamesFilter } from '../model/types';
 import { convertFilterToUrl, convertUrlToFilter } from '../actions/convertParams';
-import { DEFAULT_FILTER_STATE } from '../model/constants';
-import { useState } from 'react';
+import { INITIAL_FILTER_STATE } from '../model/constants';
+import { useState, useTransition } from 'react';
 
 export default function useFilters() {
   const router = useRouter();
@@ -24,15 +24,23 @@ export default function useFilters() {
     setFilterState(getFilterFromUrl());
   }
 
+  // isPending — пока идёт переход (данные новой страницы ещё не получены)
+  const [isPending, startTransition] = useTransition();
+
   const apply = () => {
     const params = convertFilterToUrl(filterState);
-    router.push(`${pathname}?${params}`);
+    startTransition(() => router.push(`${pathname}?${params}`));
   };
 
-  const reset = () => {
-    const params = convertFilterToUrl(DEFAULT_FILTER_STATE);
-    router.push(`${pathname}?${params}`);
+  // Очистить: убрать все ограничения и сразу применить
+  const clear = () => {
+    startTransition(() =>
+      router.push(`${pathname}?${convertFilterToUrl(INITIAL_FILTER_STATE)}`)
+    );
   };
 
-  return { apply, reset, state: filterState, setState: setFilterState };
+  // Отмена: вернуть несохранённые правки к тому, что в URL
+  const discard = () => setFilterState(getFilterFromUrl());
+
+  return { apply, clear, discard, isPending, state: filterState, setState: setFilterState };
 }
