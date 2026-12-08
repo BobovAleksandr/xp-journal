@@ -1,0 +1,77 @@
+@use '@/app/styles/mixins.scss' as *;
+
+.title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.title_name {
+  width: min(24rem, 60%);
+  height: var(--font-size-xxl);
+  margin-block-end: var(--space-xl);
+  border-radius: var(--border-radius-s);
+  @include loading-skeleton;
+}
+
+.chips {
+  display: flex;
+  gap: var(--space-m);
+}
+
+.chip {
+  width: 7rem;
+  height: 2.25rem;
+  border-radius: var(--border-radius-s);
+  @include loading-skeleton;
+}
+
+.content {
+  display: flex;
+  gap: var(--space-xl);
+}
+
+.cover {
+  flex-shrink: 0;
+  width: 464px;
+  max-width: 100%;
+  aspect-ratio: 464 / 633;
+  border-radius: var(--border-radius-s);
+  @include loading-skeleton;
+}
+
+.info {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
+
+.fact {
+  width: min(28rem, 100%);
+  height: var(--font-size-m);
+  border-radius: var(--border-radius-xs);
+  @include loading-skeleton;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.summary_line {
+  height: var(--font-size-m);
+  border-radius: var(--border-radius-xs);
+  @include loading-skeleton;
+
+  &:last-child {
+    width: 60%;
+  }
+}

@@ -1,9 +1,7 @@
-import PageLoader from "@/shared/components/PageLoader/PageLoader";
+import GamePageSkeleton from "@/widgets/GamePageSkeleton/GamePageSkeleton";
 
 const Loading = () => {
-  return (
-    <PageLoader />
-  );
+  return <GamePageSkeleton />;
 };
 
 export default Loading;
