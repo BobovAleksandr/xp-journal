@@ -6,7 +6,8 @@
   border-radius: var(--border-radius-s);
   padding-inline: calc(var(--space-m) + 1em + var(--space-s)) calc(var(--space-s) - 2px);
   padding-inline-start: calc(var(--space-m) + 1em + var(--space-s));
-  padding-block: var(--space-s);
+  height: var(--control-height);
+  padding-block: 0;
   color: var(--color-light-25);
   font-family: inherit;
   background-color: var(--color-dark-10);

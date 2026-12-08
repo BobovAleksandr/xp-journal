@@ -15,13 +15,9 @@ export default async function getGamesByCollection(
   try {
     if (!isValidSlug(collectionSlug)) return null;
 
-    // where для коллекции
-    let whereClause = `slug = "${collectionSlug}"`;
-
-    // опциональный фильтр по типам игр внутри коллекции
-    if (gameTypes.length > 0) {
-      whereClause += ` & games.game_type = (${gameTypes.join(",")})`;
-    }
+    // IGDB не фильтрует вложенный список games через `games.game_type = (...)`:
+    // условие отбирает только саму коллекцию. Поэтому фильтруем игры ниже, на нашей стороне.
+    const whereClause = `slug = "${collectionSlug}"`;
 
     const response = await fetch(`${BASE_URL}${ENDPOINTS.COLLECTIONS}`, {
       method: "POST",
@@ -44,12 +40,18 @@ export default async function getGamesByCollection(
 
     return {
       name: collection.name,
-      games: collection.games.map(({ id, slug, name, cover }) => ({
-        id,
-        slug,
-        name,
-        cover: cover ? { id: cover.id, imageId: cover.image_id } : undefined,
-      })),
+      games: collection.games
+        .filter(
+          (game) =>
+            gameTypes.length === 0 ||
+            gameTypes.includes(String(game.game_type) as TGameType)
+        )
+        .map(({ id, slug, name, cover }) => ({
+          id,
+          slug,
+          name,
+          cover: cover ? { id: cover.id, imageId: cover.image_id } : undefined,
+        })),
     };
   } catch (error) {
     throw new Error(

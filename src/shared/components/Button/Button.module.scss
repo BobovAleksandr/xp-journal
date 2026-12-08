@@ -12,6 +12,7 @@
   font-size: var(--font-size-m);
   @include transition;
   justify-content: center;
+  min-height: var(--control-height);
 
   &:hover {
     cursor: pointer;
@@ -33,7 +34,6 @@
 }
 
 .outline {
-  box-sizing: content-box;
   border: 2px solid var(--color-accent-10);
   background-color: transparent;
 

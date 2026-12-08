@@ -4,15 +4,18 @@ import PageSection from "@/shared/components/PageSection/PageSection";
 import { H1 } from "@/shared/components/Typography/Typography";
 import GameCard from "@/entities/game/ui/GameCard/GameCard";
 import { notFound } from "next/navigation";
+import { convertUrlToFilter } from "@/features/GamesFilter/actions/convertParams";
 import BackButton from "@/shared/components/BackButton/BackButton";
 
 type GamePageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export default async function SeriesPage({ params }: GamePageProps) {
+export default async function SeriesPage({ params, searchParams }: GamePageProps) {
   const { slug } = await params;
-  const collection = await getGamesByCollection(slug);
+  const { gameType } = convertUrlToFilter(await searchParams);
+  const collection = await getGamesByCollection(slug, gameType);
 
   if (!collection) {
     notFound();

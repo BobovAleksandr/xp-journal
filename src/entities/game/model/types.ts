@@ -52,7 +52,9 @@ export type TGameUser = {
 }
 
 // Тип данных игр для главной страницы с IGDB
-export type TIgdbGames = Pick<TGameIgdb, "id" | "name" | "cover" | "slug">
+export type TIgdbGames = Pick<TGameIgdb, "id" | "name" | "cover" | "slug"> & {
+  game_type?: TGameType;
+}
 
 // Тип данных игр для главной страницы для клиента
 export type TClientGame = Pick<TGameClient, "id" | "name" | "cover" | "slug">
