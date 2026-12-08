@@ -10,6 +10,7 @@ import Expansions from "@/widgets/Expansions/Expansions";
 import { notFound } from "next/navigation";
 import Screenshots from "@/widgets/Screenshots/Screenshots";
 import Videos from "@/widgets/Videos/Videos";
+import BackButton from "@/shared/components/BackButton/BackButton";
 
 type GamePageProps = {
   params: Promise<{ slug: string }>;
@@ -50,6 +51,8 @@ export default async function GamePage({ params }: GamePageProps) {
 
   return (
     <>
+      <BackButton />
+
       <GameTitle name={name} gameType={gameType} gameStatus={gameStatus} />
       
       <GameInfo
