@@ -1,10 +1,13 @@
-'use server';
-
+import { cacheLife, cacheTag } from "next/cache";
 import {BASE_URL, ENDPOINTS} from "@/app/constants";
 import { getIgdbHeaders, isValidSlug } from "./igdb";
 import {TGameClient, TGameIgdb} from "@/entities/game/model/types";
 
 export default async function getGameBySlug(slug: string): Promise<TGameClient | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(`game:${slug}`);
+
   if (!isValidSlug(slug)) return null;
 
   const response = await fetch(`${BASE_URL}${ENDPOINTS.GAMES}`, {

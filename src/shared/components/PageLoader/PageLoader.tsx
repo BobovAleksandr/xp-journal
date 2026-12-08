@@ -8,7 +8,7 @@ type PageLoaderProps = {
 
 const PageLoader = ({ className }: PageLoaderProps) => {
   return (
-    <div className={cn(styles.pageLoader, className)}>
+    <div data-testid="page-loader" className={cn(styles.pageLoader, className)}>
       <Loader size={64}/>
     </div>
   );

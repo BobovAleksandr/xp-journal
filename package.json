@@ -6,7 +6,9 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:e2e:build": "cross-env EXPOSE_TESTING_API=1 next build --turbopack",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@prisma/client": "^6.19.1",
@@ -21,10 +23,13 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@next/playwright": "^16.5.1",
+    "@playwright/test": "^1.65.2",
     "@svgr/webpack": "^8.1.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "^16.5.1",
     "typescript": "5.9.3"

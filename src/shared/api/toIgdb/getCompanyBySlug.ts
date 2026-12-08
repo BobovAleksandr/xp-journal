@@ -1,5 +1,4 @@
-'use server';
-
+import { cacheLife, cacheTag } from "next/cache";
 import {BASE_URL, ENDPOINTS} from "@/app/constants";
 import { getIgdbHeaders, isValidSlug } from "./igdb";
 import {TClientCompany, TIgdbCompany} from "@/entities/company/types";
@@ -10,6 +9,10 @@ type TIgdbCompanyResponse = {
 }
 
 export default async function getCompanyBySlug(companySlug: string): Promise<TClientCompany | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(`company:${companySlug}`);
+
   try {
     if (!isValidSlug(companySlug)) return null;
 

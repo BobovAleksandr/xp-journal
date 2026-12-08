@@ -1,5 +1,4 @@
-'use server';
-
+import { cacheLife, cacheTag } from "next/cache";
 import { BASE_URL, ENDPOINTS } from "@/app/constants";
 import { getIgdbHeaders } from "./igdb";
 import { TGameType } from "@/entities/game/model/constants";
@@ -9,6 +8,10 @@ export default async function getGamesForMain(
   ids: number[],
   gameTypes: TGameType[] = []
 ): Promise<TClientGame[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("games-main");
+
   try {
     if (ids.length === 0) return [];
 

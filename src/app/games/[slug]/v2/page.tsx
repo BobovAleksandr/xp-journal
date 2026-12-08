@@ -47,7 +47,7 @@ export default async function GamePageV2({ params }: GamePageProps) {
     ?.filter((site) => site.type && WEBSITE_TYPE[site.type])
     .sort((a, b) => Number(a.type!) - Number(b.type!));
 
-  const releaseStatus = releaseDate ? calculateDaysToRelease(releaseDate) : null;
+  const releaseStatus = releaseDate ? await calculateDaysToRelease(releaseDate) : null;
   const isReleased = releaseStatus?.isReleased || false;
   const daysToRelease = releaseStatus?.daysToRelease || undefined;
   const sortedExpansions =

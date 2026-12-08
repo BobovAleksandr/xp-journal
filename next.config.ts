@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
 
+// Тестовый API для instant()-тестов (Playwright). Включается только явным флагом, в боевой сборке выключен
+const exposeTestingApi = process.env.EXPOSE_TESTING_API === "1";
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   devIndicators: false,
+
+  experimental: {
+    exposeTestingApiInProductionBuild: exposeTestingApi,
+  },
 
   images: {
     remotePatterns: [

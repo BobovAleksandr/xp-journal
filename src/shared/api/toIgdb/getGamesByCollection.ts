@@ -1,5 +1,4 @@
-"use server";
-
+import { cacheLife, cacheTag } from "next/cache";
 import { BASE_URL, ENDPOINTS } from "@/app/constants";
 import { getIgdbHeaders, isValidSlug } from "./igdb";
 import { TGameType } from "@/entities/game/model/constants";
@@ -9,6 +8,10 @@ export default async function getGamesByCollection(
   collectionSlug: string,
   gameTypes: TGameType[] = []
 ): Promise<TClientCollection | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(`collection:${collectionSlug}`);
+
   try {
     if (!isValidSlug(collectionSlug)) return null;
 
