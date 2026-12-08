@@ -1,5 +1,72 @@
+@use '@/app/styles/mixins.scss' as *;
+
+.games {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.tabs {
+  display: flex;
+  gap: var(--space-s);
+  overflow-x: auto;
+  padding-block-end: var(--space-xs);
+  scrollbar-width: thin;
+}
+
+.tab {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  border: var(--border-transparent);
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-dark-50);
+  color: var(--color-light-50);
+  font-size: var(--font-size-m);
+  font-family: inherit;
+  text-wrap: nowrap;
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-dark-100);
+  }
+
+  &__active,
+  &__active:hover {
+    background: var(--gradient-accent-30-20);
+    color: var(--color-light-100);
+  }
+
+  &__empty:not(&__active) {
+    opacity: 0.5;
+  }
+}
+
+.tab_dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.tab_count {
+  min-width: 1.5em;
+  padding: 0 var(--space-xs);
+  border-radius: var(--border-radius-xs);
+  background-color: rgb(0 0 0 / 0.3);
+  font-size: var(--font-size-s);
+  text-align: center;
+}
+
 .gamesList {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-l);
+}
+
+.empty {
+  color: var(--color-gray-60);
 }

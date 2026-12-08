@@ -3,8 +3,6 @@
 import {
   GAME_TYPE,
   GAME_TYPE_KEYS,
-  STATUS_KEYS,
-  USER_GAME_STATUSES,
 } from "@/entities/game/model/constants";
 import Filter from "@/shared/components/Filter/ui/Filter/Filter";
 import { useState } from "react";
@@ -34,30 +32,6 @@ const GamesFilter = () => {
       isOpen={isFilterOpen}
       onToggle={setFilterOpen}
     >
-      <MenuContainer className={styles.filter_block}>
-        {STATUS_KEYS.map((status) => {
-          const isChecked = filters.state.gameStatus.includes(status);
-          return (
-            <FilterItem
-              className={styles.filter_item}
-              key={status}
-              isChecked={isChecked}
-              onChange={() => {
-                filters.setState((prev) => ({
-                  ...prev,
-                  gameStatus: prev.gameStatus.includes(status)
-                    ? prev.gameStatus.filter((s) => s !== status)
-                    : [...prev.gameStatus, status],
-                }));
-              }}
-              name={USER_GAME_STATUSES[status].value}
-            >
-              {USER_GAME_STATUSES[status].value}
-            </FilterItem>
-          );
-        })}
-      </MenuContainer>
-
       <MenuContainer className={styles.filter_block}>
         {GAME_TYPE_KEYS.map((type) => {
           const isChecked = filters.state.gameType.includes(type);

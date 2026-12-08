@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import styles from "./GamesList.module.scss";
 import cn from "classnames";
 import GameCard from "@/entities/game/ui/GameCard/GameCard";
@@ -7,44 +10,96 @@ import {
   STATUS_KEYS,
   TUserGameStatusKey,
 } from "@/entities/game/model/constants";
-import AccordionItem from "@/shared/components/AccordionItem/AccordionItem";
 
 type GamesListProps = {
   className?: string;
   games: TUserGameFull[];
 };
 
+type TTabKey = "all" | TUserGameStatusKey;
+
 const GamesList = ({ className, games }: GamesListProps) => {
-  const sortedGamesByStatus: Record<TUserGameStatusKey, TUserGameFull[]> =
-    games.reduce((acc, game) => {
-      if (!acc[game.status]) {
-        acc[game.status] = [];
-      }
-      acc[game.status].push(game);
+  const [activeTab, setActiveTab] = useState<TTabKey>("all");
+
+  const counts = games.reduce(
+    (acc, game) => {
+      acc[game.status] += 1;
       return acc;
-    }, {} as Record<TUserGameStatusKey, TUserGameFull[]>);
+    },
+    Object.fromEntries(STATUS_KEYS.map((key) => [key, 0])) as Record<
+      TUserGameStatusKey,
+      number
+    >
+  );
+
+  const tabs: { key: TTabKey; title: string; count: number }[] = [
+    { key: "all", title: "Все", count: games.length },
+    ...STATUS_KEYS.map((key) => ({
+      key,
+      title: USER_GAME_STATUSES[key].value,
+      count: counts[key],
+    })),
+  ];
+
+  const visibleGames =
+    activeTab === "all"
+      ? games
+      : games.filter((game) => game.status === activeTab);
 
   return (
-    <ul className={cn(styles.gamesSection, className)}>
-      {STATUS_KEYS.map((status) => (
-        <AccordionItem key={status} title={USER_GAME_STATUSES[status].value}>
-          {sortedGamesByStatus[status] &&
-            sortedGamesByStatus[status].length > 0 && (
-              <ul className={styles.gamesList}>
-                {sortedGamesByStatus[status].map((game) => (
-                  <li key={game.id}>
-                    <GameCard
-                      slug={game.slug}
-                      cover={game.cover?.imageId}
-                      name={game.name}
-                    />
-                  </li>
-                ))}
-              </ul>
-            )}
-        </AccordionItem>
-      ))}
-    </ul>
+    <section className={cn(styles.games, className)}>
+      <div className={styles.tabs} role="tablist" aria-label="Статусы игр">
+        {tabs.map(({ key, title, count }) => {
+          const isActive = key === activeTab;
+          return (
+            <button
+              key={key}
+              id={`games-tab-${key}`}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-controls="games-tabpanel"
+              className={cn(styles.tab, {
+                [styles.tab__active]: isActive,
+                [styles.tab__empty]: count === 0,
+              })}
+              onClick={() => setActiveTab(key)}
+            >
+              {key !== "all" && (
+                <span
+                  className={styles.tab_dot}
+                  style={{ backgroundColor: `var(--status-${key})` }}
+                />
+              )}
+              {title}
+              <span className={styles.tab_count}>{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        id="games-tabpanel"
+        role="tabpanel"
+        aria-labelledby={`games-tab-${activeTab}`}
+      >
+        {visibleGames.length > 0 ? (
+          <ul className={styles.gamesList}>
+            {visibleGames.map((game) => (
+              <li key={game.id}>
+                <GameCard
+                  slug={game.slug}
+                  cover={game.cover?.imageId}
+                  name={game.name}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className={styles.empty}>В этом разделе пока нет игр</p>
+        )}
+      </div>
+    </section>
   );
 };
 

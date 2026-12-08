@@ -3,6 +3,7 @@ import getUserGames from "@/shared/api/toDb/getUserGames";
 import getGamesForMain from "@/shared/api/toIgdb/getGamesForMain";
 import getCurrentSession from "@/features/Auth/getCurrentSession";
 import { cookies } from "next/headers";
+import { STATUS_KEYS } from "@/entities/game/model/constants";
 import { convertUrlToFilter } from "@/features/GamesFilter/actions/convertParams";
 
 export default async function Page({
@@ -19,8 +20,8 @@ export default async function Page({
   const userId = session?.user.id;
   if (!userId) return null;
 
-  // Игры пользователя с сервера
-  const userGames = await getUserGames(filters.gameStatus);
+  // Игры пользователя с сервера (фильтрация по статусу происходит во вкладках на клиенте)
+  const userGames = await getUserGames(STATUS_KEYS);
 
   // Словарь игр пользователя
   const userGamesMap = new Map(userGames.map((ug) => [ug.id, ug]));
