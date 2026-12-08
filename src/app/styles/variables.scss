@@ -30,6 +30,11 @@
   --status-platinum: hsl(210, 30%, 82%);
   --status-notCompleted: hsl(353, 100%, 68%);
 
+  // Цвета шкалы оценки
+  --rating-low: hsl(353, 100%, 68%);
+  --rating-mid: hsl(45, 100%, 62%);
+  --rating-high: hsl(145, 63%, 50%);
+
     // Gradients
   --gradient-accent-40-30: linear-gradient(var(--color-accent-40), var(--color-accent-30));
   --gradient-accent-30-20: linear-gradient(var(--color-accent-30), var(--color-accent-20));

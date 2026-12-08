@@ -42,5 +42,11 @@ export default function useFilters() {
   // Отмена: вернуть несохранённые правки к тому, что в URL
   const discard = () => setFilterState(getFilterFromUrl());
 
-  return { apply, clear, discard, isPending, state: filterState, setState: setFilterState };
+  // Применённый (из URL) фильтр отличается от пустого
+  const appliedFilter = getFilterFromUrl();
+  const isActive = Object.entries(appliedFilter).some(([key, value]) =>
+    Array.isArray(value) ? value.length > 0 : value !== INITIAL_FILTER_STATE[key as keyof TGamesFilter]
+  );
+
+  return { isActive, apply, clear, discard, isPending, state: filterState, setState: setFilterState };
 }

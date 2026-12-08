@@ -20,6 +20,32 @@
   gap: var(--space-m);
 }
 
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs, 0.25rem);
+}
+
+.search_label {
+  color: var(--color-light-25);
+  font-size: 0.875rem;
+}
+
+.search_input {
+  height: var(--control-height);
+  padding: 0 var(--space-s);
+  border: 2px solid var(--color-accent-10);
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-dark-10);
+  color: var(--color-light-25);
+  font-family: inherit;
+
+  &:focus {
+    border-color: var(--color-accent-20);
+    outline: none;
+  }
+}
+
 .row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

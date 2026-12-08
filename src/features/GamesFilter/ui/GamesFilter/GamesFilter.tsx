@@ -13,12 +13,14 @@ import {
 } from "@/entities/game/model/constants";
 import Filter from "@/shared/components/Filter/ui/Filter/Filter";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import MultiSelect from "@/shared/components/MultiSelect/MultiSelect";
 import RangeSlider from "@/shared/components/RangeSlider/RangeSlider";
 import DateField from "@/shared/components/DateField/DateField";
 import styles from "./GamesFilter.module.scss";
 import Button from "@/shared/components/Button/Button";
 import useFilters from "../../hooks/useFilters";
+import { isFilterablePath } from "../../model/constants";
 
 const STATUS_OPTIONS = Object.fromEntries(
   STATUS_KEYS.map((key) => [key, USER_GAME_STATUSES[key].value])
@@ -27,6 +29,7 @@ const STATUS_OPTIONS = Object.fromEntries(
 const GamesFilter = () => {
   const [isFilterOpen, setFilterOpen] = useState(false);
   const filters = useFilters();
+  const pathname = usePathname();
 
   // Какое действие запущено; панель закрываем, когда переход завершился
   const [action, setAction] = useState<"apply" | "clear" | null>(null);
@@ -51,13 +54,36 @@ const GamesFilter = () => {
     filters.apply();
   };
 
+  // Фильтруем только страницы со списками игр (не карточку игры, главную и т.п.)
+  if (!isFilterablePath(pathname)) return null;
+
   return (
     <Filter
       className={styles.filter}
       isOpen={isFilterOpen}
+      isActive={filters.isActive}
       onToggle={setFilterOpen}
     >
       <div className={styles.fields}>
+        <label className={styles.search}>
+          <span className={styles.search_label}>Поиск по названию</span>
+          <input
+            type="search"
+            name="name"
+            className={styles.search_input}
+            placeholder="Название игры на этой странице"
+            maxLength={100}
+            autoComplete="off"
+            value={filters.state.name}
+            onChange={(e) =>
+              filters.setState((prev) => ({ ...prev, name: e.target.value }))
+            }
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleApplyFilter();
+            }}
+          />
+        </label>
+
         <div className={styles.row}>
           <MultiSelect
             label="Тип контента"

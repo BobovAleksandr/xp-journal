@@ -1,18 +1,124 @@
 @use '@/app/styles/mixins.scss' as *;
 
-.stars_group {
+.group {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: var(--space-m);
 }
 
-.stars_list {
+.label {
+  display: block;
+  color: var(--color-light-25);
+  font-size: 0.875rem;
+}
+
+.scale {
   display: flex;
-  flex-direction: row;
-  &:hover,
-  &:hover * {
-    cursor: pointer;
+  gap: var(--space-xs);
+  width: 22rem;
+  max-width: 100%;
+  // Единица cqw нужна, чтобы градиент шёл сквозь все блоки как одно целое
+  container-type: inline-size;
+  // Место под число над шкалой, чтобы макет не прыгал
+  padding-block-start: 2.25rem;
+}
+
+.item {
+  position: relative;
+  flex: 1;
+}
+
+.segment {
+  display: block;
+  width: 100%;
+  height: 0.875rem;
+  border-radius: 2px;
+  background-color: var(--color-gray-20);
+  // Общий градиент на всю шкалу: каждый блок показывает свой участок
+  background-image: linear-gradient(
+    90deg,
+    var(--rating-low),
+    var(--rating-mid),
+    var(--rating-high)
+  );
+  background-repeat: no-repeat;
+  background-size: 100cqw 100%;
+  background-position: calc(var(--i) * (100cqw + var(--space-xs)) / -10) 0;
+  cursor: pointer;
+  // Серый фон и градиент перетекают друг в друга через прозрачность слоя
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background-color: var(--color-gray-20);
+    @include transition(opacity, 0.3s);
+  }
+
+  &__filled::after {
+    opacity: 0;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-light-25);
+    outline-offset: 2px;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  display: grid;
+  place-items: center;
+  min-width: 2rem;
+  height: 1.75rem;
+  padding-inline: var(--space-s);
+  border-radius: var(--border-radius-xs);
+  background-color: var(--zone-color);
+  color: var(--color-dark-100);
+  font-weight: 500;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  @include transition(opacity, 0.25s);
+  transition-property: opacity, transform;
+
+  &__visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+// Вспышка цветной тени при выборе оценки
+.glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: glow 0.7s ease-out;
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  30% {
+    box-shadow: 0 0 8px 2px var(--zone-color);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
   }
 }
 

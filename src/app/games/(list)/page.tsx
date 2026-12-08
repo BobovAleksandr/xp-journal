@@ -4,7 +4,7 @@ import getGamesForMain from "@/shared/api/toIgdb/getGamesForMain";
 import getCurrentSession from "@/features/Auth/getCurrentSession";
 import { cookies } from "next/headers";
 import { STATUS_KEYS } from "@/entities/game/model/constants";
-import { convertUrlToFilter, getIgdbFilters } from "@/features/GamesFilter/actions/convertParams";
+import { convertUrlToFilter, getIgdbFilters, matchesName } from "@/features/GamesFilter/actions/convertParams";
 
 export default async function Page({
   searchParams,
@@ -42,7 +42,9 @@ export default async function Page({
   const mainPageGames = await getGamesForMain(userGamesIds, getIgdbFilters(filters));
 
   // Комбинируем данные с БД и IGDB для отображения на странице
-  const userGamesFull = mainPageGames.map((game) => {
+  const userGamesFull = mainPageGames
+    .filter((game) => matchesName(game.name, filters.name))
+    .map((game) => {
     const userGame = userGamesMap.get(game.id);
 
     return {

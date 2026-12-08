@@ -4,7 +4,7 @@ import PageSection from "@/shared/components/PageSection/PageSection";
 import { H1 } from "@/shared/components/Typography/Typography";
 import GameCard from "@/entities/game/ui/GameCard/GameCard";
 import { notFound } from "next/navigation";
-import { convertUrlToFilter, getIgdbFilters } from "@/features/GamesFilter/actions/convertParams";
+import { convertUrlToFilter, getIgdbFilters, matchesName } from "@/features/GamesFilter/actions/convertParams";
 import BackButton from "@/shared/components/BackButton/BackButton";
 
 type GamePageProps = {
@@ -27,7 +27,9 @@ export default async function SeriesPage({ params, searchParams }: GamePageProps
       <H1>{`Игры серии ${collection.name}`}</H1>
       <PageSection>
         <ul className={styles.games_list}>
-          {collection.games.map((game) => (
+          {collection.games
+            .filter((game) => matchesName(game.name, filters.name))
+            .map((game) => (
             <li key={game.id}>
               <GameCard
                 gameId={game.id}

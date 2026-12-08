@@ -1,0 +1,18 @@
+
+.trigger {
+  position: relative;
+  display: inline-flex;
+}
+
+// Точка в правом верхнем углу кнопки
+.indicator {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 2px solid var(--color-dark-25);
+  border-radius: 50%;
+  background-color: var(--color-accent-30);
+  pointer-events: none;
+}

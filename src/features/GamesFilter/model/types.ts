@@ -6,6 +6,8 @@ import {
 } from "@/entities/game/model/filterOptions";
 
 export type TGamesFilter = {
+  // Поиск по названию среди игр текущей страницы
+  name: string;
   gameStatus: TUserGameStatusKey[];
   gameType: TGameType[];
   genres: TGenre[];

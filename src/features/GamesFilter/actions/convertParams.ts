@@ -12,6 +12,8 @@ const CLEARED_PARAM = "cleared=1";
 
 type TSearchParams = { [key: string]: string | string[] | undefined };
 
+const MAX_NAME_LENGTH = 100;
+
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const isValidDate = (value: string) =>
@@ -48,7 +50,13 @@ export function convertUrlToFilter(searchParams: TSearchParams): TGamesFilter {
     return +value <= MAXIMUM_GAME_RATING ? String(+value) : "";
   };
 
+  const name = () => {
+    const value = searchParams.name;
+    return typeof value === "string" ? value.trim().slice(0, MAX_NAME_LENGTH) : "";
+  };
+
   return {
+    name: name(),
     gameStatus: list("gameStatus", USER_STATUS_KEYS),
     gameType: list("gameType", GAME_TYPE_KEYS),
     genres: list("genres", GENRE_KEYS),
@@ -58,6 +66,12 @@ export function convertUrlToFilter(searchParams: TSearchParams): TGamesFilter {
     ratingFrom: rating("ratingFrom"),
     ratingTo: rating("ratingTo"),
   };
+}
+
+// Поиск по названию: без учёта регистра, по вхождению
+export function matchesName(gameName: string, query: string): boolean {
+  const needle = query.trim().toLowerCase();
+  return !needle || gameName.toLowerCase().includes(needle);
 }
 
 // Даты фильтра -> unix-секунды (UTC): «от» — начало дня, «до» — конец дня

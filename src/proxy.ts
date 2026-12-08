@@ -2,6 +2,14 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { DEFAULT_FILTER_STATE } from "./features/GamesFilter/model/constants";
 import { convertFilterToUrl } from "./features/GamesFilter/actions/convertParams";
+import { NON_PERSISTENT_KEYS } from "./features/GamesFilter/model/constants";
+
+// Параметры для cookie: без поиска по названию, он действует только на текущей странице
+function toCookieValue(search: string) {
+  const params = new URLSearchParams(search);
+  NON_PERSISTENT_KEYS.forEach((key) => params.delete(key));
+  return params.toString();
+}
 
 export default function proxy(req: NextRequest) {
   const url = req.nextUrl;
@@ -37,9 +45,10 @@ export default function proxy(req: NextRequest) {
   }
 
   // Параметры уже в URL: обновляем куки, если их не было или фильтр изменился
-  if (req.cookies.get('filters')?.value !== urlSearch) {
+  const cookieSearch = toCookieValue(urlSearch);
+  if (cookieSearch && req.cookies.get('filters')?.value !== cookieSearch) {
     const response = NextResponse.next();
-    response.cookies.set('filters', urlSearch, {
+    response.cookies.set('filters', cookieSearch, {
       secure: process.env.NODE_ENV === "production",
       maxAge: 60 * 60 * 24 * 30,
       httpOnly: true,
