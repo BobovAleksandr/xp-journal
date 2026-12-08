@@ -5,6 +5,7 @@ import Logo from "@/shared/components/Logo/Logo";
 import { memo, Suspense } from "react";
 import GamesFilter from "@/features/GamesFilter/ui/GamesFilter/GamesFilter";
 import HeaderUser from "./HeaderUser";
+import HeaderUserSkeleton from "./HeaderUserSkeleton";
 
 type HeaderProps = {
   className?: string;
@@ -20,7 +21,7 @@ const Header = ({ className }: HeaderProps) => {
           <Suspense fallback={null}>
             <GamesFilter />
           </Suspense>
-          <Suspense fallback={<div className={styles.user_placeholder} />}>
+          <Suspense fallback={<HeaderUserSkeleton />}>
             <HeaderUser />
           </Suspense>
         </div>

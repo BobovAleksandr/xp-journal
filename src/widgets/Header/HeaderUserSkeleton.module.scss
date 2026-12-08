@@ -1,0 +1,26 @@
+@use '@/app/styles/mixins' as *;
+
+// Повторяет размеры ProfileButton (Button), чтобы шапка не прыгала
+.skeleton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  border: 2px solid transparent;
+  border-radius: var(--border-radius-s);
+  padding: calc(var(--space-s) - 2px) calc(var(--space-m) - 2px);
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  @include loading-skeleton;
+}
+
+.name {
+  width: 80px;
+  height: var(--font-size-m);
+  border-radius: var(--border-radius-s);
+  @include loading-skeleton;
+}
