@@ -3,6 +3,7 @@ export const PUBLIC_ROUTES = {
   GAMES: '/games/',
   COMPANIES: '/companies/',
   COLLECTIONS: '/series/',
+  SEARCH: '/search/',
 } as const;
 
 export const GUEST_ONLY_ROUTES = {

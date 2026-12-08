@@ -58,6 +58,28 @@
   max-width: 500px;
 }
 
+// Пункт-переход на страницу результатов: заливка и стрелка отличают его от списка игр
+.menu_container .all_results {
+  justify-content: space-between;
+  gap: var(--space-m);
+  background-color: var(--color-accent-30);
+  color: var(--color-light-100);
+  font-weight: var(--font-weight-semibold);
+
+  &:hover {
+    background-color: var(--color-accent-40);
+  }
+
+  &:active {
+    background-color: var(--color-accent-30);
+  }
+}
+
+.all_results_text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .menu_container__no_result {
   background-color: var(--color-accent-10);
   padding: var(--space-s) var(--space-m);

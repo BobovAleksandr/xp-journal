@@ -1,6 +1,9 @@
 "use client";
 
 import { InputHTMLAttributes, useState } from "react";
+import { useRouter } from "next/navigation";
+import { PUBLIC_ROUTES } from "@/app/constants";
+import ChevronRight from "@/shared/assets/chevron-right.svg";
 import styles from "./SearchInput.module.scss";
 import cn from "classnames";
 import Dropdown from "../Dropdown/Dropdown";
@@ -20,6 +23,7 @@ const SearchInput = ({ className, ...props }: SearchInputProps) => {
   const [value, setValue] = useState("");
   const [isPending, setIsPending] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const router = useRouter();
 
   const debouncedSearch = useDebounce(async (value: string) => {
     if (!value.trim()) {
@@ -44,6 +48,13 @@ const SearchInput = ({ className, ...props }: SearchInputProps) => {
     setDropdownOpen(false);
   };
 
+  const goToSearchPage = () => {
+    const query = value.trim();
+    if (!query) return;
+    router.push(`${PUBLIC_ROUTES.SEARCH}?q=${encodeURIComponent(query)}`);
+    clearInput();
+  };
+
   const getYearString = (date: number | undefined) => {
     if (!date) return null
     const year = new Date(date * 1000).getFullYear()
@@ -66,6 +77,9 @@ const SearchInput = ({ className, ...props }: SearchInputProps) => {
               setValue(e.target.value);
               debouncedSearch(e.target.value);
             }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") goToSearchPage();
+            }}
             {...props}
           />
           <div className={styles.loader_container}>
@@ -76,11 +90,23 @@ const SearchInput = ({ className, ...props }: SearchInputProps) => {
     >
       <MenuContainer onClick={clearInput} className={styles.menu_container}>
         {results && results.length > 0 ? (
-          results.map((game) => (
-            <MenuItem as="link" key={game.id} href={`/games/${game.slug}`}>
-              {game.name}{getYearString(game.releaseDate)}
+          <>
+            {results.map((game) => (
+              <MenuItem as="link" key={game.id} href={`/games/${game.slug}`}>
+                {game.name}{getYearString(game.releaseDate)}
+              </MenuItem>
+            ))}
+            <MenuItem
+              as="link"
+              href={`${PUBLIC_ROUTES.SEARCH}?q=${encodeURIComponent(value.trim())}`}
+              className={styles.all_results}
+            >
+              <span className={styles.all_results_text}>
+                Все результаты по «{value.trim()}»
+              </span>
+              <ChevronRight width={16} height={16} aria-hidden="true" />
             </MenuItem>
-          ))
+          </>
         ) : results && results.length === 0 ? (
           <span className={styles.menu_container__no_result}>Нет результатов</span>
         ) : null}

@@ -135,10 +135,12 @@ export type TIgdbSearchGame = {
   id: number;
   name: string;
   slug: string;
-  first_release_date: number;
+  first_release_date?: number;
+  cover?: { id: number; image_id: string };
 }
 
-export type TClientSearchGame = Omit<TIgdbSearchGame, "first_release_date"> & {
+export type TClientSearchGame = Omit<TIgdbSearchGame, "first_release_date" | "cover"> & {
   releaseDate?: number;
+  cover?: { id: number; imageId: string };
 }
 
