@@ -8,7 +8,7 @@ export default async function getGamesByCollection(
   collectionSlug: string,
   gameTypes: TGameType[] = []
 ): Promise<TClientCollection | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   cacheTag(`collection:${collectionSlug}`);
 

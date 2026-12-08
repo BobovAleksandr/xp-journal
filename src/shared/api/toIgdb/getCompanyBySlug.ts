@@ -9,7 +9,7 @@ type TIgdbCompanyResponse = {
 }
 
 export default async function getCompanyBySlug(companySlug: string): Promise<TClientCompany | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   cacheTag(`company:${companySlug}`);
 

@@ -4,7 +4,7 @@ import { getIgdbHeaders, isValidSlug } from "./igdb";
 import {TGameClient, TGameIgdb} from "@/entities/game/model/types";
 
 export default async function getGameBySlug(slug: string): Promise<TGameClient | null> {
-  "use cache";
+  "use cache: remote";
   cacheLife("hours");
   cacheTag(`game:${slug}`);
 
