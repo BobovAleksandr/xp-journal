@@ -1,0 +1,83 @@
+@use '@/app/styles/mixins.scss' as *;
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m) var(--space-l);
+}
+
+.primary {
+  padding: var(--space-s) var(--space-l);
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-accent-30);
+  color: var(--color-light-100);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-accent-40);
+  }
+}
+
+.in_collection {
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-accent-20);
+  color: var(--color-light-100);
+  font-weight: var(--font-weight-semibold);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  color: var(--color-light-25);
+  font: inherit;
+  cursor: pointer;
+  @include transition(color);
+
+  &:hover {
+    color: var(--color-light-100);
+  }
+}
+
+.chevron {
+  color: var(--color-gray-60);
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.rating {
+  display: flex;
+  gap: 2px;
+}
+
+.star {
+  color: var(--color-gray-40);
+  cursor: pointer;
+  @include transition(color);
+
+  &__filled {
+    color: hsl(40, 90%, 62%);
+  }
+}
+
+.remove {
+  margin-inline-start: auto;
+  color: var(--color-gray-60);
+  font: inherit;
+  font-size: var(--font-size-s);
+  cursor: pointer;
+  @include transition(color);
+
+  &:hover {
+    color: var(--status-notCompleted);
+  }
+}
