@@ -25,6 +25,8 @@ const CustomLink = ({
       href={href}
       rel="noopener noreferrer"
       className={cn(styles.link, className)}
+      // Внутренних ссылок на странице мало (серия, компании), данные страницы префетчим сразу
+      prefetch={variant === "internal" ? true : "auto"}
       target={variant === "external" ? "_blank" : ""}
     >
       {variant === "external" ? (

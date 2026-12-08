@@ -11,11 +11,8 @@ import {
   TGenre,
 } from "@/entities/game/model/types";
 import GameSiteLinks from "../GameSiteLinks/GameSiteLinks";
-import { TUserGameStatusKey } from "@/entities/game/model/constants";
-import GameControls from "../GameControls/GameControls";
-import { cookies } from "next/headers";
-import getCurrentSession from "@/features/Auth/getCurrentSession";
-import { getUserGameById } from "@/shared/api/toDb/getUserGameById";
+import { Suspense } from "react";
+import GameUserControls from "./GameUserControls";
 import { P } from "@/shared/components/Typography/Typography";
 
 type GameInfoProps = {
@@ -35,7 +32,7 @@ type GameInfoProps = {
   summary?: string;
 };
 
-const GameInfo = async ({
+const GameInfo = ({
   cover,
   name,
   releaseDate,
@@ -51,17 +48,6 @@ const GameInfo = async ({
   genres,
   summary,
 }: GameInfoProps) => {
-  const currentCookies = (await cookies()).toString();
-  const session = await getCurrentSession(currentCookies);
-  const userId = session?.user.id;
-
-  const userGame = userId ? await getUserGameById(id) : null;
-
-  const rating = userGame?.rating || 0;
-  const status =
-    userGame?.status || ("notCompleted" satisfies TUserGameStatusKey);
-  const inCollection = !!userGame;
-
   return (
     <section className={cn(styles.game_content, className)}>
       <GameCover cover={cover?.imageId} name={name} variant="gamePage" />
@@ -78,15 +64,9 @@ const GameInfo = async ({
         />
         {summary && <P className={styles.game_summary}>{summary}</P>}
         <div className={styles.game_interactives}>
-          {userId && (
-            <GameControls
-              isReleased={isReleased}
-              rating={rating}
-              status={status}
-              inCollection={inCollection}
-              gameId={id}
-            />
-          )}
+          <Suspense fallback={<div className={styles.controls_placeholder} />}>
+            <GameUserControls id={id} isReleased={isReleased} />
+          </Suspense>
           {websites && websites.length > 0 && (
             <GameSiteLinks
               gameSites={websites}

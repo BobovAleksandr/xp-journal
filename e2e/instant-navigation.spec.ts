@@ -4,8 +4,9 @@ import { instant } from "@next/playwright";
 // Страницы публичные, авторизация не нужна. Данные идут из реального IGDB (кэшируются на час).
 // Страница /games требует входа через Google, поэтому здесь не покрыта.
 //
-// Под блокировкой instant() должен быть виден статический shell маршрута (скелетон из loading.tsx),
-// а настоящее содержимое (h1) - ещё отсутствовать. После снятия блокировки содержимое появляется.
+// Первая загрузка: под блокировкой instant() виден статический shell маршрута (скелетон из loading.tsx),
+// а настоящее содержимое (h1) ещё отсутствует. После снятия блокировки содержимое появляется.
+// Клиентские переходы: данные страницы уже в префетче (см. ниже).
 
 const GAME = "/games/the-legend-of-zelda/";
 const SERIES = "/series/the-legend-of-zelda/";
@@ -15,55 +16,64 @@ const SEARCH = "/search/?q=zelda";
 const heading = (page: import("@playwright/test").Page) =>
   page.getByRole("heading", { level: 1 });
 
-test.describe("клиентские переходы", () => {
-  test("серия -> игра: shell игры виден сразу", async ({ page }) => {
+// Ссылки с карточек игр префетчат данные игры по наведению (в сетках десятки карточек, префетч в viewport
+// стоил бы серверного вызова на каждую). Ссылки на серию и компанию на странице игры префетчат данные сразу.
+// Поэтому при переходе по ним содержимое страницы уже готово, а скелетона нет.
+test.describe("клиентские переходы с префетчем данных", () => {
+  test("серия -> игра (наведение на карточку): содержимое игры готово", async ({ page }) => {
     await page.goto(SERIES);
     const link = page.locator('a[href^="/games/"]').first();
     await expect(link).toBeVisible();
 
     await instant(page, async () => {
+      await link.hover();
       await link.click();
-      await expect(page.getByTestId("game-page-skeleton")).toBeVisible();
-      await expect(heading(page)).toHaveCount(0);
+      await page.waitForURL(/\/games\//);
+      await expect(heading(page)).toBeVisible();
+      await expect(page.getByTestId("game-page-skeleton")).toHaveCount(0);
     });
     await expect(heading(page)).toBeVisible();
   });
 
-  test("поиск -> игра: shell игры виден сразу", async ({ page }) => {
+  test("поиск -> игра (наведение на карточку): содержимое игры готово", async ({ page }) => {
     await page.goto(SEARCH);
     const link = page.locator('a[href^="/games/"]').first();
     await expect(link).toBeVisible();
 
     await instant(page, async () => {
+      await link.hover();
       await link.click();
-      await expect(page.getByTestId("game-page-skeleton")).toBeVisible();
-      await expect(heading(page)).toHaveCount(0);
+      await page.waitForURL(/\/games\//);
+      await expect(heading(page)).toBeVisible();
+      await expect(page.getByTestId("game-page-skeleton")).toHaveCount(0);
     });
     await expect(heading(page)).toBeVisible();
   });
 
-  test("игра -> серия: shell серии виден сразу", async ({ page }) => {
+  test("игра -> серия: содержимое серии готово", async ({ page }) => {
     await page.goto(GAME);
     const link = page.locator('a[href^="/series/"]').first();
     await expect(link).toBeVisible();
 
     await instant(page, async () => {
       await link.click();
-      await expect(page.getByTestId("series-page-skeleton")).toBeVisible();
-      await expect(heading(page)).toHaveCount(0);
+      await page.waitForURL(/\/series\//);
+      await expect(heading(page)).toBeVisible();
+      await expect(page.getByTestId("series-page-skeleton")).toHaveCount(0);
     });
     await expect(heading(page)).toBeVisible();
   });
 
-  test("игра -> компания: shell компании виден сразу", async ({ page }) => {
+  test("игра -> компания: содержимое компании готово", async ({ page }) => {
     await page.goto(GAME);
     const link = page.locator('a[href^="/companies/"]').first();
     await expect(link).toBeVisible();
 
     await instant(page, async () => {
       await link.click();
-      await expect(page.getByTestId("page-loader")).toBeVisible();
-      await expect(heading(page)).toHaveCount(0);
+      await page.waitForURL(/\/companies\//);
+      await expect(heading(page)).toBeVisible();
+      await expect(page.getByTestId("page-loader")).toHaveCount(0);
     });
     await expect(heading(page)).toBeVisible();
   });
