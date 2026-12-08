@@ -1,0 +1,16 @@
+@use '@/app/styles/mixins.scss' as *;
+
+.rail {
+  display: flex;
+  gap: var(--space-l);
+  overflow: hidden;
+  // Высота как у загруженной ленты: обложка 300px + строка подписи, чтобы страница не прыгала
+  padding-block-end: var(--space-s);
+}
+
+.card {
+  flex: 0 0 220px;
+  height: 300px;
+  border-radius: var(--border-radius-s);
+  @include loading-skeleton;
+}

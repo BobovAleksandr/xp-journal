@@ -150,3 +150,27 @@ export type TClientSearchGame = Omit<TIgdbSearchGame, "first_release_date" | "co
   cover?: { id: number; imageId: string };
 }
 
+
+// Игра для блоков главной страницы (релизы, похожие игры)
+export type TReleaseGame = TClientGame & {
+  releaseDate?: number;
+}
+
+// Главная игра дня: расширенные данные для большой карточки
+export type THeroGame = TReleaseGame & {
+  screenshot?: string;
+  summary?: string;
+  genres: string[];
+  platforms: string[];
+  developers: string[];
+}
+
+export type TTodayReleases = {
+  hero: THeroGame | null;
+  others: TReleaseGame[];
+}
+
+// Похожая игра: sources — игры пользователя, на которые она похожа (по частоте считаем релевантность)
+export type TSimilarGame = TClientGame & {
+  sources: string[];
+}

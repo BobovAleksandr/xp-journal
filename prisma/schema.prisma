@@ -8,16 +8,17 @@ datasource db {
 }
 
 model User {
-  id            String     @id @default(cuid())
-  email         String     @unique
-  name          String
-  games         UserGame[]
-  createdAt     DateTime   @default(now())
-  updatedAt     DateTime   @updatedAt
-  emailVerified Boolean    @default(false)
-  image         String?
-  sessions      Session[]
-  accounts      Account[]
+  id             String          @id @default(cuid())
+  email          String          @unique
+  name           String
+  games          UserGame[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  emailVerified  Boolean         @default(false)
+  image          String?
+  sessions       Session[]
+  accounts       Account[]
+  dismissedGames DismissedGame[]
 
   @@map("user")
 }
@@ -31,14 +32,25 @@ enum UserGameStatus {
 }
 
 model UserGame {
-  id     Int            @id
+  // id игры в IGDB: одна и та же игра может быть у разных пользователей, поэтому ключ составной
+  id     Int
   status UserGameStatus
   rating Int
   userId String
   user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, id])
+  @@id([userId, id])
   @@index([userId])
+}
+
+// Игры, которые пользователь скрыл из рекомендаций («Не интересно»)
+model DismissedGame {
+  gameId    Int
+  userId    String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, gameId])
 }
 
 model Session {

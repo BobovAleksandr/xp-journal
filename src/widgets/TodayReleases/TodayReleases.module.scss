@@ -1,0 +1,128 @@
+@use '@/app/styles/mixins.scss' as *;
+
+.hero {
+  position: relative;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  border-radius: var(--border-radius-m);
+  overflow: hidden;
+  background-color: var(--color-dark-50);
+}
+
+.background {
+  object-fit: cover;
+  object-position: center;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, hsla(210, 17%, 8%, 0.95) 25%, hsla(210, 17%, 8%, 0.45) 70%, hsla(210, 17%, 8%, 0.2)),
+    linear-gradient(0deg, hsla(210, 17%, 8%, 0.7), transparent 50%);
+}
+
+.content {
+  position: relative;
+  display: flex;
+  gap: var(--space-xl);
+  align-items: center; // Обложка по центру: равные отступы сверху и снизу
+  width: 100%;
+  padding: var(--space-xl);
+}
+
+.cover {
+  flex: 0 0 auto;
+  max-height: 300px; // Не растёт вместе с текстом: при длинном описании остаётся по центру
+  box-shadow: 0 12px 32px hsla(0, 0%, 0%, 0.5);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: 0;
+  max-width: 62ch;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.badge {
+  align-self: flex-start;
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--border-radius-xs);
+  background: var(--gradient-accent-30-20);
+  color: var(--color-light-100);
+  font-size: var(--font-size-s);
+}
+
+.title {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-light-100);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  color: var(--color-light-25);
+}
+
+.platforms {
+  font-size: var(--font-size-s);
+  color: var(--color-gray-60);
+}
+
+.summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.6;
+  color: var(--color-light-50);
+}
+
+.link {
+  align-self: flex-start;
+  padding: 0 var(--space-l);
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height);
+  border-radius: var(--border-radius-s);
+  background: var(--gradient-accent-30-20);
+  color: var(--color-light-100);
+  @include transition(filter);
+
+  &:hover {
+    filter: brightness(1.2);
+  }
+}
+
+.subheading {
+  margin: var(--space-s) 0 0;
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-light-50);
+}
+
+.empty {
+  color: var(--color-gray-60);
+}
+
+@media (max-width: 720px) {
+  .content {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-m);
+  }
+
+  .title {
+    font-size: var(--font-size-xxl);
+  }
+}

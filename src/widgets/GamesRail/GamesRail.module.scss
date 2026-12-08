@@ -1,0 +1,55 @@
+.rail {
+  display: flex;
+  gap: var(--space-l);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding-block-end: var(--space-s);
+}
+
+.item {
+  position: relative;
+  flex: 0 0 auto;
+  width: 220px;
+}
+
+// Кнопка поверх обложки: появляется при наведении или фокусе, на тач-устройствах видна всегда
+.dismiss {
+  position: absolute;
+  inset-block-start: var(--space-s);
+  inset-inline-end: var(--space-s);
+  padding: var(--space-xs) var(--space-s);
+  border: none;
+  border-radius: var(--border-radius-xs);
+  background-color: hsla(210, 17%, 8%, 0.85);
+  color: var(--color-light-100);
+  font-family: inherit;
+  font-size: var(--font-size-s);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out, background-color 0.2s ease-in-out;
+
+  &:hover {
+    background-color: var(--color-accent-30);
+  }
+}
+
+.item:hover .dismiss,
+.dismiss:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .dismiss {
+    opacity: 1;
+  }
+}
+
+.caption {
+  display: block;
+  font-size: var(--font-size-s);
+  line-height: var(--line-height-s);
+  color: var(--color-gray-60);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

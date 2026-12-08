@@ -5,7 +5,7 @@ import cn from "classnames";
 import { TUserGameStatusKey } from "@/entities/game/model/constants";
 import StatusSelect from "@/entities/game/ui/StatusSelect/StatusSelect";
 import GameInCollectionControls from "@/entities/game/ui/GameInCollectionControls/GameInCollectionControls";
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useRef } from "react";
 import { setCachedUserGame } from "@/entities/game/model/userGameCache";
 import { addUserGame } from "@/shared/api/toDb/addUserGame";
 import deleteUserGame from "@/shared/api/toDb/deleteUserGame";
@@ -47,6 +47,11 @@ const GameControls = ({
 
   const [gameState, dispatch] = useReducer(gameReducer, initialGameState);
 
+  // Номер последнего действия. Ответ сервера применяем, только если после этого действия
+  // пользователь ничего не менял: иначе устаревший ответ (например, на смену статуса)
+  // затрёт свежий выбор (оценку, поставленную сразу после статуса)
+  const lastActionId = useRef(0);
+
   // Запоминаем актуальное состояние: при следующем заходе на страницу игры оно покажется сразу
   useEffect(() => {
     if (gameId === undefined) return;
@@ -62,6 +67,8 @@ const GameControls = ({
 
   const handleUpdateGame = async (action: TGamePayload) => {
     const prev = gameState;
+    const actionId = ++lastActionId.current;
+    const isLatest = () => actionId === lastActionId.current;
 
     // локальный оптимистичный апдейт
     dispatch(action);
@@ -69,7 +76,7 @@ const GameControls = ({
     try {
       if (action.action === "add" && !prev.inCollection) {
         const added = await addUserGame(String(gameId));
-        dispatch({ action: "update", payload: added });
+        if (isLatest()) dispatch({ action: "update", payload: added });
       }
 
       if (action.action === "delete" && prev.inCollection) {
@@ -82,10 +89,11 @@ const GameControls = ({
           action.payload?.rating ?? prev.rating,
           action.payload?.status ?? prev.status
         );
-        dispatch({ action: "update", payload: updated });
+        if (isLatest()) dispatch({ action: "update", payload: updated });
       }
     } catch {
-      // откат оптимистичного апдейта к состоянию до действия
+      // Откат только если действие последнее: иначе откатили бы и более новый выбор пользователя
+      if (!isLatest()) return;
       dispatch({
         action: "reset",
         payload: {

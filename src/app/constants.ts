@@ -18,6 +18,7 @@ export const ENDPOINTS = {
   GAMES: 'games/',
   COLLECTIONS: 'collections/',
   COMPANIES: 'involved_companies/',
+  POPULARITY: 'popularity_primitives/',
 }
 
 // URL сервера IGDB API

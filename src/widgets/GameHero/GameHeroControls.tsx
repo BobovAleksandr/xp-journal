@@ -1,6 +1,6 @@
 "use client";
 
-import { useReducer, useState } from "react";
+import { useReducer, useRef, useState } from "react";
 import cn from "classnames";
 import styles from "./GameHeroControls.module.scss";
 import Dropdown from "@/shared/components/Dropdown/Dropdown";
@@ -43,6 +43,8 @@ const GameHeroControls = ({
     status,
     rating,
   } satisfies TGameState);
+  // Номер последнего действия: устаревший ответ сервера не должен затирать более свежий выбор
+  const lastActionId = useRef(0);
   const [isStatusOpen, setStatusOpen] = useState(false);
   const [hoverRating, setHoverRating] = useState(0);
 
@@ -52,12 +54,14 @@ const GameHeroControls = ({
 
   const handleAction = async (action: TGamePayload) => {
     const prev = state;
+    const actionId = ++lastActionId.current;
+    const isLatest = () => actionId === lastActionId.current;
     dispatch(action);
 
     try {
       if (action.action === "add" && !prev.inCollection) {
         const added = await addUserGame(String(gameId));
-        dispatch({ action: "update", payload: added });
+        if (isLatest()) dispatch({ action: "update", payload: added });
       }
 
       if (action.action === "delete" && prev.inCollection) {
@@ -70,9 +74,11 @@ const GameHeroControls = ({
           action.payload?.rating ?? prev.rating,
           action.payload?.status ?? prev.status
         );
-        dispatch({ action: "update", payload: updated });
+        if (isLatest()) dispatch({ action: "update", payload: updated });
       }
     } catch {
+      // Откатываем только последнее действие, иначе откатили бы и более новый выбор
+      if (!isLatest()) return;
       dispatch({
         action: "reset",
         payload: {

@@ -1,0 +1,17 @@
+@use '@/app/styles/mixins.scss' as *;
+
+.hero {
+  min-height: 420px;
+  border-radius: var(--border-radius-m);
+  @include loading-skeleton;
+}
+
+// Место под подзаголовок «Также сегодня»: его может не быть, поэтому текст заранее не пишем
+.subheading {
+  display: block;
+  width: 160px;
+  height: var(--line-height-l);
+  margin-block-start: var(--space-s);
+  border-radius: var(--border-radius-s);
+  @include loading-skeleton;
+}
