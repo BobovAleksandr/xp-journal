@@ -1,6 +1,6 @@
 # XP Journal
 
-Приложение XP Journal — это веб-сервис на Next.js и TypeScript для сбора коллекций компьюетрных игр через интеграцию с IGDB.
+Приложение XP Journal — это веб-сервис на Next.js и TypeScript для сбора коллекций компьютерных игр через интеграцию с IGDB.
 
 ## Демо
 [https://xp-journal.vercel.app/](https://xp-journal.vercel.app/)

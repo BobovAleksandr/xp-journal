@@ -1,19 +1,19 @@
 "use server";
 
 import { prisma } from "@/shared/lib/prisma";
-import { TUserGameStatusKey } from "@/entities/game/model/constants";
+import { requireUserId } from "@/features/Auth/getUserId";
+import { parseGameId } from "./validation";
 
-export async function addUserGame(
-  userId: string,
-  gameId: string
-) {
+export async function addUserGame(gameId: string) {
   try {
+    const userId = await requireUserId();
+
     const userGame = await prisma.userGame.create({
       data: {
         userId,
-        id: Number(gameId),
+        id: parseGameId(gameId),
         rating: 0,
-        status: "notCompleted" as TUserGameStatusKey,
+        status: "notCompleted",
       },
       select: {
         rating: true,

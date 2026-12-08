@@ -7,7 +7,7 @@ import {
   STATUS_KEYS,
   TUserGameStatusKey,
 } from "@/entities/game/model/constants";
-import AccordionItem from "@/shared/components/AccordeonItem/AccordionItem";
+import AccordionItem from "@/shared/components/AccordionItem/AccordionItem";
 
 type GamesListProps = {
   className?: string;

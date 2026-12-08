@@ -5,7 +5,7 @@ import getCurrentSession from "@/features/Auth/getCurrentSession";
 import { cookies } from "next/headers";
 import { convertUrlToFilter } from "@/features/GamesFilter/actions/convertParams";
 
-export default async function Home({
+export default async function Page({
   searchParams,
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -20,7 +20,7 @@ export default async function Home({
   if (!userId) return null;
 
   // Игры пользователя с сервера
-  const userGames = await getUserGames(userId, filters.gameStatus);
+  const userGames = await getUserGames(filters.gameStatus);
 
   // Словарь игр пользователя
   const userGamesMap = new Map(userGames.map((ug) => [ug.id, ug]));
@@ -29,7 +29,7 @@ export default async function Home({
   const userGamesIds = userGames.map((game) => game.id);
 
   // Игры для отображения на странице c IGDB
-  const mainPageGames = (await getGamesForMain(userGamesIds, filters.gameType)) ?? [];
+  const mainPageGames = await getGamesForMain(userGamesIds, filters.gameType);
 
   // Комбинируем данные с БД и IGDB для отображения на странице
   const userGamesFull = mainPageGames.map((game) => {

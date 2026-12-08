@@ -55,7 +55,7 @@ const GameInfo = async ({
   const session = await getCurrentSession(currentCookies);
   const userId = session?.user.id;
 
-  const userGame = userId ? await getUserGameById(userId, id) : null;
+  const userGame = userId ? await getUserGameById(id) : null;
 
   const rating = userGame?.rating || 0;
   const status =
@@ -84,7 +84,6 @@ const GameInfo = async ({
               rating={rating}
               status={status}
               inCollection={inCollection}
-              userId={userId}
               gameId={id}
             />
           )}

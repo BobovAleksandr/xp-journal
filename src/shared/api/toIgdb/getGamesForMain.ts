@@ -1,13 +1,14 @@
 'use server';
 
 import { BASE_URL, ENDPOINTS } from "@/app/constants";
+import { getIgdbHeaders } from "./igdb";
 import { TGameType } from "@/entities/game/model/constants";
 import { TClientGame, TIgdbGames } from "@/entities/game/model/types";
 
 export default async function getGamesForMain(
   ids: number[],
   gameTypes: TGameType[] = []
-): Promise<TClientGame[] | null> {
+): Promise<TClientGame[]> {
   try {
     if (ids.length === 0) return [];
 
@@ -19,10 +20,7 @@ export default async function getGamesForMain(
 
     const response = await fetch(`${BASE_URL}${ENDPOINTS.GAMES}`, {
       method: 'POST',
-      headers: {
-        'Client-ID': process.env.IGDB_CLIENT_ID!,
-        Authorization: `Bearer ${process.env.IGDB_ACCESS_TOKEN!}`,
-      },
+      headers: await getIgdbHeaders(),
       body: `
         fields id, slug, name, cover.image_id;
         where ${whereClause};
@@ -31,14 +29,12 @@ export default async function getGamesForMain(
     });
 
     if (!response.ok) {
-      throw new Error(`Ошибка получения данных об играх`);
+      throw new Error(`${response.status} - ${response.statusText}`);
     }
 
     const data: TIgdbGames[] = await response.json();
 
-    if (!data[0]) return null;
-
-    return data.map(({ id, slug, name, cover }) => ({
+        return data.map(({ id, slug, name, cover }) => ({
       id,
       slug,
       name,

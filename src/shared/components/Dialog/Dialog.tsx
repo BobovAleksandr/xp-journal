@@ -1,6 +1,6 @@
 "use client";
 
-import React, { ReactNode, useEffect, useRef, useState } from "react";
+import React, { ReactNode, useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import cn from "classnames";
 import IconButton from "@/shared/components/IconButton/IconButton";
@@ -21,7 +21,12 @@ export default function Dialog({
   onClose,
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const [mounted, setMounted] = useState(false);
+  // true только на клиенте (на сервере и при гидрации false)
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
   const dialog = dialogRef.current;
@@ -33,10 +38,6 @@ export default function Dialog({
     dialog.close();
   }
 }, [isOpen]);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted || !isOpen) return null;
 

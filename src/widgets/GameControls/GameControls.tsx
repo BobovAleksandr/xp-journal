@@ -19,7 +19,6 @@ type GameControlsProps = {
   inCollection: boolean;
   isReleased: boolean;
   daysToRelease?: number;
-  userId?: string;
   gameId?: number;
 };
 
@@ -36,7 +35,6 @@ const GameControls = ({
   inCollection,
   isReleased,
   className,
-  userId,
   gameId,
 }: GameControlsProps) => {
   const initialGameState: TGameState = {
@@ -51,31 +49,38 @@ const GameControls = ({
   const addedInCollection = isReleased && gameState.inCollection;
 
   const handleUpdateGame = async (action: TGamePayload) => {
-    const was = gameState.inCollection;
+    const prev = gameState;
 
     // локальный оптимистичный апдейт
     dispatch(action);
 
-    if (action.action === "add" && !was) {
-      const added = await addUserGame(userId!, String(gameId));
-      dispatch({ action: "update", payload: added }); // или возврат
-    }
+    try {
+      if (action.action === "add" && !prev.inCollection) {
+        const added = await addUserGame(String(gameId));
+        dispatch({ action: "update", payload: added });
+      }
 
-    if (action.action === "delete" && was) {
-      const deleted = await deleteUserGame(userId!, String(gameId));
-      if (!deleted) dispatch({ action: "add" }); // откат
-    }
+      if (action.action === "delete" && prev.inCollection) {
+        await deleteUserGame(String(gameId));
+      }
 
-    if (action.action === "update") {
-      const updated = await updateUserGame(
-        userId!,
-        String(gameId),
-        action.payload?.rating ?? gameState.rating,
-        action.payload?.status ?? gameState.status
-      );
+      if (action.action === "update") {
+        const updated = await updateUserGame(
+          String(gameId),
+          action.payload?.rating ?? prev.rating,
+          action.payload?.status ?? prev.status
+        );
+        dispatch({ action: "update", payload: updated });
+      }
+    } catch {
+      // откат оптимистичного апдейта к состоянию до действия
       dispatch({
-        action: "update",
-        payload: updated,
+        action: "reset",
+        payload: {
+          inCollection: prev.inCollection,
+          status: prev.status,
+          rating: prev.rating,
+        },
       });
     }
   };

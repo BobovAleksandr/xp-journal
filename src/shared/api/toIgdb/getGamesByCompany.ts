@@ -1,20 +1,20 @@
 'use server';
 
 import { BASE_URL, ENDPOINTS } from "@/app/constants";
+import { getIgdbHeaders, isValidSlug } from "./igdb";
 import { TClientCollection, TIgdbCollection } from "@/entities/collection/types";
 
 export default async function getGamesByCompany(companySlug: string): Promise<TClientCollection | null> {
   try {
+    if (!isValidSlug(companySlug)) return null;
+
     const response = await fetch(`${BASE_URL}${ENDPOINTS.COMPANIES}`, {
       method: 'POST',
-      headers: {
-        'Client-ID': process.env.IGDB_CLIENT_ID!,
-        Authorization: `Bearer ${process.env.IGDB_ACCESS_TOKEN!}`,
-      },
+      headers: await getIgdbHeaders(),
       body: `
         fields game.id, game.slug, game.name, game.cover.image_id, developer, publisher;
         where company.slug = "${companySlug}";
-        limit: 500;
+        limit 500;
       `,
     });
 

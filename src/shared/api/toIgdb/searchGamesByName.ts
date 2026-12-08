@@ -1,6 +1,7 @@
 "use server";
 
 import {BASE_URL, ENDPOINTS} from "@/app/constants";
+import { escapeIgdbString, getIgdbHeaders } from "./igdb";
 import {TClientSearchGame, TIgdbSearchGame} from "@/entities/game/model/types";
 
 export default async function searchGamesByName(name: string): Promise<TClientSearchGame[]> {
@@ -8,13 +9,10 @@ export default async function searchGamesByName(name: string): Promise<TClientSe
   try {
     const response = await fetch(`${BASE_URL}${ENDPOINTS.GAMES}`, {
       method: 'POST',
-      headers: {
-        'Client-ID': process.env.IGDB_CLIENT_ID!,
-        Authorization: `Bearer ${process.env.IGDB_ACCESS_TOKEN!}`,
-      },
+      headers: await getIgdbHeaders(),
       body: `
           fields name, slug, first_release_date;
-          search "${name}";
+          search "${escapeIgdbString(name)}";
           where version_parent = null;
         `,
     });

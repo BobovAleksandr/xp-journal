@@ -1,15 +1,15 @@
 'use server';
 
 import {BASE_URL, ENDPOINTS} from "@/app/constants";
+import { getIgdbHeaders, isValidSlug } from "./igdb";
 import {TGameClient, TGameIgdb} from "@/entities/game/model/types";
 
 export default async function getGameBySlug(slug: string): Promise<TGameClient | null> {
+  if (!isValidSlug(slug)) return null;
+
   const response = await fetch(`${BASE_URL}${ENDPOINTS.GAMES}`, {
     method: 'POST',
-    headers: {
-      'Client-ID': process.env.IGDB_CLIENT_ID!,
-      Authorization: `Bearer ${process.env.IGDB_ACCESS_TOKEN!}`,
-    },
+    headers: await getIgdbHeaders(),
     body: `
     fields 
       id, 

@@ -28,15 +28,14 @@ const Button = ({
   const Icon = icon;
 
   const buttonClassName = cn(styles.button, styles[variant], className);
-  const ButtonIcon = () => {
-    if (!Icon) return null;
-    return <Icon width="1em" height="1em" className={styles.icon} />;
-  };
+  const buttonIcon = Icon ? (
+    <Icon width="1em" height="1em" className={styles.icon} />
+  ) : null;
 
   if (as === "internalLink") {
     return (
       <Link href={href ?? ""} className={buttonClassName} {...rest}>
-        <ButtonIcon />
+        {buttonIcon}
         {children}
       </Link>
     );
@@ -51,7 +50,7 @@ const Button = ({
         className={buttonClassName}
         {...rest}
       >
-        <ButtonIcon />
+        {buttonIcon}
         {children}
       </a>
     );
@@ -59,7 +58,7 @@ const Button = ({
 
   return (
     <button className={buttonClassName} type={type} {...rest}>
-      <ButtonIcon />
+      {buttonIcon}
       {children}
     </button>
   );

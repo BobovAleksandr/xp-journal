@@ -53,5 +53,5 @@ export default function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/games"],
+  matcher: ["/games", "/series/:path*"],
 };

@@ -1,9 +1,6 @@
-"use server";
-
 import styles from "./page.module.scss";
 import PageSection from "@/shared/components/PageSection/PageSection";
 import { H1 } from "@/shared/components/Typography/Typography";
-import GameCard from "@/entities/game/ui/GameCard/GameCard";
 import { notFound } from "next/navigation";
 import getCompanyBySlug from "@/shared/api/toIgdb/getCompanyBySlug";
 import convertDate from "@/shared/utils/convertDate";
@@ -13,7 +10,6 @@ import Image from "next/image";
 import { buildImageUrl } from "@/shared/utils/buildImageUrl";
 import { COMPANY_STATUSES } from "@/entities/company/types";
 import Fact from "@/entities/game/ui/Fact/Fact";
-import CustomLink from "@/shared/components/CustomLink/CustomLink";
 import { PUBLIC_ROUTES } from "@/app/constants";
 
 countries.registerLocale(ru);

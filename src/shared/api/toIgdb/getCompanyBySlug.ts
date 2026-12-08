@@ -1,6 +1,7 @@
 'use server';
 
 import {BASE_URL, ENDPOINTS} from "@/app/constants";
+import { getIgdbHeaders, isValidSlug } from "./igdb";
 import {TClientCompany, TIgdbCompany} from "@/entities/company/types";
 
 type TIgdbCompanyResponse = {
@@ -10,16 +11,15 @@ type TIgdbCompanyResponse = {
 
 export default async function getCompanyBySlug(companySlug: string): Promise<TClientCompany | null> {
   try {
+    if (!isValidSlug(companySlug)) return null;
+
     const response = await fetch(`${BASE_URL}${ENDPOINTS.COMPANIES}`, {
       method: 'POST',
-      headers: {
-        'Client-ID': process.env.IGDB_CLIENT_ID!,
-        Authorization: `Bearer ${process.env.IGDB_ACCESS_TOKEN!}`,
-      },
+      headers: await getIgdbHeaders(),
       body: `
         fields company.name, company.country, company.logo.image_id, company.parent.slug, company.parent.name, company.created_at, company.status;
         where company.slug = "${companySlug}";
-        limit: 1;
+        limit 1;
       `,
     });
 
@@ -28,7 +28,7 @@ export default async function getCompanyBySlug(companySlug: string): Promise<TCl
     }
 
     const dataArray: TIgdbCompanyResponse[] = (await response.json());
-    const company = dataArray[0].company;
+    const company = dataArray[0]?.company;
 
     if (!company) return null
 

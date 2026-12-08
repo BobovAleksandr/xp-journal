@@ -23,15 +23,14 @@ const MenuItem = ({
 
   const Icon = icon;
 
-  const MenuItemIcon = () => {
-    if (!Icon) return null;
-    return <Icon width="1em" height="1em" className={styles.icon} />;
-  };
+  const menuItemIcon = Icon ? (
+    <Icon width="1em" height="1em" className={styles.icon} />
+  ) : null;
 
   if (as === "button") {
     return (
       <button onClick={onClick} className={cn(styles.menu_item, className)}>
-        <MenuItemIcon />
+        {menuItemIcon}
         {children}
       </button>
     );
@@ -40,7 +39,7 @@ const MenuItem = ({
   if (as === "link") {
     return (
       <Link href={href || ""} onClick={onClick} className={cn(styles.menu_item, className)}>
-        <MenuItemIcon />
+        {menuItemIcon}
         {children}
       </Link>
     );
