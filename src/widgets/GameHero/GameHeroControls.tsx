@@ -42,6 +42,7 @@ const GameHeroControls = ({
     inCollection,
     status,
     rating,
+    platinum: false,
   } satisfies TGameState);
   // Номер последнего действия: устаревший ответ сервера не должен затирать более свежий выбор
   const lastActionId = useRef(0);
@@ -85,6 +86,7 @@ const GameHeroControls = ({
           inCollection: prev.inCollection,
           status: prev.status,
           rating: prev.rating,
+          platinum: prev.platinum,
         },
       });
     }

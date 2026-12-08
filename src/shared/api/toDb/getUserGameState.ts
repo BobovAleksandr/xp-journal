@@ -21,5 +21,6 @@ export async function getUserGameState(gameId: number): Promise<TUserGameState> 
     inCollection: !!userGame,
     status: userGame?.status ?? "notCompleted",
     rating: userGame?.rating ?? 0,
+    platinum: userGame?.platinum ?? false,
   };
 }

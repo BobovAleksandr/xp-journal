@@ -24,6 +24,7 @@ const GameUserControls = async ({ id, isReleased }: GameUserControlsProps) => {
     <GameControls
       isReleased={isReleased}
       rating={userGame?.rating || 0}
+      platinum={userGame?.platinum ?? false}
       status={userGame?.status || ("notCompleted" satisfies TUserGameStatusKey)}
       inCollection={!!userGame}
       gameId={id}

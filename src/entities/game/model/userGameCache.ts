@@ -9,6 +9,7 @@ export type TUserGameState =
       inCollection: boolean;
       status: TUserGameStatusKey;
       rating: number;
+      platinum: boolean;
     };
 
 // Живёт в памяти вкладки: данные пользователя зависят от куки, поэтому в префетч (статический shell)

@@ -8,6 +8,7 @@ export type TGamePayload = {
   payload?: {
     status?: TUserGameStatusKey;
     rating?: number;
+    platinum?: boolean;
     inCollection?: boolean;
   };
 };
@@ -21,12 +22,16 @@ export default function gameReducer(state: TGameState, action: TGamePayload): TG
     case "delete":
       return { ...state, inCollection: false };
 
-    case "update":
+    case "update": {
+      const status = action.payload?.status ?? state.status;
       return {
         ...state,
-        status: action.payload?.status ?? state.status,
+        status,
         rating: action.payload?.rating ?? state.rating,
+        // Платина бывает только у пройденной игры
+        platinum: status === "completed" && (action.payload?.platinum ?? state.platinum),
       };
+    }
 
     case "reset":
       return {
@@ -34,6 +39,7 @@ export default function gameReducer(state: TGameState, action: TGamePayload): TG
         inCollection: action.payload?.inCollection ?? state.inCollection,
         status: action.payload?.status ?? state.status,
         rating: action.payload?.rating ?? state.rating,
+        platinum: action.payload?.platinum ?? state.platinum,
       };
 
     default:

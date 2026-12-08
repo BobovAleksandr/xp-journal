@@ -4,7 +4,6 @@
 export const USER_STATUS_KEYS = [
   "toPlay",
   "completed",
-  "platinum",
   "notCompleted",
   "inProgress",
 ] as const;

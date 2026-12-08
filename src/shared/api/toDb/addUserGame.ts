@@ -18,6 +18,7 @@ export async function addUserGame(gameId: string) {
       select: {
         rating: true,
         status: true,
+        platinum: true,
       },
     });
 

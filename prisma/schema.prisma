@@ -27,7 +27,6 @@ enum UserGameStatus {
   notCompleted
   inProgress
   completed
-  platinum
   toPlay
 }
 
@@ -36,6 +35,8 @@ model UserGame {
   id     Int
   status UserGameStatus
   rating Int
+  // Платина — отметка на пройденной игре (только при статусе completed)
+  platinum Boolean @default(false)
   userId String
   user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
 

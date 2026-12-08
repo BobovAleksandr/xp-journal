@@ -8,7 +8,6 @@ import TwitchIcon from './../ui/GameSiteLink/assets/icons/twitch.svg'
 import notCompletedIcon from "@/shared/assets/xmark-shape.svg";
 import inProgressIcon from "@/shared/assets/pause.svg";
 import completedIcon from "@/shared/assets/check-shape.svg";
-import platinumIcon from "@/shared/assets/medal.svg";
 import toPlayIcon from "@/shared/assets/bookmark.svg";
 import { USER_STATUS_KEYS, type TUserGameStatusKey } from "./filterOptions";
 
@@ -25,10 +24,6 @@ export const USER_GAME_STATUSES: Record<
   completed: {
     value: 'Пройдена',
     icon: completedIcon,
-  },
-  platinum: {
-    value: 'Платина',
-    icon: platinumIcon,
   },
   notCompleted: {
     value: 'Не пройдена',

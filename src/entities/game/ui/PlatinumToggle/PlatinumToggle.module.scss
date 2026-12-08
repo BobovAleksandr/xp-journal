@@ -1,0 +1,98 @@
+@use '@/app/styles/mixins.scss' as *;
+
+// Как иконки-ссылки на сайты игры: голая иконка, без рамки; высота — как у остальных контролов
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  border-radius: var(--border-radius-s);
+  color: var(--color-accent-30);
+  cursor: pointer;
+  @include transition(color);
+
+  &:hover,
+  &:focus-visible,
+  &.toggle__active {
+    color: var(--status-platinum);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-light-25);
+    outline-offset: 2px;
+  }
+}
+
+// Контурный и залитый кубок лежат друг на друге, переключаются плавно
+.icon {
+  grid-area: 1 / 1;
+  @include transition(opacity);
+}
+
+.icon__filled {
+  opacity: 0;
+}
+
+.toggle:hover .icon__filled,
+.toggle:focus-visible .icon__filled,
+.toggle__active .icon__filled {
+  opacity: 1;
+}
+
+.toggle:hover .icon__outline,
+.toggle:focus-visible .icon__outline,
+.toggle__active .icon__outline {
+  opacity: 0;
+}
+
+// Подпись по наведению
+.label {
+  position: absolute;
+  bottom: calc(100% + var(--space-xs));
+  left: 50%;
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--border-radius-xs);
+  background-color: var(--color-dark-50);
+  color: var(--color-light-25);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 2px);
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.toggle:hover .label,
+.toggle:focus-visible .label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+// Вспышка серебристой тени по контуру самой иконки при включении
+.icon__glow {
+  animation: glow 0.7s ease-out;
+}
+
+@keyframes glow {
+  0% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  30% {
+    filter: drop-shadow(0 0 6px var(--status-platinum));
+  }
+  100% {
+    filter: drop-shadow(0 0 0 transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon__glow {
+    animation: none;
+  }
+
+  .icon,
+  .label {
+    transition: none;
+  }
+}

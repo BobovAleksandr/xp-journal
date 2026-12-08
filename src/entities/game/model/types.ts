@@ -49,6 +49,7 @@ export type TGameUser = {
   id: number;
   status: TUserGameStatusKey;
   rating: number;
+  platinum: boolean;
 }
 
 // Тип данных игр для главной страницы с IGDB

@@ -23,6 +23,7 @@ const GameUserControlsFallback = ({ id, isReleased }: GameUserControlsFallbackPr
       isReleased={isReleased}
       rating={cached.rating}
       status={cached.status}
+      platinum={cached.platinum}
       inCollection={cached.inCollection}
       gameId={id}
     />

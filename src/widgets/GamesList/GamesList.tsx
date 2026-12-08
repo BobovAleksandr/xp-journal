@@ -17,7 +17,8 @@ type GamesListProps = {
   games: TUserGameFull[];
 };
 
-type TTabKey = "all" | TUserGameStatusKey;
+// Платина — не статус, а отметка на пройденной игре, но во вкладках стоит отдельным пунктом
+type TTabKey = "all" | TUserGameStatusKey | "platinum";
 
 const GamesList = ({ className, games }: GamesListProps) => {
   const [activeTab, setActiveTab] = useState<TTabKey>("all");
@@ -31,6 +32,7 @@ const GamesList = ({ className, games }: GamesListProps) => {
         inCollection: true,
         status: game.status,
         rating: game.rating,
+        platinum: game.platinum,
       })
     );
   }, [games]);
@@ -53,12 +55,19 @@ const GamesList = ({ className, games }: GamesListProps) => {
       title: USER_GAME_STATUSES[key].value,
       count: counts[key],
     })),
+    {
+      key: "platinum",
+      title: "Платина",
+      count: games.filter((game) => game.platinum).length,
+    },
   ];
 
   const visibleGames =
     activeTab === "all"
       ? games
-      : games.filter((game) => game.status === activeTab);
+      : activeTab === "platinum"
+        ? games.filter((game) => game.platinum)
+        : games.filter((game) => game.status === activeTab);
 
   return (
     <section className={cn(styles.games, className)}>

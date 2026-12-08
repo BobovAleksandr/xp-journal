@@ -11,12 +11,14 @@ import { addUserGame } from "@/shared/api/toDb/addUserGame";
 import deleteUserGame from "@/shared/api/toDb/deleteUserGame";
 import { updateUserGame } from "@/shared/api/toDb/updateUserGame";
 import gameReducer, { TGamePayload } from "./hooks/gameReducer";
+import PlatinumToggle from "@/entities/game/ui/PlatinumToggle/PlatinumToggle";
 import GameRating from "@/entities/game/ui/GameRating/GameRating";
 
 type GameControlsProps = {
   className?: string;
   rating: number;
   status: TUserGameStatusKey;
+  platinum?: boolean;
   inCollection: boolean;
   isReleased: boolean;
   daysToRelease?: number;
@@ -27,12 +29,14 @@ export type TGameState = {
   inCollection: boolean;
   status: TUserGameStatusKey;
   rating: number;
+  platinum: boolean;
   error?: string;
 };
 
 const GameControls = ({
   rating,
   status,
+  platinum = false,
   inCollection,
   isReleased,
   className,
@@ -42,6 +46,7 @@ const GameControls = ({
     inCollection,
     status,
     rating,
+    platinum,
     error: "",
   };
 
@@ -60,8 +65,15 @@ const GameControls = ({
       inCollection: gameState.inCollection,
       status: gameState.status,
       rating: gameState.rating,
+      platinum: gameState.platinum,
     });
-  }, [gameId, gameState.inCollection, gameState.status, gameState.rating]);
+  }, [
+    gameId,
+    gameState.inCollection,
+    gameState.status,
+    gameState.rating,
+    gameState.platinum,
+  ]);
 
   const addedInCollection = isReleased && gameState.inCollection;
 
@@ -87,7 +99,8 @@ const GameControls = ({
         const updated = await updateUserGame(
           String(gameId),
           action.payload?.rating ?? prev.rating,
-          action.payload?.status ?? prev.status
+          action.payload?.status ?? prev.status,
+          action.payload?.platinum ?? prev.platinum
         );
         if (isLatest()) dispatch({ action: "update", payload: updated });
       }
@@ -100,6 +113,7 @@ const GameControls = ({
           inCollection: prev.inCollection,
           status: prev.status,
           rating: prev.rating,
+          platinum: prev.platinum,
         },
       });
     }
@@ -117,6 +131,9 @@ const GameControls = ({
         />
         {gameState.inCollection && (
           <StatusSelect status={gameState.status} action={handleUpdateGame} isReleased={isReleased}/>
+        )}
+        {addedInCollection && gameState.status === "completed" && (
+          <PlatinumToggle platinum={gameState.platinum} action={handleUpdateGame} />
         )}
       </div>
     </section>

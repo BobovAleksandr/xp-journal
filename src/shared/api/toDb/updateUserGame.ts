@@ -8,10 +8,13 @@ import { parseGameId, parseRating, parseStatus } from "./validation";
 export async function updateUserGame(
   gameId: string,
   rating: number,
-  status: TUserGameStatusKey
+  status: TUserGameStatusKey,
+  platinum?: boolean
 ) {
   try {
     const userId = await requireUserId();
+
+    const parsedStatus = parseStatus(status);
 
     const userGame = await prisma.userGame.update({
       where: {
@@ -22,11 +25,14 @@ export async function updateUserGame(
       },
       data: {
         rating: parseRating(rating),
-        status: parseStatus(status),
+        status: parsedStatus,
+        // Платина возможна только у пройденной игры; не передали — не трогаем
+        platinum: parsedStatus === "completed" ? platinum : false,
       },
       select: {
         rating: true,
         status: true,
+        platinum: true,
       },
     });
 

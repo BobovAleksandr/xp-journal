@@ -5,6 +5,7 @@ import Dropdown from "../Dropdown/Dropdown";
 import styles from "./Select.module.scss";
 import cn from "classnames";
 import MenuItem from "../MenuItem/MenuItem";
+import ChevronDown from "@/shared/assets/chevron-down.svg";
 import { ComponentType, SVGProps, useState } from "react";
 
 export type TSelectConfig<Tkey extends string> = Record<
@@ -52,6 +53,7 @@ const Select = <Tkey extends string>({
             className={cn(styles.trigger_button, className)}
           >
             {currentValue ? selectOptions[currentValue].title : "Выбрать..."}
+            <ChevronDown width="1em" height="1em" aria-hidden="true" />
           </Button>
         }
       >

@@ -51,6 +51,7 @@ export default async function Page({
       ...game,
       status: userGame?.status ?? "notCompleted",
       rating: userGame?.rating ?? 0,
+      platinum: userGame?.platinum ?? false,
     };
   });
 
