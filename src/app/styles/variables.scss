@@ -1,24 +1,34 @@
 :root {
 
     // Colors
-  --color-accent-40: hsl(190, 100, 40);
-  --color-accent-30: hsl(190, 100, 30);
-  --color-accent-20: hsl(190, 100, 20);
-  --color-accent-10: hsl(190, 100, 10);
+  // Акцент: приятная бирюза
+  --color-accent-40: hsl(174, 58%, 44%);
+  --color-accent-30: hsl(174, 62%, 33%);
+  --color-accent-20: hsl(175, 56%, 23%);
+  --color-accent-10: hsl(177, 46%, 14%);
 
-  --color-dark-100: hsl(190, 100, 5);
-  --color-dark-50: hsl(190, 50, 5);
-  --color-dark-25: hsl(190, 25, 5);
-  --color-dark-10: hsl(190, 10, 5);
+  // Фоны: сине-серый «слейт» (100 — самый тёмный, 10 — фон страницы)
+  --color-dark-100: hsl(210, 17%, 8%);
+  --color-dark-50: hsl(211, 15%, 16.5%);
+  --color-dark-25: hsl(210, 15%, 13%);
+  --color-dark-10: hsl(210, 15%, 10%);
 
-  --color-light-100: hsl(190, 100, 85); 
-  --color-light-50: hsl(190, 50, 85);
-  --color-light-25: hsl(190, 25, 85);
-  
-  --color-gray-20: #333;
-  --color-gray-40: #666;
-  --color-gray-60: #999;
-  --color-gray-80: #ccc;
+  // Текст
+  --color-light-100: hsl(210, 25%, 94%);
+  --color-light-50: hsl(210, 18%, 80%);
+  --color-light-25: hsl(210, 20%, 86%);
+
+  --color-gray-20: hsl(212, 14%, 20%);
+  --color-gray-40: hsl(212, 10%, 40%);
+  --color-gray-60: hsl(212, 10%, 60%);
+  --color-gray-80: hsl(212, 12%, 80%);
+
+  // Цвета статусов игр
+  --status-toPlay: hsl(198, 88%, 60%);
+  --status-inProgress: hsl(28, 100%, 55%);
+  --status-completed: hsl(145, 63%, 50%);
+  --status-platinum: hsl(210, 30%, 82%);
+  --status-notCompleted: hsl(353, 100%, 68%);
 
     // Gradients
   --gradient-accent-40-30: linear-gradient(var(--color-accent-40), var(--color-accent-30));
