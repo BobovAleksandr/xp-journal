@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "build": "prisma generate && next build --turbopack",
     "start": "next start",
     "lint": "eslint",
-    "test:e2e:build": "cross-env EXPOSE_TESTING_API=1 next build --turbopack",
+    "test:e2e:build": "prisma generate && cross-env EXPOSE_TESTING_API=1 next build --turbopack",
     "test:e2e": "playwright test"
   },
   "dependencies": {
