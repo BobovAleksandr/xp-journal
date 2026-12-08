@@ -121,7 +121,7 @@ const GameControls = ({
 
   return (
     <section className={cn(styles.game_controls, className)}>
-      {addedInCollection && (
+      {addedInCollection && gameState.status !== "toPlay" && (
         <GameRating rating={gameState.rating} action={handleUpdateGame} />
       )}
       <div className={styles.game_controls_actions}>

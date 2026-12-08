@@ -4,23 +4,17 @@
   pointer-events: none;
 }
 
-.avatar {
+.icon {
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: 1em;
+  height: 1em;
   border-radius: 50%;
   @include loading-skeleton;
 }
 
-// Та же ширина, что у имени в ProfileButton
-.name_slot {
-  display: flex;
-  align-items: center;
-  width: 8rem;
-}
-
+// Ширина слова «Профиль»
 .name {
-  width: 80px;
+  width: 4.5rem;
   height: var(--font-size-m);
   border-radius: var(--border-radius-s);
   @include loading-skeleton;

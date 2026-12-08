@@ -24,7 +24,8 @@ export async function updateUserGame(
         },
       },
       data: {
-        rating: parseRating(rating),
+        // У «Хочу пройти» оценки нет
+        rating: parsedStatus === "toPlay" ? 0 : parseRating(rating),
         status: parsedStatus,
         // Платина возможна только у пройденной игры; не передали — не трогаем
         platinum: parsedStatus === "completed" ? platinum : false,

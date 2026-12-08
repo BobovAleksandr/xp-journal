@@ -27,7 +27,8 @@ export default function gameReducer(state: TGameState, action: TGamePayload): TG
       return {
         ...state,
         status,
-        rating: action.payload?.rating ?? state.rating,
+        // Оценка нужна только игре, в которую играли: у «Хочу пройти» её нет
+        rating: status === "toPlay" ? 0 : (action.payload?.rating ?? state.rating),
         // Платина бывает только у пройденной игры
         platinum: status === "completed" && (action.payload?.platinum ?? state.platinum),
       };

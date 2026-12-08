@@ -1,0 +1,26 @@
+// Шапка меню: аватар и имя, не кликается; от пунктов отделена тонкой линией
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-m);
+  min-width: 14rem;
+  padding: var(--space-m);
+  border-bottom: 1px solid var(--color-accent-20);
+  background-color: var(--color-accent-10);
+  color: var(--color-light-100);
+  font-weight: var(--font-weight-semibold);
+}
+
+.avatar {
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

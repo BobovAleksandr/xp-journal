@@ -11,7 +11,8 @@ export const GUEST_ONLY_ROUTES = {
 } as const;
 
 export const AUTH_ONLY_ROUTES = {
-  MY_GAMES: '/games/'
+  MY_GAMES: '/games/',
+  SETTINGS: '/settings/',
 } as const;
 
 export const ENDPOINTS = {

@@ -10,10 +10,8 @@ const HeaderUserSkeleton = () => {
       aria-hidden="true"
       tabIndex={-1}
     >
-      <span className={styles.avatar} />
-      <span className={styles.name_slot}>
-        <span className={styles.name} />
-      </span>
+      <span className={styles.icon} />
+      <span className={styles.name} />
     </Button>
   );
 };

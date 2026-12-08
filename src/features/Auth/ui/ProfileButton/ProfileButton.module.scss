@@ -3,18 +3,3 @@
     cursor: pointer;
   }
 }
-
-.profile_button__avatar {
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center center;
-}
-// Фиксированная ширина имени: кнопка не меняет размер при смене скелетона на реальные данные,
-// поэтому соседние кнопки в шапке не сдвигаются
-.profile_button__name {
-  width: 8rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: start;
-}
