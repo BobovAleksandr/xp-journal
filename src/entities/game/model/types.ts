@@ -137,6 +137,7 @@ export type TIgdbSearchGame = {
   slug: string;
   first_release_date?: number;
   cover?: { id: number; image_id: string };
+  version_parent?: number;
 }
 
 export type TClientSearchGame = Omit<TIgdbSearchGame, "first_release_date" | "cover"> & {

@@ -4,13 +4,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./page.module.scss";
 import GameCard from "@/entities/game/ui/GameCard/GameCard";
 import Loader from "@/shared/components/Loader/Loader";
-import searchGamesByName from "@/shared/api/toIgdb/searchGamesByName";
+import { searchGamesPage } from "@/shared/api/toIgdb/searchGamesByName";
 import { TClientSearchGame } from "@/entities/game/model/types";
+import { hasMorePages } from "./pagination";
 
 type SearchResultsProps = {
   query: string;
   pageSize: number;
   initialGames: TClientSearchGame[];
+  // Смещение для следующей порции (сколько записей уже запрошено у IGDB)
+  initialOffset: number;
   initialHasMore: boolean;
 };
 
@@ -20,16 +23,19 @@ const SearchResults = ({
   query,
   pageSize,
   initialGames,
+  initialOffset,
   initialHasMore,
 }: SearchResultsProps) => {
   const [games, setGames] = useState(initialGames);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
+  // Счётчик загрузок: заставляет заново подписаться на наблюдатель, даже если новых игр не прибавилось
+  const [loadTick, setLoadTick] = useState(0);
 
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const loadingRef = useRef(false);
-  const offsetRef = useRef(initialGames.length);
+  const offsetRef = useRef(initialOffset);
 
   const loadMore = useCallback(async () => {
     if (loadingRef.current) return;
@@ -38,25 +44,25 @@ const SearchResults = ({
     setHasError(false);
 
     try {
-      // Берём на одну игру больше, чтобы понять, есть ли ещё результаты
-      const found = await searchGamesByName(
+      const { games: next, rawCount } = await searchGamesPage(
         query,
-        pageSize + 1,
+        pageSize,
         offsetRef.current
       );
-      const next = found.slice(0, pageSize);
-      offsetRef.current += next.length;
+      // Смещение растёт на запрошенный размер порции, а не на число полученных записей
+      offsetRef.current += pageSize;
 
       setGames((prev) => {
         const known = new Set(prev.map((game) => game.id));
         return [...prev, ...next.filter((game) => !known.has(game.id))];
       });
-      setHasMore(found.length > pageSize);
+      setHasMore(hasMorePages(rawCount, pageSize));
     } catch {
       setHasError(true);
     } finally {
       loadingRef.current = false;
       setIsLoading(false);
+      setLoadTick((tick) => tick + 1);
     }
   }, [query, pageSize]);
 
@@ -73,7 +79,7 @@ const SearchResults = ({
 
     observer.observe(sentinel);
     return () => observer.disconnect();
-  }, [hasMore, hasError, loadMore, games.length]);
+  }, [hasMore, hasError, loadMore, loadTick]);
 
   return (
     <>
