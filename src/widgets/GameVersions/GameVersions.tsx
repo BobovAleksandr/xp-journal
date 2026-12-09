@@ -1,10 +1,9 @@
-import getGameVersions from "@/shared/api/toIgdb/getGameVersions";
 import PageSection from "@/shared/components/PageSection/PageSection";
 import GamesRail from "@/widgets/GamesRail/GamesRail";
-import type { TGameVersionKind } from "@/entities/game/model/types";
+import type { TGameVersion, TGameVersionKind } from "@/entities/game/model/types";
 
 type GameVersionsProps = {
-  gameId: number;
+  versions: TGameVersion[];
 };
 
 const KIND_TITLES: Record<TGameVersionKind, string> = {
@@ -15,9 +14,7 @@ const KIND_TITLES: Record<TGameVersionKind, string> = {
 };
 
 // Оригинал, ремейки, ремастеры и порты: помогает выбрать, какую версию проходить
-const GameVersions = async ({ gameId }: GameVersionsProps) => {
-  const versions = await getGameVersions(gameId);
-
+const GameVersions = ({ versions }: GameVersionsProps) => {
   if (versions.length === 0) return null;
 
   return (

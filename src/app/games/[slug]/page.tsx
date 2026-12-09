@@ -10,8 +10,7 @@ import Expansions from "@/widgets/Expansions/Expansions";
 import { notFound } from "next/navigation";
 import Screenshots from "@/widgets/Screenshots/Screenshots";
 import Videos from "@/widgets/Videos/Videos";
-import { Suspense } from "react";
-import getTimeToBeat from "@/shared/api/toIgdb/getTimeToBeat";
+import getGameExtras from "@/shared/api/toIgdb/getGameExtras";
 import GameSeries from "@/widgets/GameSeries/GameSeries";
 import GameVersions from "@/widgets/GameVersions/GameVersions";
 
@@ -44,7 +43,12 @@ export default async function GamePage({ params }: GamePageProps) {
     summary,
   } = game;
 
-  const timeToBeat = await getTimeToBeat(id);
+  // Побочные данные: если IGDB не ответил, страница игры остаётся целой
+  const { timeToBeat, series, versions } = await getGameExtras(id, collection?.slug).catch(() => ({
+    timeToBeat: null,
+    series: [],
+    versions: [],
+  }));
 
   const publishers: TCompany[] = companies ? companies.filter((c) => c.publisher).map((c) => c.company) : [];
   const developers: TCompany[] = companies ? companies.filter((c) => c.developer).map((c) => c.company) : [];
@@ -80,15 +84,9 @@ export default async function GamePage({ params }: GamePageProps) {
         <Expansions expansions={sortedExpansions}
       />}
 
-      {collection && (
-        <Suspense fallback={null}>
-          <GameSeries collection={collection} currentGameId={id} />
-        </Suspense>
-      )}
+      {collection && <GameSeries collection={collection} currentGameId={id} games={series} />}
 
-      <Suspense fallback={null}>
-        <GameVersions gameId={id} />
-      </Suspense>
+      <GameVersions versions={versions} />
 
       {screenshots && screenshots.length > 0 && 
         <Screenshots screenshots={screenshots} gameName={name}

@@ -24,18 +24,43 @@ export type TIgdbReleaseGame = {
   cover?: { id: number; image_id: string };
 };
 
+const RATE_LIMIT_RETRIES = 3;
+const RATE_LIMIT_DELAY_MS = 350;
+
+// IGDB пускает 4 запроса в секунду, а страница игры бьёт по нему параллельно:
+// при 429 ждём и повторяем, а не роняем страницу
 export async function igdbPost<T>(endpoint: string, body: string): Promise<T> {
-  const response = await fetch(`${BASE_URL}${endpoint}`, {
-    method: "POST",
-    headers: await getIgdbHeaders(),
-    body,
-  });
+  for (let attempt = 0; ; attempt++) {
+    const response = await fetch(`${BASE_URL}${endpoint}`, {
+      method: "POST",
+      headers: await getIgdbHeaders(),
+      body,
+    });
 
-  if (!response.ok) {
-    throw new Error(`${response.status} - ${response.statusText}`);
+    if (response.status === 429 && attempt < RATE_LIMIT_RETRIES) {
+      await new Promise((resolve) => setTimeout(resolve, RATE_LIMIT_DELAY_MS * (attempt + 1)));
+      continue;
+    }
+
+    if (!response.ok) {
+      throw new Error(`${response.status} - ${response.statusText}`);
+    }
+
+    return response.json();
   }
+}
 
-  return response.json();
+// Несколько запросов одним HTTP-вызовом (до 10): IGDB считает это одним запросом.
+// Возвращает результаты по имени, которое дали запросу
+export async function igdbMultiQuery(
+  queries: { endpoint: string; name: string; body: string }[]
+): Promise<Record<string, unknown[]>> {
+  const body = queries
+    .map(({ endpoint, name, body }) => `query ${endpoint.replace(/\/$/, "")} "${name}" { ${body} };`)
+    .join("\n");
+
+  const data = await igdbPost<{ name: string; result: unknown[] }[]>("multiquery", body);
+  return Object.fromEntries(data.map(({ name, result }) => [name, result ?? []]));
 }
 
 export function toClientGame({ id, slug, name, cover }: TIgdbReleaseGame): TClientGame {
