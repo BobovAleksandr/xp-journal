@@ -41,7 +41,7 @@ const Fact = (props: GameFactProps) => {
 
   return (
     <li className={cn(styles.game_fact, variant === "chips" && styles.game_fact__chips, className)}>
-      <Span weight="semibold" className={styles.game_fact__title}>
+      <Span className={styles.game_fact__title}>
         {title}
       </Span>
 

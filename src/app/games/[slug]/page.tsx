@@ -14,7 +14,6 @@ import { Suspense } from "react";
 import getTimeToBeat from "@/shared/api/toIgdb/getTimeToBeat";
 import GameSeries from "@/widgets/GameSeries/GameSeries";
 import GameVersions from "@/widgets/GameVersions/GameVersions";
-import BackButton from "@/shared/components/BackButton/BackButton";
 
 type GamePageProps = {
   params: Promise<{ slug: string }>;
@@ -38,6 +37,7 @@ export default async function GamePage({ params }: GamePageProps) {
     websites,
     genres,
     platforms,
+    platformReleases,
     expansions,
     screenshots,
     videos,
@@ -57,19 +57,17 @@ export default async function GamePage({ params }: GamePageProps) {
 
   return (
     <>
-      <BackButton />
-
       <GameTitle name={name} gameType={gameType} gameStatus={gameStatus} />
       
       <GameInfo
         genres={genres}
         platforms={platforms}
+        platformReleases={platformReleases}
         cover={cover}
         name={name}
         releaseDate={releaseDate}
         developers={developers}
         publishers={publishers}
-        collection={collection}
         websites={filteredWebsites}
         id={id}
         isReleased={isReleased}

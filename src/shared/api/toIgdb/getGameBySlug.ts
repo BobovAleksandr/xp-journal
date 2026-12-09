@@ -3,6 +3,17 @@ import {BASE_URL, ENDPOINTS} from "@/app/constants";
 import { getIgdbHeaders, isValidSlug } from "./igdb";
 import {TGameClient, TGameIgdb} from "@/entities/game/model/types";
 
+// IGDB отдаёт даты по регионам; на платформе берём самую раннюю
+function getPlatformReleases(releaseDates: TGameIgdb["release_dates"]): Record<string, number> {
+  const result: Record<string, number> = {};
+  releaseDates?.forEach(({ platform, date }) => {
+    if (!platform || !date) return;
+    const key = String(platform);
+    if (result[key] === undefined || date < result[key]) result[key] = date;
+  });
+  return result;
+}
+
 export default async function getGameBySlug(slug: string): Promise<TGameClient | null> {
   "use cache: remote";
   cacheLife("hours");
@@ -39,6 +50,8 @@ export default async function getGameBySlug(slug: string): Promise<TGameClient |
       expansions.first_release_date,
       expansions.cover.image_id,
       expansions.slug,
+      release_dates.platform,
+      release_dates.date,
       summary;
     where slug = "${slug}";
     limit 1;
@@ -54,11 +67,12 @@ export default async function getGameBySlug(slug: string): Promise<TGameClient |
   if (!data[0]) return null
 
   // Мапим и переименовываем поля в camelCase
-  const { first_release_date, involved_companies, game_type, game_status, cover, screenshots, videos, collections, expansions, ...rest } = data[0];
+  const { first_release_date, involved_companies, game_type, game_status, cover, screenshots, videos, collections, expansions, release_dates, ...rest } = data[0];
 
   return {
     ...rest,
     releaseDate: first_release_date,
+    platformReleases: getPlatformReleases(release_dates),
     companies: involved_companies,
     gameType: game_type,
     gameStatus: game_status,

@@ -1,0 +1,13 @@
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+  margin-block-end: var(--space-xl);
+
+  // Отступ у H1 общий для страниц, а здесь его держит сама строка
+  .title {
+    min-width: 0;
+    margin: 0;
+  }
+}

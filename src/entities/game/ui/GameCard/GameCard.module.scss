@@ -47,14 +47,27 @@
   pointer-events: none;
   @include transition(opacity);
 
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  align-items: center;
 
   &__always {
     opacity: 1;
   }
+}
+
+.name_text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.name_date {
+  color: var(--color-gray-80);
+  font-size: var(--font-size-s);
+  font-variant-numeric: tabular-nums;
 }
 
 .card:focus-visible .name {

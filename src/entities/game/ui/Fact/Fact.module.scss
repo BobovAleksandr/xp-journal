@@ -11,6 +11,8 @@
 
 .game_fact__title {
   min-width: 150px;
+  // Подпись тише значения: так блок фактов читается легче
+  color: var(--color-gray-60);
 }
 
 .game_fact__values {

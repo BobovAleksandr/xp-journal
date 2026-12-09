@@ -1,0 +1,29 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+}
+
+.text {
+  &__clamped {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--lines);
+    overflow: hidden;
+  }
+}
+
+.toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-40);
+  font-family: inherit;
+  font-size: var(--font-size-m);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

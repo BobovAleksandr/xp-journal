@@ -1,8 +1,7 @@
 import { GAME_STATUS, GAME_TYPE } from "@/entities/game/model/constants";
 import styles from "./GameTitle.module.scss";
-import cn from "classnames";
 import Chips from "@/shared/components/Chips/Chips";
-import { H1 } from "@/shared/components/Typography/Typography";
+import PageHeading from "@/shared/components/PageHeading/PageHeading";
 import { TGameClient } from "@/entities/game/model/types";
 
 type TGameTitle = Pick<TGameClient, "name" | "gameType" | "gameStatus">;
@@ -11,19 +10,36 @@ type GameTitleProps = TGameTitle & {
   className?: string;
 };
 
+// Основная игра — тип по умолчанию, плашкой его не отмечаем: она нужна для ремейков, DLC и т.п.
+const DEFAULT_GAME_TYPE = "0";
+
 const GameTitle = ({ name, gameType, gameStatus, className }: GameTitleProps) => {
+  // IGDB отдаёт тип числом, ключи справочника — строки, поэтому сравниваем как строки
+  const typeLabel = String(gameType) !== DEFAULT_GAME_TYPE ? GAME_TYPE[gameType] : undefined;
+  const statusLabel = GAME_STATUS[gameStatus];
+
   return (
-    <section className={cn(styles.game_title, className)}>
-      <H1>{name}</H1>
-      <ul className={styles.chipses}>
-        {GAME_TYPE[gameType] && (
-          <Chips variant="outline">{GAME_TYPE[gameType]}</Chips>
-        )}
-        {GAME_STATUS[gameStatus] && (
-          <Chips variant="outline">{GAME_STATUS[gameStatus]}</Chips>
-        )}
-      </ul>
-    </section>
+    <PageHeading
+      className={className}
+      aside={
+        (typeLabel || statusLabel) && (
+          <ul className={styles.chipses}>
+            {typeLabel && (
+              <li>
+                <Chips variant="muted">{typeLabel}</Chips>
+              </li>
+            )}
+            {statusLabel && (
+              <li>
+                <Chips variant="default">{statusLabel}</Chips>
+              </li>
+            )}
+          </ul>
+        )
+      }
+    >
+      {name}
+    </PageHeading>
   );
 };
 

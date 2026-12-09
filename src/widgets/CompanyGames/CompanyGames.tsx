@@ -81,6 +81,7 @@ const CompanyGames = ({ games, series }: CompanyGamesProps) => {
                 name={game.name}
                 slug={game.slug}
                 cover={game.cover?.imageId}
+                releaseDate={game.releaseDate}
               />
             </li>
           ))}

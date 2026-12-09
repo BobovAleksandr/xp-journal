@@ -1,11 +1,21 @@
 "use client";
 
-import { useCallback, useId, useLayoutEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type SyntheticEvent,
+} from "react";
 import Link from "next/link";
 import styles from "./ChipLinks.module.scss";
 import Chips from "../Chips/Chips";
 
 const COLLAPSED_ROWS = 2;
+
+type TTooltip = { text: string; x: number; y: number };
 
 type TChipLink = {
   children: string;
@@ -23,6 +33,7 @@ const ChipLinks = ({ links }: ChipLinksProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const [collapsedHeight, setCollapsedHeight] = useState<number>();
   const [hiddenCount, setHiddenCount] = useState(0);
+  const [tooltip, setTooltip] = useState<TTooltip | null>(null);
 
   const measure = useCallback(() => {
     const list = listRef.current;
@@ -54,6 +65,23 @@ const ChipLinks = ({ links }: ChipLinksProps) => {
     return () => observer.disconnect();
   }, [measure, links]);
 
+  // Подсказка с полным названием нужна, только если чипс обрезан многоточием.
+  // Рисуем её через fixed: список обрезает содержимое (overflow: hidden), и обычная подсказка бы пропала
+  const showTooltip = (event: SyntheticEvent<HTMLElement>, text: string) => {
+    const chip = event.currentTarget.firstElementChild as HTMLElement | null;
+    if (!chip || chip.scrollWidth <= chip.clientWidth) return;
+
+    const rect = chip.getBoundingClientRect();
+    setTooltip({ text, x: rect.left + rect.width / 2, y: rect.top });
+  };
+  const hideTooltip = () => setTooltip(null);
+
+  useEffect(() => {
+    if (!tooltip) return;
+    window.addEventListener("scroll", hideTooltip, { passive: true, capture: true });
+    return () => window.removeEventListener("scroll", hideTooltip, { capture: true });
+  }, [tooltip]);
+
   const isCollapsed = collapsedHeight !== undefined && !isExpanded;
 
   return (
@@ -66,8 +94,17 @@ const ChipLinks = ({ links }: ChipLinksProps) => {
       >
         {links.map(({ href, children }) => (
           <li key={href}>
-            <Link href={href} className={styles.link}>
-              <Chips variant="outline">{children}</Chips>
+            <Link
+              href={href}
+              className={styles.link}
+              onMouseEnter={(event) => showTooltip(event, children)}
+              onMouseLeave={hideTooltip}
+              onFocus={(event) => showTooltip(event, children)}
+              onBlur={hideTooltip}
+            >
+              <Chips variant="outline" className={styles.chip}>
+                {children}
+              </Chips>
             </Link>
           </li>
         ))}
@@ -83,6 +120,16 @@ const ChipLinks = ({ links }: ChipLinksProps) => {
         >
           {isExpanded ? "Скрыть" : `Показать ещё ${hiddenCount}`}
         </button>
+      )}
+
+      {tooltip && (
+        <span
+          role="tooltip"
+          className={styles.tooltip}
+          style={{ left: tooltip.x, top: tooltip.y }}
+        >
+          {tooltip.text}
+        </span>
       )}
     </div>
   );

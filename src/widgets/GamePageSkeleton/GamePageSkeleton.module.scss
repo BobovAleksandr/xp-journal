@@ -1,31 +1,5 @@
 @use '@/app/styles/mixins.scss' as *;
 
-.title {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-}
-
-.title_name {
-  width: min(24rem, 60%);
-  height: var(--font-size-xxl);
-  margin-block-end: var(--space-xl);
-  border-radius: var(--border-radius-s);
-  @include loading-skeleton;
-}
-
-.chips {
-  display: flex;
-  gap: var(--space-m);
-}
-
-.chip {
-  width: 7rem;
-  height: 2.25rem;
-  border-radius: var(--border-radius-s);
-  @include loading-skeleton;
-}
-
 .content {
   display: flex;
   gap: var(--space-xl);

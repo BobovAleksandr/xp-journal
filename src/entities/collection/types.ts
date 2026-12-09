@@ -6,5 +6,5 @@ export type TIgdbCollection = {
 }
 
 export type TClientCollection = Omit<TIgdbCollection, "games"> & {
-  games: TClientGame[];
+  games: (TClientGame & { releaseDate?: number })[];
 }

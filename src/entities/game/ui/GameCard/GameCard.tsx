@@ -12,6 +12,7 @@ import {
 } from "@/entities/game/model/userGameCache";
 import { getUserGameState } from "@/shared/api/toDb/getUserGameState";
 import { getUserGameStates } from "@/shared/api/toDb/getUserGameStates";
+import convertDate from "@/shared/utils/convertDate";
 import GameCover from "../GameCover/GameCover";
 import GameStatusBadge from "../GameStatusBadge/GameStatusBadge";
 
@@ -22,6 +23,8 @@ type GameCardProps = {
   slug: string;
   cover?: string;
   name: string;
+  // Дата выхода (unix-время): показываем под названием по наведению
+  releaseDate?: number;
   // Значок статуса игры из коллекции пользователя; на «Моих играх» он не нужен
   showStatus?: boolean;
 };
@@ -30,6 +33,7 @@ const GameCard = ({
   cover,
   slug,
   name,
+  releaseDate,
   className,
   gameId,
   showStatus = true,
@@ -63,7 +67,8 @@ const GameCard = ({
         aria-hidden="true"
         className={cn(styles.name, { [styles.name__always]: !cover })}
       >
-        {name}
+        <span className={styles.name_text}>{name}</span>
+        {releaseDate && <span className={styles.name_date}>{convertDate(releaseDate)}</span>}
       </span>
       {userGame?.loggedIn && userGame.inCollection && (
         <GameStatusBadge status={userGame.status} />

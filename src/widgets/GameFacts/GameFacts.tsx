@@ -3,14 +3,14 @@ import styles from "./GameFacts.module.scss";
 import cn from "classnames";
 import {
   TCompany,
-  TCollection,
   TPltaform,
   TGenre,
   TTimeToBeat,
 } from "@/entities/game/model/types";
-import { GENRES, PLATFORMS } from "@/entities/game/model/constants";
+import { GENRES } from "@/entities/game/model/constants";
 import TimeToBeat from "@/entities/game/ui/TimeToBeat/TimeToBeat";
 import convertDate from "@/shared/utils/convertDate";
+import PlatformIcons from "@/entities/game/ui/PlatformIcons/PlatformIcons";
 import { PUBLIC_ROUTES } from "@/app/constants";
 
 type GameFactsProps = {
@@ -18,10 +18,10 @@ type GameFactsProps = {
   releaseDate?: number;
   developers?: TCompany[];
   publishers?: TCompany[];
-  collection?: TCollection;
   isReleased: boolean;
   daysToRelease?: number;
   platforms: TPltaform[];
+  platformReleases?: Record<string, number>;
   genres: TGenre[];
   timeToBeat?: TTimeToBeat | null;
 };
@@ -30,11 +30,11 @@ const GameFacts = ({
   releaseDate,
   developers,
   publishers,
-  collection,
   className,
   isReleased,
   daysToRelease,
   platforms,
+  platformReleases,
   genres,
   timeToBeat,
 }: GameFactsProps) => {
@@ -52,14 +52,17 @@ const GameFacts = ({
   }));
 
   const shouldShowDevelopers = developers && developers.length > 0 && developersLinks && developersLinks.length > 0;
-  const shouldShowPublishers = publishers && publishers.length > 0 && publishersLinks && publishersLinks.length > 0;
+  // Один и тот же состав разработчиков и издателей (Capcom и Capcom) показываем одной строкой
+  const isSameCompanies =
+    !!developers?.length &&
+    developers.length === publishers?.length &&
+    developers.every((dev) => publishers.some((pub) => pub.slug === dev.slug));
 
-  // Названия по-русски из справочников фильтра; для редких жанров и платформ остаётся название IGDB
+  const shouldShowPublishers = !isSameCompanies && publishers && publishers.length > 0 && publishersLinks && publishersLinks.length > 0;
+
+  // Названия жанров по-русски из справочника фильтра; для редких остаётся название IGDB
   const genresStringArray = genres?.map(
     (genre) => GENRES[String(genre.id) as keyof typeof GENRES] ?? genre.name
-  )
-  const platformsStringArray = platforms?.map(
-    (platform) => PLATFORMS[String(platform.id) as keyof typeof PLATFORMS] ?? platform.name
   )
 
   return (
@@ -82,29 +85,21 @@ const GameFacts = ({
 
         {shouldShowDevelopers && (
           <Fact
-            variant="link"
-            title={developersLinks.length > 1 ? "Разработчики" : "Разработчик"}
+            variant="chips"
+            title={
+              isSameCompanies
+                ? developersLinks.length > 1 ? "Разработчики и издатели" : "Разработчик и издатель"
+                : developersLinks.length > 1 ? "Разработчики" : "Разработчик"
+            }
             content={developersLinks}
           />
         )}
 
         {shouldShowPublishers && (
           <Fact
-            variant="link"
+            variant="chips"
             title={publishersLinks.length > 1 ? "Издатели" : "Издатель"}
             content={publishersLinks}
-          />
-        )}
-
-        {collection && (
-          <Fact
-            variant="link"
-            title="Серия"
-            content={{
-              children: collection.name,
-              href: `${PUBLIC_ROUTES.COLLECTIONS}${collection.slug}`,
-              variant: "internal",
-            }}
           />
         )}
       </ul>
@@ -112,11 +107,11 @@ const GameFacts = ({
       
         <ul className={cn(styles.facts_group, styles.facts_group__second)}>
 
-        {platforms && platformsStringArray && (
+        {platforms && platforms.length > 0 && (
           <Fact
-            variant="text"
-            title={platformsStringArray.length > 1 ? "Платформы" : "Платформа"}
-            content={platformsStringArray.join(", ")}
+            variant="node"
+            title={platforms.length > 1 ? "Платформы" : "Платформа"}
+            content={<PlatformIcons platforms={platforms} releases={platformReleases} />}
           />
         )}
 

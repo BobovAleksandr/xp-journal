@@ -1,0 +1,62 @@
+@use '@/app/styles/mixins.scss' as *;
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+}
+
+.platform {
+  position: relative;
+  display: flex;
+}
+
+.icon {
+  display: flex;
+  color: var(--color-light-25);
+  border-radius: var(--border-radius-xs);
+  cursor: default;
+  @include transition(color);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-light-100);
+  }
+}
+
+.tooltip {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: max-content;
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--border-radius-xs);
+  background-color: var(--color-dark-50);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 40%);
+  font-size: var(--font-size-s);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.platform:hover .tooltip,
+.platform:focus-within .tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.tooltip_row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-l);
+}
+
+.tooltip_date {
+  color: var(--color-gray-80);
+  font-variant-numeric: tabular-nums;
+}

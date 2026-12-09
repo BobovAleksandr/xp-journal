@@ -43,10 +43,11 @@ export default async function getGamesByCollection(
       name: collection.name,
       games: collection.games
         .filter((game) => matchesIgdbFilters(game, filters))
-        .map(({ id, slug, name, cover }) => ({
+        .map(({ id, slug, name, cover, first_release_date }) => ({
           id,
           slug,
           name,
+          releaseDate: first_release_date,
           cover: cover ? { id: cover.id, imageId: cover.image_id } : undefined,
         })),
     };

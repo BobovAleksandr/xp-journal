@@ -14,4 +14,12 @@ $border-radius: 2px;
     padding: var(--space-xs) var(--space-m);
     background: transparent;
   }
+
+  // Тихая плашка-метка: не похожа на кнопку и не спорит с заголовком
+  &--muted {
+    padding: var(--space-xs) var(--space-m);
+    background: var(--color-dark-50);
+    color: var(--color-gray-80);
+    font-size: var(--font-size-s);
+  }
 }

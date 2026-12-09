@@ -18,7 +18,13 @@ export type TGameIgdb = {
   platforms: TPltaform[];
   genres: TGenre[];
   expansions?: TIgdbExpansion[];
+  release_dates?: TIgdbReleaseDate[];
   summary?: string;
+};
+
+export type TIgdbReleaseDate = {
+  platform?: number;
+  date?: number;
 };
 
 // Тип данных игры в проекте
@@ -31,9 +37,12 @@ export type TGameClient = Omit<TGameIgdb,
   "screenshots" |
   "videos" |
   "collections" |
-  "expansions"
+  "expansions" |
+  "release_dates"
 > & {
   releaseDate?: number;
+  // Самая ранняя дата выхода на каждой платформе: id платформы → unix-время
+  platformReleases?: Record<string, number>;
   companies: TInvolvedCompany[];
   gameType: TGameType;
   gameStatus: TGameStatus;

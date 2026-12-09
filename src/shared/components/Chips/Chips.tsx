@@ -4,7 +4,7 @@ import cn from "classnames";
 
 type ChipsProps = {
   children: string;
-  variant?: "default" | "outline";
+  variant?: "default" | "outline" | "muted";
   className?: string;
 };
 

@@ -5,7 +5,6 @@ import GameFacts from "../GameFacts/GameFacts";
 import {
   TClientImage,
   TCompany,
-  TCollection,
   TWebsite,
   TPltaform,
   TGenre,
@@ -15,7 +14,7 @@ import GameSiteLinks from "../GameSiteLinks/GameSiteLinks";
 import { Suspense } from "react";
 import GameUserControls from "./GameUserControls";
 import GameUserControlsFallback from "./GameUserControlsFallback";
-import { P } from "@/shared/components/Typography/Typography";
+import ExpandableText from "@/shared/components/ExpandableText/ExpandableText";
 
 type GameInfoProps = {
   id: number;
@@ -25,11 +24,11 @@ type GameInfoProps = {
   releaseDate?: number;
   developers?: TCompany[];
   publishers?: TCompany[];
-  collection?: TCollection;
   websites?: TWebsite[];
   isReleased: boolean;
   daysToRelease?: number;
   platforms: TPltaform[];
+  platformReleases?: Record<string, number>;
   genres: TGenre[];
   summary?: string;
   timeToBeat?: TTimeToBeat | null;
@@ -41,13 +40,13 @@ const GameInfo = ({
   releaseDate,
   developers,
   publishers,
-  collection,
   className,
   websites,
   id,
   isReleased,
   daysToRelease,
   platforms,
+  platformReleases,
   genres,
   summary,
   timeToBeat,
@@ -62,12 +61,14 @@ const GameInfo = ({
           daysToRelease={daysToRelease}
           developers={developers}
           publishers={publishers}
-          collection={collection}
           platforms={platforms}
+          platformReleases={platformReleases}
           genres={genres}
           timeToBeat={timeToBeat}
         />
-        {summary && <P className={styles.game_summary}>{summary}</P>}
+        {summary && (
+          <ExpandableText className={styles.game_summary}>{summary}</ExpandableText>
+        )}
         <div className={styles.game_interactives}>
           <Suspense
             fallback={<GameUserControlsFallback id={id} isReleased={isReleased} />}

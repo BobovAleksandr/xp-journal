@@ -6,6 +6,7 @@ import GameCard from "@/entities/game/ui/GameCard/GameCard";
 import Loader from "@/shared/components/Loader/Loader";
 import { searchGamesPage } from "@/shared/api/toIgdb/searchGamesByName";
 import { TClientSearchGame } from "@/entities/game/model/types";
+import { sortByReleaseDateDesc } from "@/shared/utils/sortByReleaseDate";
 import { hasMorePages } from "./pagination";
 
 type SearchResultsProps = {
@@ -26,7 +27,9 @@ const SearchResults = ({
   initialOffset,
   initialHasMore,
 }: SearchResultsProps) => {
-  const [games, setGames] = useState(initialGames);
+  const [games, setGames] = useState(() =>
+    sortByReleaseDateDesc(initialGames, (game) => game.releaseDate)
+  );
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [isLoading, setIsLoading] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -54,7 +57,15 @@ const SearchResults = ({
 
       setGames((prev) => {
         const known = new Set(prev.map((game) => game.id));
-        return [...prev, ...next.filter((game) => !known.has(game.id))];
+        // IGDB не умеет сортировать поиск, поэтому новые сверху только внутри порции:
+        // уже показанные игры не прыгают при подгрузке
+        return [
+          ...prev,
+          ...sortByReleaseDateDesc(
+            next.filter((game) => !known.has(game.id)),
+            (game) => game.releaseDate
+          ),
+        ];
       });
       setHasMore(hasMorePages(rawCount, pageSize));
     } catch {
@@ -91,6 +102,7 @@ const SearchResults = ({
               slug={game.slug}
               cover={game.cover?.imageId}
               name={game.name}
+              releaseDate={game.releaseDate}
             />
             <div className={styles.caption}>
               <span className={styles.name} title={game.name}>

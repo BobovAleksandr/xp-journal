@@ -12,6 +12,7 @@ type BackButtonProps = {
   fallbackHref?: string;
 };
 
+// Кнопка-стрелка: подпись «Назад» только для скринридеров и подсказки, чтобы не занимать место
 const BackButton = ({ className, fallbackHref = "/games/" }: BackButtonProps) => {
   const router = useRouter();
 
@@ -28,9 +29,10 @@ const BackButton = ({ className, fallbackHref = "/games/" }: BackButtonProps) =>
       variant="outline"
       icon={ChevronLeft}
       onClick={handleClick}
+      title="Назад"
       className={cn(styles.back, className)}
     >
-      Назад
+      <span className={styles.label}>Назад</span>
     </Button>
   );
 };

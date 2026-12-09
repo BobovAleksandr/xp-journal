@@ -10,13 +10,42 @@
 
 .list {
   display: flex;
+  max-width: 100%;
   flex-wrap: wrap;
   gap: var(--space-s);
   overflow: hidden;
 }
 
+.list > li {
+  max-width: 100%;
+}
+
+// Длинное название не переносится, а обрезается многоточием
+.chip {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 20;
+  max-width: min(24rem, 90vw);
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--border-radius-xs);
+  background-color: var(--color-dark-50);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 40%);
+  font-size: var(--font-size-s);
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 0.5rem));
+}
+
 .link {
   display: inline-flex;
+  max-width: 100%;
+  min-width: 0;
   border-radius: var(--border-radius-s);
   background-color: transparent;
   color: inherit;

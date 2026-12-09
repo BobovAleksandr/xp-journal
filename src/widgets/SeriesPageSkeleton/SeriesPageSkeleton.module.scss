@@ -1,14 +1,5 @@
 @use '@/app/styles/mixins.scss' as *;
 
-.title {
-  display: block;
-  width: min(28rem, 70%);
-  height: var(--font-size-xxl);
-  margin-block-end: var(--space-xl);
-  border-radius: var(--border-radius-s);
-  @include loading-skeleton;
-}
-
 .games_list {
   display: flex;
   flex-wrap: wrap;

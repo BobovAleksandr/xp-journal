@@ -1,4 +1,12 @@
+@use '@/app/styles/mixins.scss' as *;
+
 .back {
-  width: max-content;
-  margin-block-end: var(--space-l);
+  flex: none;
+  width: var(--control-height);
+  padding: 0;
+  font-size: var(--font-size-l);
+}
+
+.label {
+  @include visually-hidden;
 }

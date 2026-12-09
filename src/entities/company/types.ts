@@ -51,7 +51,9 @@ export type TClientCompanyGame =
 
 // Игра компании для плитки (на клиенте)
 export type TCompanyGameCard =
-  Pick<TClientCompanyGame, "id" | "name" | "slug" | "cover" | "developer" | "publisher">
+  Pick<TClientCompanyGame, "id" | "name" | "slug" | "cover" | "developer" | "publisher"> & {
+    releaseDate?: number;
+  }
 
 // Франшиза компании и роли, в которых компания участвовала в её играх
 export type TCompanySeries = TCollection & TCompanyStatuses

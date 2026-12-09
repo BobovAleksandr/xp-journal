@@ -6,4 +6,6 @@
 .dropdown_menu {
   position: absolute;
   top: calc(100% + 8px);
+  // Меню поверх карточек и других позиционированных блоков страницы
+  z-index: 10;
 }

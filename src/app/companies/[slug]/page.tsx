@@ -1,6 +1,5 @@
 import styles from "./page.module.scss";
 import PageSection from "@/shared/components/PageSection/PageSection";
-import { H1 } from "@/shared/components/Typography/Typography";
 import { notFound } from "next/navigation";
 import getCompanyBySlug from "@/shared/api/toIgdb/getCompanyBySlug";
 import getGamesByCompany from "@/shared/api/toIgdb/getGamesByCompany";
@@ -12,7 +11,8 @@ import { buildImageUrl } from "@/shared/utils/buildImageUrl";
 import { COMPANY_STATUSES, TCompanySeries } from "@/entities/company/types";
 import Fact from "@/entities/game/ui/Fact/Fact";
 import { PUBLIC_ROUTES } from "@/app/constants";
-import BackButton from "@/shared/components/BackButton/BackButton";
+import { sortByReleaseDateDesc } from "@/shared/utils/sortByReleaseDate";
+import PageHeading from "@/shared/components/PageHeading/PageHeading";
 import {
   convertUrlToFilter,
   getIgdbFilters,
@@ -60,8 +60,8 @@ export default async function CompanyPage({ params, searchParams }: CompanyPageP
   );
 
   const igdbFilters = getIgdbFilters(filters);
-  const games = allGames
-    .filter(
+  const games = sortByReleaseDateDesc(
+    allGames.filter(
       (game) =>
         matchesIgdbFilters(game, igdbFilters) &&
         matchesName(game.name, filters.name) &&
@@ -69,15 +69,17 @@ export default async function CompanyPage({ params, searchParams }: CompanyPageP
           game.series.some(({ slug: seriesSlug }) =>
             filters.series.includes(seriesSlug)
           ))
-    )
-    .map(({ id, name, slug: gameSlug, cover, developer, publisher }) => ({
-      id,
-      name,
-      slug: gameSlug,
-      cover,
-      developer,
-      publisher,
-    }));
+    ),
+    (game) => game.first_release_date
+  ).map(({ id, name, slug: gameSlug, cover, developer, publisher, first_release_date }) => ({
+    id,
+    name,
+    slug: gameSlug,
+    cover,
+    developer,
+    publisher,
+    releaseDate: first_release_date,
+  }));
 
   // IGDB отдаёт страну числовым кодом ISO 3166-1
   const countryName = company.country
@@ -86,8 +88,7 @@ export default async function CompanyPage({ params, searchParams }: CompanyPageP
 
   return (
     <>
-      <BackButton />
-      <H1>{company.name}</H1>
+      <PageHeading>{company.name}</PageHeading>
       <PageSection>
         <div className={styles.info}>
           {company.logo && (

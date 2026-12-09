@@ -1,11 +1,11 @@
 import styles from "./page.module.scss";
 import getGamesByCollection from "@/shared/api/toIgdb/getGamesByCollection";
 import PageSection from "@/shared/components/PageSection/PageSection";
-import { H1 } from "@/shared/components/Typography/Typography";
 import GameCard from "@/entities/game/ui/GameCard/GameCard";
 import { notFound } from "next/navigation";
 import { convertUrlToFilter, getIgdbFilters, matchesName } from "@/features/GamesFilter/actions/convertParams";
-import BackButton from "@/shared/components/BackButton/BackButton";
+import { sortByReleaseDateDesc } from "@/shared/utils/sortByReleaseDate";
+import PageHeading from "@/shared/components/PageHeading/PageHeading";
 
 type GamePageProps = {
   params: Promise<{ slug: string }>;
@@ -23,19 +23,20 @@ export default async function SeriesPage({ params, searchParams }: GamePageProps
 
   return (
     <>
-      <BackButton />
-      <H1>{`Игры серии ${collection.name}`}</H1>
+      <PageHeading>{`Игры серии ${collection.name}`}</PageHeading>
       <PageSection>
         <ul className={styles.games_list}>
-          {collection.games
-            .filter((game) => matchesName(game.name, filters.name))
-            .map((game) => (
+          {sortByReleaseDateDesc(
+            collection.games.filter((game) => matchesName(game.name, filters.name)),
+            (game) => game.releaseDate
+          ).map((game) => (
             <li key={game.id}>
               <GameCard
                 gameId={game.id}
                 name={game.name}
                 slug={game.slug}
                 cover={game.cover?.imageId}
+                releaseDate={game.releaseDate}
               />
             </li>
           ))}
