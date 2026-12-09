@@ -2,9 +2,25 @@
 
 .group {
   display: flex;
+  // Ширину задаёт родитель: шкала по контейнеру ничего не добавляет к собственной ширине
+  min-width: 0;
   flex-direction: row;
   align-items: center;
   gap: var(--space-m);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-m);
+  // Запас до числа над шкалой: дата справа не должна касаться плашки
+  margin-block-end: var(--space-m);
 }
 
 .label {
@@ -16,8 +32,8 @@
 .scale {
   display: flex;
   gap: var(--space-xs);
-  width: 22rem;
-  max-width: 100%;
+  // Шкала занимает всю ширину блока оценки; сам блок растягивается под соседние кнопки
+  width: 100%;
   // Единица cqw нужна, чтобы градиент шёл сквозь все блоки как одно целое
   container-type: inline-size;
   // Место под число над шкалой, чтобы макет не прыгал
@@ -122,7 +138,8 @@
   }
 }
 
+// Кнопка «Обнулить» скрыта, но место сохраняет: иначе шкала меняла бы ширину при первой оценке
 .disabled {
-  @include visually-hidden;
+  visibility: hidden;
   pointer-events: none;
 }

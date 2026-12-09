@@ -10,7 +10,6 @@ import {
   TGenre,
   TTimeToBeat,
 } from "@/entities/game/model/types";
-import GameSiteLinks from "../GameSiteLinks/GameSiteLinks";
 import { Suspense } from "react";
 import GameUserControls from "./GameUserControls";
 import GameUserControlsFallback from "./GameUserControlsFallback";
@@ -65,23 +64,16 @@ const GameInfo = ({
           platformReleases={platformReleases}
           genres={genres}
           timeToBeat={timeToBeat}
+          websites={websites}
         />
         {summary && (
           <ExpandableText className={styles.game_summary}>{summary}</ExpandableText>
         )}
-        <div className={styles.game_interactives}>
-          <Suspense
-            fallback={<GameUserControlsFallback id={id} isReleased={isReleased} />}
-          >
-            <GameUserControls id={id} isReleased={isReleased} />
-          </Suspense>
-          {websites && websites.length > 0 && (
-            <GameSiteLinks
-              gameSites={websites}
-              className={styles.game_websites}
-            />
-          )}
-        </div>
+        <Suspense
+          fallback={<GameUserControlsFallback id={id} isReleased={isReleased} gameName={name} />}
+        >
+          <GameUserControls id={id} isReleased={isReleased} gameName={name} />
+        </Suspense>
       </div>
     </section>
   );

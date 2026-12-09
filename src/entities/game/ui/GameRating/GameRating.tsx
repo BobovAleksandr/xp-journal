@@ -1,6 +1,6 @@
 "use client";
 
-import { CSSProperties, memo, useState } from "react";
+import { CSSProperties, memo, ReactNode, useState } from "react";
 import styles from "./GameRating.module.scss";
 import cn from "classnames";
 import IconButton from "@/shared/components/IconButton/IconButton";
@@ -11,6 +11,8 @@ import { TGamePayload } from "@/widgets/GameControls/hooks/gameReducer";
 type GameRatingProps = {
   className?: string;
   rating?: number;
+  // Справа в строке заголовка (например, день прохождения)
+  aside?: ReactNode;
   action: ({ action, payload }: TGamePayload) => void;
 };
 
@@ -22,7 +24,7 @@ const getColor = (value: number) => {
     : `color-mix(in oklab, var(--rating-high) ${(t - 0.5) * 200}%, var(--rating-mid))`;
 };
 
-const GameRating = ({ className, action, rating = 0 }: GameRatingProps) => {
+const GameRating = ({ className, action, rating = 0, aside }: GameRatingProps) => {
   // Блок под курсором или в фокусе (0 — нет)
   const [hovered, setHovered] = useState(0);
   // Счётчик кликов: смена key перезапускает анимацию вспышки
@@ -37,8 +39,11 @@ const GameRating = ({ className, action, rating = 0 }: GameRatingProps) => {
 
   return (
     <div className={cn(styles.group, className)}>
-      <div>
-      <span className={styles.label} id="game-rating-label">Моя оценка</span>
+      <div className={styles.main}>
+      <div className={styles.header}>
+        <span className={styles.label} id="game-rating-label">Моя оценка</span>
+        {aside}
+      </div>
       <ul
         className={styles.scale}
         role="group"

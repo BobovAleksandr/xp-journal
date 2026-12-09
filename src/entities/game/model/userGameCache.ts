@@ -11,6 +11,9 @@ export type TUserGameState =
       status: TUserGameStatusKey;
       rating: number;
       platinum: boolean;
+      note?: string;
+      // День прохождения YYYY-MM-DD; пусто — не указан
+      completedAt?: string;
     };
 
 // Живёт в памяти вкладки: данные пользователя зависят от куки, поэтому в префетч (статический shell)

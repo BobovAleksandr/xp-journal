@@ -1,0 +1,68 @@
+@use '@/app/styles/mixins.scss' as *;
+
+.root {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-m);
+}
+
+.trigger {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-gray-60);
+  font: inherit;
+  font-size: var(--font-size-s);
+  text-align: start;
+  cursor: pointer;
+  @include transition(color);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-light-100);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+// Подсказка без даты тише и подчёркнута как действие
+.trigger__empty {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.error {
+  color: var(--status-notCompleted);
+  font-size: var(--font-size-s);
+}
+
+// Календарь над строкой: внизу страницы под ней обычно мало места
+.popover {
+  position: absolute;
+  bottom: calc(100% + var(--space-s));
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.clear {
+  padding: 0 var(--space-xs);
+  border: none;
+  background: none;
+  color: var(--color-gray-60);
+  font: inherit;
+  font-size: var(--font-size-s);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  @include transition(color);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--status-notCompleted);
+  }
+}

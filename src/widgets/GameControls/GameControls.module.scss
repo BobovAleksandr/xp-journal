@@ -2,6 +2,24 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-l);
+  // Личные действия пользователя отделены чертой от сведений об игре
+  padding-block-start: var(--space-xl);
+  border-block-start: 1px solid var(--color-dark-50);
+}
+
+// Слева оценка и кнопки одной ширины (её задают кнопки), справа заметка-цитата на всю оставшуюся ширину.
+// На узком экране заметка переносится вниз
+.game_controls_main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-l) var(--space-xl);
+}
+
+.game_controls_left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
 }
 
 .game_controls_actions {

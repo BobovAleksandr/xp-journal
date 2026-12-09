@@ -1,17 +1,25 @@
 @use '@/app/styles/mixins' as *;
 
-// Размеры повторяют настоящие элементы: звезда 32px + отступы 3px/4px, кнопки высотой в контрол
-.stars {
-  display: flex;
+// Размеры повторяют настоящие элементы, чтобы контент не прыгал при загрузке:
+// подпись и шкала берут классы GameRating, кнопки — высоту контрола
+
+.label {
+  width: 6rem;
+  border-radius: var(--border-radius-xs);
+  @include loading-skeleton;
 }
 
-.star {
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  margin: 3px var(--space-xs);
-  border-radius: 50%;
+.segment {
+  display: block;
+  height: 0.875rem;
+  border-radius: 2px;
   @include loading-skeleton;
+}
+
+// Место под кнопку «Обнулить»: та же ширина, что у настоящей иконки-кнопки
+.reset {
+  flex-shrink: 0;
+  width: calc(1.5em + 2 * (var(--space-s) - 1px));
 }
 
 .button,
@@ -22,10 +30,20 @@
   @include loading-skeleton;
 }
 
+// Иконка-кнопка (заметка) после выбора статуса
+.icon {
+  display: block;
+  flex-shrink: 0;
+  width: calc(1.5em + 2 * (var(--space-s) - 1px));
+  height: calc(1.5em + 2 * (var(--space-s) - 1px));
+  border-radius: var(--border-radius-s);
+  @include loading-skeleton;
+}
+
 .button {
-  width: 13.5rem;
+  width: 13.75rem;
 }
 
 .select {
-  width: 11rem;
+  width: 9.875rem;
 }

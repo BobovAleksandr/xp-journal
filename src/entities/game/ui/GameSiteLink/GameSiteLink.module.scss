@@ -20,4 +20,16 @@
   }
 }
 
+// Тихий вариант: мелкая серая иконка, акцентный цвет только по наведению
+.quiet {
+  width: 32px;
+  height: 32px;
+  color: var(--color-gray-60);
+
+  &:hover .game_site_icon,
+  &:focus-visible .game_site_icon {
+    color: var(--color-accent-40);
+  }
+}
+
 

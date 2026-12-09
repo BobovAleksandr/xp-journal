@@ -18,6 +18,9 @@ export const RATED_STATUSES: readonly TUserGameStatusKey[] = ["playing", "comple
 export const isRatedStatus = (status: TUserGameStatusKey): boolean =>
   RATED_STATUSES.includes(status);
 
+// Максимальная длина личной заметки об игре: заметка краткая, не рецензия
+export const GAME_NOTE_MAX_LENGTH = 300;
+
 // Максимально возможный рейтинг для игр
 // Влияет на количество отображаемых звезд на странице игры
 export const MAXIMUM_GAME_RATING = 10;

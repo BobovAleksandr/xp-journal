@@ -28,6 +28,12 @@ export default function Dialog({
     () => false
   );
 
+  // Закрываем по клику вне содержимого: на подложку, поля самого <dialog> и пустую часть шапки.
+  // Нажатие и отпускание должны быть на подложке: выделение текста с выходом за окно не закрывает его
+  const pressedOnBackdrop = useRef(false);
+  const isBackdrop = (target: EventTarget) =>
+    target === dialogRef.current || (target as HTMLElement).classList.contains(styles.dialog_header);
+
   useEffect(() => {
   const dialog = dialogRef.current;
   if (!dialog) return;
@@ -46,6 +52,13 @@ export default function Dialog({
       ref={dialogRef}
       className={cn(styles.dialog, className)}
       onCancel={onClose}
+      onMouseDown={(event) => {
+        pressedOnBackdrop.current = isBackdrop(event.target);
+      }}
+      onClick={(event) => {
+        if (pressedOnBackdrop.current && isBackdrop(event.target)) onClose();
+        pressedOnBackdrop.current = false;
+      }}
     >
       <header className={styles.dialog_header}>
         <IconButton

@@ -1,0 +1,144 @@
+@use '@/app/styles/mixins.scss' as *;
+
+// Заметка цитатой: крупная кавычка акцентным цветом, текст курсивом
+.quote {
+  position: relative;
+  margin: 0;
+  // Занимает всю ширину справа от оценки; на узком экране уходит на свою строку
+  flex: 1 1 16rem;
+  min-width: 0;
+  padding-inline: var(--space-xl) var(--space-xl);
+
+  &::before {
+    content: "\201C";
+    position: absolute;
+    top: -0.75rem;
+    left: 0;
+    color: var(--color-accent-30);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3.5rem;
+    line-height: 1;
+  }
+}
+
+.quote_text {
+  margin: 0;
+  color: var(--color-gray-80);
+  font-style: italic;
+  line-height: var(--line-height-m);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// Карандаш в правом верхнем углу цитаты: не мешает тексту и всегда на одном месте
+.quote_edit {
+  position: absolute;
+  top: -0.25rem;
+  right: 0;
+  opacity: 0.6;
+  @include transition(opacity);
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  width: min(30rem, calc(100vw - 2 * var(--space-xl)));
+  padding: var(--space-xl);
+  border-radius: var(--border-radius-m);
+  background-color: var(--color-dark-50);
+  // <dialog> по умолчанию чёрный текст: задаём цвет явно
+  color: var(--color-light-100);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 50%);
+  user-select: text;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  text-wrap: balance;
+}
+
+.hint {
+  color: var(--color-gray-80);
+}
+
+.textarea {
+  width: 100%;
+  padding: var(--space-m);
+  border: 2px solid var(--color-accent-10);
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-dark-25, transparent);
+  color: inherit;
+  font: inherit;
+  line-height: var(--line-height-m);
+  resize: none;
+  @include transition(border-color);
+
+  &::placeholder {
+    color: var(--color-gray-60);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--color-accent-40);
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.counter {
+  color: var(--color-gray-60);
+  font-size: var(--font-size-s);
+  font-variant-numeric: tabular-nums;
+}
+
+.delete {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-gray-60);
+  font: inherit;
+  font-size: var(--font-size-s);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  @include transition(color);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--status-notCompleted);
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+}
+
+.error {
+  color: var(--status-notCompleted);
+  font-size: var(--font-size-s);
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-m);
+  margin-inline-start: auto;
+}

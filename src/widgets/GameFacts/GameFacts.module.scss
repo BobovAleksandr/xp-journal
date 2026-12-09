@@ -12,6 +12,15 @@
   gap: var(--space-xl);
 }
 
+// Иконка ссылки меньше своей области: сдвиг выравнивает её по левому краю значений
+.fact_sites {
+  align-items: center;
+}
+
+.sites {
+  margin-inline-start: -6px;
+}
+
 .facts_group__second {
   width: 380px;
 }

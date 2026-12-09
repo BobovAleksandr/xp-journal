@@ -33,6 +33,8 @@ const GamesList = ({ className, games }: GamesListProps) => {
         status: game.status,
         rating: game.rating,
         platinum: game.platinum,
+        note: game.note ?? "",
+        completedAt: game.completedAt ?? "",
       })
     );
   }, [games]);

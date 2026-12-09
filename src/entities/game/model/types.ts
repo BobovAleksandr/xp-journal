@@ -59,6 +59,8 @@ export type TGameUser = {
   status: TUserGameStatusKey;
   rating: number;
   platinum: boolean;
+  note?: string | null;
+  completedAt?: Date | null;
 }
 
 // Тип данных игр для главной страницы с IGDB
@@ -72,7 +74,8 @@ export type TIgdbGames = Pick<TGameIgdb, "id" | "name" | "cover" | "slug"> & {
 // Тип данных игр для главной страницы для клиента
 export type TClientGame = Pick<TGameClient, "id" | "name" | "cover" | "slug">
 
-export type TUserGameFull = TGameUser & TClientGame;
+// Дата прохождения у клиента — строка YYYY-MM-DD (Date через границу сервер/клиент не нужен)
+export type TUserGameFull = Omit<TGameUser, "completedAt"> & { completedAt?: string } & TClientGame;
 
 export type TIgdbImage = {
   id: number;

@@ -7,12 +7,13 @@ import { getCachedUserGame } from "@/entities/game/model/userGameCache";
 type GameUserControlsFallbackProps = {
   id: number;
   isReleased: boolean;
+  gameName?: string;
 };
 
 // Показывается, пока сервер читает сессию и БД. Если состояние игры уже известно клиенту
 // (список игр, наведение на карточку, прошлый визит), рисуем настоящие элементы сразу,
 // иначе скелетон. Кэш пуст при первой загрузке страницы, поэтому гидратация совпадает с сервером.
-const GameUserControlsFallback = ({ id, isReleased }: GameUserControlsFallbackProps) => {
+const GameUserControlsFallback = ({ id, isReleased, gameName }: GameUserControlsFallbackProps) => {
   const cached = getCachedUserGame(id);
 
   if (!cached) return <GameUserControlsSkeleton isReleased={isReleased} />;
@@ -24,8 +25,11 @@ const GameUserControlsFallback = ({ id, isReleased }: GameUserControlsFallbackPr
       rating={cached.rating}
       status={cached.status}
       platinum={cached.platinum}
+      note={cached.note ?? ""}
+      completedAt={cached.completedAt ?? ""}
       inCollection={cached.inCollection}
       gameId={id}
+      gameName={gameName}
     />
   );
 };

@@ -13,7 +13,7 @@ const GameSiteLinks = ({ gameSites, className }: GameSiteLinksProps) => {
     <ul className={cn(styles.game_site_links_list, className)}>
       {gameSites.map((site) => (
         <li key={site.id}>
-          <GameSiteLink website={site} />
+          <GameSiteLink website={site} variant="quiet" />
         </li>
       ))}
     </ul>

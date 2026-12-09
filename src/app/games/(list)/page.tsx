@@ -1,3 +1,4 @@
+import { toDateOnly } from "@/shared/utils/dateOnly";
 import GamesList from "@/widgets/GamesList/GamesList";
 import getUserGames from "@/shared/api/toDb/getUserGames";
 import getGamesForMain from "@/shared/api/toIgdb/getGamesForMain";
@@ -52,6 +53,8 @@ export default async function Page({
       status: userGame?.status ?? "notCompleted",
       rating: userGame?.rating ?? 0,
       platinum: userGame?.platinum ?? false,
+      note: userGame?.note ?? "",
+      completedAt: toDateOnly(userGame?.completedAt),
     };
   });
 

@@ -41,6 +41,10 @@ model UserGame {
   // Игра добавлена в «Хочу пройти» до выхода, и пользователь ещё не видел оповещение о релизе.
   // Сбрасывается закрытием окна оповещения
   releaseNoticePending Boolean @default(false)
+  // Личная заметка пользователя об игре
+  note String?
+  // День прохождения (только дата): ставится при переходе в completed, сбрасывается при выходе из него
+  completedAt DateTime? @db.Date
   userId String
   user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
 
