@@ -36,7 +36,7 @@ export const USER_GAME_STATUSES: Record<
     icon: notCompletedIcon,
   },
   inProgress: {
-    value: 'Не закончена',
+    value: 'Отложена',
     icon: inProgressIcon,
   },
 };
