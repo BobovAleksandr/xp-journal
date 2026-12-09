@@ -1,27 +1,36 @@
 import {
   TClientImage,
+  TCollection,
   TGameClient,
-  TGameIgdb,
+  TIgdbGames,
   TIgdbImage
 } from "@/entities/game/model/types";
 
-export type TIgdbCompany = {
+export type TCompanyLink = {
   id: number;
-  country: number;
-  created_at: number;
-  logo: TIgdbImage;
   name: string;
-  parent?: {
-    id: number;
-    name: string;
-    slug: string;
-  }
-  status: TCompanyStatus;
+  slug: string;
 }
 
-export type TClientCompany = Omit<TIgdbCompany, "created_at" | "logo"> & {
-  createdAt: number;
-  logo: TClientImage;
+export type TIgdbCompany = {
+  id: number;
+  country?: number;
+  created_at?: number;
+  logo?: TIgdbImage;
+  name: string;
+  parent?: TCompanyLink;
+  status?: TCompanyStatus;
+  // Компания, в которую переименована эта (для status = 3)
+  changed_company_id?: number;
+}
+
+export type TClientCompany = Omit<TIgdbCompany, "created_at" | "logo" | "changed_company_id"> & {
+  createdAt?: number;
+  logo?: TClientImage;
+  children: TCompanyLink[];
+  // Прежние названия (компании, переименованные в эту) и новое название, если эту переименовали
+  previousNames: TCompanyLink[];
+  renamedTo?: TCompanyLink;
 }
 
 type TCompanyStatuses = {
@@ -30,12 +39,22 @@ type TCompanyStatuses = {
 }
 
 export type TIgdbCompanyGame =
-  Pick<TGameIgdb, "name" | "id" | "cover" | "slug">
-  & TCompanyStatuses
+  TIgdbGames
+  & { collections?: TCollection[] }
 
+// Игра компании со всеми данными для фильтров (на сервере)
 export type TClientCompanyGame =
   Pick<TGameClient, "name" | "id" | "cover" | "slug">
+  & Pick<TIgdbGames, "game_type" | "first_release_date" | "genres" | "platforms">
   & TCompanyStatuses
+  & { series: TCollection[] }
+
+// Игра компании для плитки (на клиенте)
+export type TCompanyGameCard =
+  Pick<TClientCompanyGame, "id" | "name" | "slug" | "cover" | "developer" | "publisher">
+
+// Франшиза компании и роли, в которых компания участвовала в её играх
+export type TCompanySeries = TCollection & TCompanyStatuses
 
 export const COMPANY_STATUSES = {
   0: "Действующая",

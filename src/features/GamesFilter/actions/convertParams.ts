@@ -1,10 +1,14 @@
 import { TGamesFilter, TIgdbFilters, TReleaseRange } from "../model/types";
+import type { TIgdbGames } from "@/entities/game/model/types";
 import {
   GAME_TYPE_KEYS,
   GENRE_KEYS,
   MAXIMUM_GAME_RATING,
   PLATFORM_KEYS,
   USER_STATUS_KEYS,
+  TGameType,
+  TGenre,
+  TPlatform,
 } from "@/entities/game/model/filterOptions";
 
 // Явно очищенный фильтр (показать всё)
@@ -13,6 +17,11 @@ const CLEARED_PARAM = "cleared=1";
 type TSearchParams = { [key: string]: string | string[] | undefined };
 
 const MAX_NAME_LENGTH = 100;
+
+const MAX_SERIES = 50;
+
+// slug серии попадает в сравнение с данными IGDB, пропускаем только безопасные символы
+const SLUG_RE = /^[a-z0-9][a-z0-9-_.]{0,199}$/i;
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -55,12 +64,19 @@ export function convertUrlToFilter(searchParams: TSearchParams): TGamesFilter {
     return typeof value === "string" ? value.trim().slice(0, MAX_NAME_LENGTH) : "";
   };
 
+  const series = () => {
+    const value = searchParams.series;
+    if (typeof value !== "string" || !value) return [];
+    return value.split(",").filter((slug) => SLUG_RE.test(slug)).slice(0, MAX_SERIES);
+  };
+
   return {
     name: name(),
     gameStatus: list("gameStatus", USER_STATUS_KEYS),
     gameType: list("gameType", GAME_TYPE_KEYS),
     genres: list("genres", GENRE_KEYS),
     platforms: list("platforms", PLATFORM_KEYS),
+    series: series(),
     releaseFrom: date("releaseFrom"),
     releaseTo: date("releaseTo"),
     ratingFrom: rating("ratingFrom"),
@@ -113,4 +129,21 @@ export function buildIgdbWhere(filters: TIgdbFilters): string[] {
   const release = buildReleaseWhere(filters.releaseRange ?? {}, "first_release_date");
   if (release) parts.push(release);
   return parts;
+}
+
+
+// Условия на вложенный список игр IGDB не применяет, поэтому игры проверяем на нашей стороне
+export function matchesIgdbFilters(
+  game: Pick<TIgdbGames, "game_type" | "first_release_date" | "genres" | "platforms">,
+  filters: TIgdbFilters
+): boolean {
+  const { gameTypes = [], genres = [], platforms = [], releaseRange = {} } = filters;
+  const date = game.first_release_date;
+
+  if (gameTypes.length && !gameTypes.includes(String(game.game_type) as TGameType)) return false;
+  if (genres.length && !game.genres?.some((id) => genres.includes(String(id) as TGenre))) return false;
+  if (platforms.length && !game.platforms?.some((id) => platforms.includes(String(id) as TPlatform))) return false;
+  if (releaseRange.from !== undefined && (date === undefined || date < releaseRange.from)) return false;
+  if (releaseRange.to !== undefined && (date === undefined || date > releaseRange.to)) return false;
+  return true;
 }

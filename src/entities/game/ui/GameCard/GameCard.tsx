@@ -4,10 +4,16 @@ import { PUBLIC_ROUTES } from "@/app/constants";
 import styles from "./GameCard.module.scss";
 import cn from "classnames";
 import Link from "next/link";
-import { useState } from "react";
-import { warmUserGame } from "@/entities/game/model/userGameCache";
+import { useEffect, useState } from "react";
+import {
+  queueUserGameLoad,
+  useCachedUserGame,
+  warmUserGame,
+} from "@/entities/game/model/userGameCache";
 import { getUserGameState } from "@/shared/api/toDb/getUserGameState";
+import { getUserGameStates } from "@/shared/api/toDb/getUserGameStates";
 import GameCover from "../GameCover/GameCover";
+import GameStatusBadge from "../GameStatusBadge/GameStatusBadge";
 
 type GameCardProps = {
   className?: string;
@@ -16,9 +22,18 @@ type GameCardProps = {
   slug: string;
   cover?: string;
   name: string;
+  // Значок статуса игры из коллекции пользователя; на «Моих играх» он не нужен
+  showStatus?: boolean;
 };
 
-const GameCard = ({ cover, slug, name, className, gameId }: GameCardProps) => {
+const GameCard = ({
+  cover,
+  slug,
+  name,
+  className,
+  gameId,
+  showStatus = true,
+}: GameCardProps) => {
   // В сетках десятки карточек: данные игры префетчим только когда пользователь проявил интерес
   // (наведение, фокус, касание), а до этого ссылка грузит только общий App Shell
   const [isIntent, setIsIntent] = useState(false);
@@ -27,17 +42,32 @@ const GameCard = ({ cover, slug, name, className, gameId }: GameCardProps) => {
     if (gameId !== undefined) warmUserGame(gameId, getUserGameState);
   };
 
+  const userGame = useCachedUserGame(showStatus ? gameId : undefined);
+
+  useEffect(() => {
+    if (showStatus && gameId !== undefined) queueUserGameLoad(gameId, getUserGameStates);
+  }, [showStatus, gameId]);
+
   return (
     <Link
       href={`${PUBLIC_ROUTES.GAMES}${slug}/`}
       className={cn(styles.card, className)}
-      title={name}
       prefetch={isIntent ? true : "auto"}
       onMouseEnter={showIntent}
       onFocus={showIntent}
       onTouchStart={showIntent}
     >
       <GameCover cover={cover} name={name} variant="mainPage" />
+      {/* Название уже есть в alt обложки, поэтому для скринридеров подпись скрыта */}
+      <span
+        aria-hidden="true"
+        className={cn(styles.name, { [styles.name__always]: !cover })}
+      >
+        {name}
+      </span>
+      {userGame?.loggedIn && userGame.inCollection && (
+        <GameStatusBadge status={userGame.status} />
+      )}
     </Link>
   );
 };

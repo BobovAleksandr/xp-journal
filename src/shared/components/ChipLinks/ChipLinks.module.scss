@@ -1,0 +1,52 @@
+@use '@/app/styles/mixins.scss' as *;
+
+.chip_links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-s);
+  min-width: 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  overflow: hidden;
+}
+
+.link {
+  display: inline-flex;
+  border-radius: var(--border-radius-s);
+  background-color: transparent;
+  color: inherit;
+  text-decoration: none;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-accent-20);
+  }
+
+  &:active {
+    background-color: var(--color-accent-30);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent-40);
+    outline-offset: 2px;
+  }
+}
+
+.toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-40);
+  font-family: inherit;
+  font-size: var(--font-size-m);
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

@@ -115,6 +115,7 @@ const GamesList = ({ className, games }: GamesListProps) => {
                   slug={game.slug}
                   cover={game.cover?.imageId}
                   name={game.name}
+                  showStatus={false}
                 />
               </li>
             ))}

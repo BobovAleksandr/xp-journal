@@ -4,6 +4,7 @@ import CustomLink, {
 import styles from "./Fact.module.scss";
 import cn from "classnames";
 import { Span } from "@/shared/components/Typography/Typography";
+import ChipLinks from "@/shared/components/ChipLinks/ChipLinks";
 
 type BaseFact = {
   title: string;
@@ -20,18 +21,26 @@ type LinkFact = BaseFact & {
   content: TCustomLink | TCustomLink[];
 };
 
-type GameFactProps = TextFact | LinkFact;
+// Внутренние ссылки-чипсы (без иконки ссылки)
+type ChipsFact = BaseFact & {
+  variant: "chips";
+  content: TCustomLink[];
+};
+
+type GameFactProps = TextFact | LinkFact | ChipsFact;
 
 const Fact = (props: GameFactProps) => {
   const { title, content, className, variant } = props;
 
   return (
-    <li className={cn(styles.game_fact, className)}>
+    <li className={cn(styles.game_fact, variant === "chips" && styles.game_fact__chips, className)}>
       <Span weight="semibold" className={styles.game_fact__title}>
         {title}
       </Span>
 
-      {Array.isArray(content) ? (
+      {variant === "chips" ? (
+        <ChipLinks links={content} />
+      ) : Array.isArray(content) ? (
         <ul className={styles.game_fact__values}>
           {variant === "text"
             ? content.map((text, index) => <li key={index}>{text}</li>)

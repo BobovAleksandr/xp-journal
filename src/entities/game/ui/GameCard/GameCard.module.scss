@@ -31,3 +31,38 @@
     @include transition(transform);
   }
 }
+
+// Название поверх обложки: по наведению и фокусу, а у карточки без обложки — всегда
+.name {
+  position: absolute;
+  inset: auto 0 0;
+  padding: var(--space-xl) var(--space-s) var(--space-s);
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.85));
+  color: var(--color-light-100);
+  font-size: var(--font-size-m);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  pointer-events: none;
+  @include transition(opacity);
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+
+  &__always {
+    opacity: 1;
+  }
+}
+
+.card:focus-visible .name {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .card:hover .name {
+    opacity: 1;
+  }
+}

@@ -1,11 +1,20 @@
 import { cacheLife, cacheTag } from "next/cache";
-import {BASE_URL, ENDPOINTS} from "@/app/constants";
+import { BASE_URL, ENDPOINTS } from "@/app/constants";
 import { getIgdbHeaders, isValidSlug } from "./igdb";
-import {TClientCompany, TIgdbCompany} from "@/entities/company/types";
+import { TClientCompany, TCompanyLink, TIgdbCompany } from "@/entities/company/types";
 
-type TIgdbCompanyResponse = {
-  id: number;
-  company: TIgdbCompany;
+async function queryCompanies<T>(body: string): Promise<T[]> {
+  const response = await fetch(`${BASE_URL}${ENDPOINTS.COMPANIES_LIST}`, {
+    method: "POST",
+    headers: await getIgdbHeaders(),
+    body,
+  });
+
+  if (!response.ok) {
+    throw new Error("Ошибка получения данных о компании");
+  }
+
+  return response.json();
 }
 
 export default async function getCompanyBySlug(companySlug: string): Promise<TClientCompany | null> {
@@ -16,36 +25,52 @@ export default async function getCompanyBySlug(companySlug: string): Promise<TCl
   try {
     if (!isValidSlug(companySlug)) return null;
 
-    const response = await fetch(`${BASE_URL}${ENDPOINTS.COMPANIES}`, {
-      method: 'POST',
-      headers: await getIgdbHeaders(),
-      body: `
-        fields company.name, company.country, company.logo.image_id, company.parent.slug, company.parent.name, company.created_at, company.status;
-        where company.slug = "${companySlug}";
+    const [companies, children] = await Promise.all([
+      queryCompanies<TIgdbCompany>(`
+        fields name, country, logo.image_id, parent.slug, parent.name, created_at, status, changed_company_id;
+        where slug = "${companySlug}";
         limit 1;
-      `,
-    });
+      `),
+      queryCompanies<TIgdbCompany & { slug: string }>(`
+        fields name, slug;
+        where parent.slug = "${companySlug}";
+        sort name asc;
+        limit 100;
+      `),
+    ]);
 
-    if (!response.ok) {
-      throw new Error(`Ошибка получения данных о компании`);
-    }
+    const company = companies[0];
 
-    const dataArray: TIgdbCompanyResponse[] = (await response.json());
-    const company = dataArray[0]?.company;
+    if (!company) return null;
 
-    if (!company) return null
+    const { created_at, logo, changed_company_id, ...rest } = company;
 
-    const {created_at, logo, ...rest} = company;
+    // Прежние названия: IGDB хранит ссылку со старой компании на новую, поэтому ищем в обратную сторону
+    const [previousNames, renamedTo] = await Promise.all([
+      queryCompanies<TCompanyLink & { slug: string }>(`
+        fields name, slug;
+        where changed_company_id = ${company.id};
+        sort name asc;
+        limit 20;
+      `),
+      changed_company_id
+        ? queryCompanies<TCompanyLink>(`
+            fields name, slug;
+            where id = ${changed_company_id};
+            limit 1;
+          `)
+        : Promise.resolve([]),
+    ]);
 
     return {
       ...rest,
       createdAt: created_at,
-      logo: {
-        ...logo,
-        imageId: logo.image_id
-      }
+      logo: logo ? { id: logo.id, imageId: logo.image_id } : undefined,
+      children: children.map(({ id, name, slug }) => ({ id, name, slug })),
+      previousNames: previousNames.map(({ id, name, slug }) => ({ id, name, slug })),
+      renamedTo: renamedTo[0],
     };
   } catch (error) {
-    throw new Error(`Ошибка получения данных о серии игр: ${(error as Error).message}`);
+    throw new Error(`Ошибка получения данных о компании: ${(error as Error).message}`);
   }
 }

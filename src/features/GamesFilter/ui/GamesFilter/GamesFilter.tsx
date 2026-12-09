@@ -21,6 +21,9 @@ import styles from "./GamesFilter.module.scss";
 import Button from "@/shared/components/Button/Button";
 import useFilters from "../../hooks/useFilters";
 import { isFilterablePath } from "../../model/constants";
+import { useCompanyFilter } from "../../model/companyFilterStore";
+
+const COMPANY_PATH_RE = /^\/companies\/[^/]+\/?$/;
 
 const STATUS_OPTIONS = Object.fromEntries(
   STATUS_KEYS.map((key) => [key, USER_GAME_STATUSES[key].value])
@@ -30,6 +33,20 @@ const GamesFilter = () => {
   const [isFilterOpen, setFilterOpen] = useState(false);
   const filters = useFilters();
   const pathname = usePathname();
+
+  // Франшизы компании: с учётом выбранной роли (разработчик/издатель). Уже выбранные
+  // франшизы оставляем в списке, даже если под роль они не подходят, чтобы их можно было снять
+  const company = useCompanyFilter();
+  const seriesOptions = Object.fromEntries(
+    company.series
+      .filter(
+        ({ slug, developer, publisher }) =>
+          company.role === "all" ||
+          (company.role === "developer" ? developer : publisher) ||
+          filters.state.series.includes(slug)
+      )
+      .map(({ slug, name }) => [slug, name])
+  );
 
   // Какое действие запущено; панель закрываем, когда переход завершился
   const [action, setAction] = useState<"apply" | "clear" | null>(null);
@@ -83,6 +100,17 @@ const GamesFilter = () => {
             }}
           />
         </label>
+
+        {COMPANY_PATH_RE.test(pathname) && company.series.length > 0 && (
+          <MultiSelect
+            label="Франшиза"
+            options={seriesOptions}
+            value={filters.state.series.filter((slug) => slug in seriesOptions)}
+            onChange={(series) =>
+              filters.setState((prev) => ({ ...prev, series }))
+            }
+          />
+        )}
 
         <div className={styles.row}>
           <MultiSelect

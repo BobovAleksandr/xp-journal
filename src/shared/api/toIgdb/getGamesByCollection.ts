@@ -2,22 +2,8 @@ import { cacheLife, cacheTag } from "next/cache";
 import { BASE_URL, ENDPOINTS } from "@/app/constants";
 import { getIgdbHeaders, isValidSlug } from "./igdb";
 import type { TIgdbFilters } from "@/features/GamesFilter/model/types";
-import type { TGameType, TGenre, TPlatform } from "@/entities/game/model/filterOptions";
-import type { TIgdbGames } from "@/entities/game/model/types";
+import { matchesIgdbFilters } from "@/features/GamesFilter/actions/convertParams";
 import { TClientCollection, TIgdbCollection } from "@/entities/collection/types";
-
-// Условия на вложенный список игр IGDB не применяет, поэтому проверяем сами
-function matchesFilters(game: TIgdbGames, filters: TIgdbFilters) {
-  const { gameTypes = [], genres = [], platforms = [], releaseRange = {} } = filters;
-  const date = game.first_release_date;
-
-  if (gameTypes.length && !gameTypes.includes(String(game.game_type) as TGameType)) return false;
-  if (genres.length && !game.genres?.some((id) => genres.includes(String(id) as TGenre))) return false;
-  if (platforms.length && !game.platforms?.some((id) => platforms.includes(String(id) as TPlatform))) return false;
-  if (releaseRange.from !== undefined && (date === undefined || date < releaseRange.from)) return false;
-  if (releaseRange.to !== undefined && (date === undefined || date > releaseRange.to)) return false;
-  return true;
-}
 
 export default async function getGamesByCollection(
   collectionSlug: string,
@@ -56,7 +42,7 @@ export default async function getGamesByCollection(
     return {
       name: collection.name,
       games: collection.games
-        .filter((game) => matchesFilters(game, filters))
+        .filter((game) => matchesIgdbFilters(game, filters))
         .map(({ id, slug, name, cover }) => ({
           id,
           slug,

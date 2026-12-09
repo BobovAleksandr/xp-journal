@@ -1,0 +1,19 @@
+// Тень рисуем на обёртке: на самой закладке clip-path её обрежет
+.badge {
+  position: absolute;
+  top: 0;
+  right: var(--space-m);
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5));
+}
+
+.ribbon {
+  display: flex;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.875rem;
+  padding-block-start: 0.5rem;
+  // Светлее фона страницы, иначе закладка теряется на тёмных обложках
+  background-color: var(--color-gray-40);
+  // Треугольный вырез снизу, как у закладки
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}

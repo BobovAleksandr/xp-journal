@@ -19,6 +19,7 @@ export const ENDPOINTS = {
   GAMES: 'games/',
   COLLECTIONS: 'collections/',
   COMPANIES: 'involved_companies/',
+  COMPANIES_LIST: 'companies/',
   POPULARITY: 'popularity_primitives/',
 }
 

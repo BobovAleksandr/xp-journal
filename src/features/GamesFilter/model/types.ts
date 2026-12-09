@@ -12,6 +12,8 @@ export type TGamesFilter = {
   gameType: TGameType[];
   genres: TGenre[];
   platforms: TPlatform[];
+  // Франшизы (slug серий IGDB); используется на странице компании
+  series: string[];
   // Диапазон дат релиза, формат YYYY-MM-DD; пустая строка — граница не задана
   releaseFrom: string;
   releaseTo: string;

@@ -4,6 +4,11 @@
   gap: var(--space-l);
 }
 
+// Подпись выравниваем по строке текста первого чипса: общая ось и при нескольких рядах
+.game_fact__chips {
+  align-items: baseline;
+}
+
 .game_fact__title {
   min-width: 150px;
 }

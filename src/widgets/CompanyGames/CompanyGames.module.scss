@@ -1,0 +1,57 @@
+@use '@/app/styles/mixins.scss' as *;
+
+.company_games {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m);
+  border: var(--border-transparent);
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-dark-50);
+  color: var(--color-light-50);
+  font-size: var(--font-size-m);
+  font-family: inherit;
+  cursor: pointer;
+  @include transition(background-color);
+
+  &:hover {
+    background-color: var(--color-dark-100);
+  }
+
+  &__active,
+  &__active:hover {
+    background: var(--gradient-accent-30-20);
+    color: var(--color-light-100);
+  }
+}
+
+.role_count {
+  min-width: 1.5em;
+  padding: 0 var(--space-xs);
+  border-radius: var(--border-radius-xs);
+  background-color: rgb(0 0 0 / 0.3);
+  font-size: var(--font-size-s);
+  text-align: center;
+}
+
+.games_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-l);
+}
+
+.empty {
+  color: var(--color-gray-60);
+}

@@ -3,73 +3,177 @@ import PageSection from "@/shared/components/PageSection/PageSection";
 import { H1 } from "@/shared/components/Typography/Typography";
 import { notFound } from "next/navigation";
 import getCompanyBySlug from "@/shared/api/toIgdb/getCompanyBySlug";
+import getGamesByCompany from "@/shared/api/toIgdb/getGamesByCompany";
 import convertDate from "@/shared/utils/convertDate";
 import countries from "i18n-iso-countries";
 import ru from "i18n-iso-countries/langs/ru.json";
 import Image from "next/image";
 import { buildImageUrl } from "@/shared/utils/buildImageUrl";
-import { COMPANY_STATUSES } from "@/entities/company/types";
+import { COMPANY_STATUSES, TCompanySeries } from "@/entities/company/types";
 import Fact from "@/entities/game/ui/Fact/Fact";
 import { PUBLIC_ROUTES } from "@/app/constants";
+import BackButton from "@/shared/components/BackButton/BackButton";
+import {
+  convertUrlToFilter,
+  getIgdbFilters,
+  matchesIgdbFilters,
+  matchesName,
+} from "@/features/GamesFilter/actions/convertParams";
+import CompanyGames from "@/widgets/CompanyGames/CompanyGames";
 
 countries.registerLocale(ru);
 
 type CompanyPageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
-export default async function CompanyPage({ params }: CompanyPageProps) {
+export default async function CompanyPage({ params, searchParams }: CompanyPageProps) {
   const { slug } = await params;
-  const company = await getCompanyBySlug(slug);
+  const filters = convertUrlToFilter(await searchParams);
+  const [company, allGames] = await Promise.all([
+    getCompanyBySlug(slug),
+    getGamesByCompany(slug),
+  ]);
 
   if (!company) {
     notFound();
   }
 
-  const countryName = countries.getName(`${company.country}`, "ru");
+  // Франшизы берём из всех игр компании, чтобы список в фильтре не зависел от других условий
+  const seriesBySlug = new Map<string, TCompanySeries>();
+  for (const game of allGames) {
+    for (const { slug: seriesSlug, name } of game.series) {
+      const item = seriesBySlug.get(seriesSlug) ?? {
+        slug: seriesSlug,
+        name,
+        developer: false,
+        publisher: false,
+      };
+      item.developer ||= game.developer;
+      item.publisher ||= game.publisher;
+      seriesBySlug.set(seriesSlug, item);
+    }
+  }
+  const series = [...seriesBySlug.values()].sort((a, b) =>
+    a.name.localeCompare(b.name)
+  );
+
+  const igdbFilters = getIgdbFilters(filters);
+  const games = allGames
+    .filter(
+      (game) =>
+        matchesIgdbFilters(game, igdbFilters) &&
+        matchesName(game.name, filters.name) &&
+        (filters.series.length === 0 ||
+          game.series.some(({ slug: seriesSlug }) =>
+            filters.series.includes(seriesSlug)
+          ))
+    )
+    .map(({ id, name, slug: gameSlug, cover, developer, publisher }) => ({
+      id,
+      name,
+      slug: gameSlug,
+      cover,
+      developer,
+      publisher,
+    }));
+
+  // IGDB отдаёт страну числовым кодом ISO 3166-1
+  const countryName = company.country
+    ? countries.getName(String(company.country), "ru")
+    : undefined;
 
   return (
     <>
+      <BackButton />
       <H1>{company.name}</H1>
       <PageSection>
-        {countryName && (
-          <Fact variant="text" title="Страна" content={countryName} />
-        )}
+        <div className={styles.info}>
+          {company.logo && (
+            <div className={styles.logo_container}>
+              <Image
+                className={styles.logo}
+                alt={`Логотип ${company.name}`}
+                width="328"
+                height="328"
+                src={buildImageUrl(company.logo.imageId, "original")}
+              />
+            </div>
+          )}
 
-        {company.parent && (
-          <Fact
-            variant="link"
-            title="Родительская компания"
-            content={{
-              variant: "internal",
-              href: `${PUBLIC_ROUTES.COMPANIES}/${company.parent.slug}`,
-              children: company.parent.name,
-            }}
-          />
-        )}
-        <p>{COMPANY_STATUSES[company.status]}</p>
-        <p>{convertDate(company.createdAt)}</p>
-        <div className={styles.cover_container}>
-          <Image
-            className={styles.cover}
-            alt={`Логотип ${company.name}`}
-            width="328"
-            height="328"
-            src={buildImageUrl(company.logo.imageId, "original")}
-          />
+          <ul className={styles.facts}>
+            {countryName && (
+              <Fact variant="text" title="Страна" content={countryName} />
+            )}
+            {company.status !== undefined && (
+              <Fact
+                variant="text"
+                title="Статус"
+                content={COMPANY_STATUSES[company.status]}
+              />
+            )}
+            {company.previousNames.length > 0 && (
+              <Fact
+                variant="chips"
+                title="Прежнее название"
+                content={company.previousNames.map((previous) => ({
+                  variant: "internal" as const,
+                  href: `${PUBLIC_ROUTES.COMPANIES}${previous.slug}`,
+                  children: previous.name,
+                }))}
+              />
+            )}
+            {company.renamedTo && (
+              <Fact
+                variant="chips"
+                title="Новое название"
+                content={[
+                  {
+                    variant: "internal",
+                    href: `${PUBLIC_ROUTES.COMPANIES}${company.renamedTo.slug}`,
+                    children: company.renamedTo.name,
+                  },
+                ]}
+              />
+            )}
+            {company.createdAt && (
+              <Fact
+                variant="text"
+                title="Основана"
+                content={convertDate(company.createdAt)}
+              />
+            )}
+            {company.parent && (
+              <Fact
+                variant="chips"
+                title="Родительская компания"
+                content={[
+                  {
+                    variant: "internal",
+                    href: `${PUBLIC_ROUTES.COMPANIES}${company.parent.slug}`,
+                    children: company.parent.name,
+                  },
+                ]}
+              />
+            )}
+            {company.children.length > 0 && (
+              <Fact
+                variant="chips"
+                title="Дочерние компании"
+                content={company.children.map((child) => ({
+                  variant: "internal" as const,
+                  href: `${PUBLIC_ROUTES.COMPANIES}${child.slug}`,
+                  children: child.name,
+                }))}
+              />
+            )}
+          </ul>
         </div>
+      </PageSection>
 
-        {/*<ul className={styles.games_list}>*/}
-        {/*  {company.games.map((game) => (*/}
-        {/*    <li key={game.id}>*/}
-        {/*      <GameCard*/}
-        {/*        name={game.name}*/}
-        {/*        slug={game.slug}*/}
-        {/*        cover={game.cover?.imageId}*/}
-        {/*      />*/}
-        {/*    </li>*/}
-        {/*  ))}*/}
-        {/*</ul>*/}
+      <PageSection heading="Игры">
+        <CompanyGames games={games} series={series} />
       </PageSection>
     </>
   );
