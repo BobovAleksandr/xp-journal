@@ -19,7 +19,7 @@ const ReleaseNoticeDialog = ({ game, onClose }: ReleaseNoticeDialogProps) => {
     <Dialog isOpen={game !== null} onClose={onClose}>
       {game && (
         <div className={styles.notice} role="alertdialog" aria-label={`${game.name} вышла`}>
-          <GameCover cover={game.coverImageId} name={game.name} variant="mainPage" className={styles.cover} />
+          <GameCover cover={game.coverImageId} name={game.name} variant="gamePage" className={styles.cover} />
 
           <div className={styles.content}>
             <p className={styles.kicker}>

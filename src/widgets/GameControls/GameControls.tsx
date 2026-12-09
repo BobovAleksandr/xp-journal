@@ -2,7 +2,7 @@
 
 import styles from "./GameControls.module.scss";
 import cn from "classnames";
-import { TUserGameStatusKey } from "@/entities/game/model/constants";
+import { isRatedStatus, TUserGameStatusKey } from "@/entities/game/model/constants";
 import StatusSelect from "@/entities/game/ui/StatusSelect/StatusSelect";
 import GameInCollectionControls from "@/entities/game/ui/GameInCollectionControls/GameInCollectionControls";
 import { useEffect, useReducer, useRef } from "react";
@@ -121,7 +121,7 @@ const GameControls = ({
 
   return (
     <section className={cn(styles.game_controls, className)}>
-      {addedInCollection && gameState.status !== "toPlay" && (
+      {addedInCollection && isRatedStatus(gameState.status) && (
         <GameRating rating={gameState.rating} action={handleUpdateGame} />
       )}
       <div className={styles.game_controls_actions}>

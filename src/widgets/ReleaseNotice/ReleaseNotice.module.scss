@@ -1,9 +1,9 @@
 .notice {
   display: flex;
-  gap: var(--space-xl);
-  align-items: flex-start;
-  width: min(44rem, calc(100vw - 2 * var(--space-xl)));
-  padding: var(--space-xl);
+  gap: calc(var(--space-xl) * 1.5);
+  align-items: center;
+  width: min(54rem, calc(100vw - 2 * var(--space-xl)));
+  padding: calc(var(--space-xl) * 1.5);
   border-radius: var(--border-radius-m);
   background-color: var(--color-dark-50);
   // <dialog> по умолчанию чёрный текст: задаём цвет явно
@@ -20,7 +20,7 @@
 
 .cover {
   flex: none;
-  width: 11rem;
+  width: 17rem;
   height: auto;
   border-radius: var(--border-radius-s);
 }
@@ -28,15 +28,12 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-m);
+  gap: var(--space-l);
   min-width: 0;
 }
 
 .kicker {
   color: var(--color-accent-40);
-  font-size: var(--font-size-s);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
 .title {
@@ -65,5 +62,5 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-m);
-  margin-block-start: var(--space-s);
+  margin-block-start: var(--space-m);
 }

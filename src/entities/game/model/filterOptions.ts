@@ -3,12 +3,20 @@
 // Статусы игры пользователя
 export const USER_STATUS_KEYS = [
   "toPlay",
+  "playing",
   "completed",
   "notCompleted",
   "inProgress",
 ] as const;
 
 export type TUserGameStatusKey = (typeof USER_STATUS_KEYS)[number];
+
+// Статусы, при которых игру можно оценить: в неё уже играли (или играют). У «Хочу пройти»
+// и «Не пройдена» оценки нет
+export const RATED_STATUSES: readonly TUserGameStatusKey[] = ["playing", "completed", "inProgress"];
+
+export const isRatedStatus = (status: TUserGameStatusKey): boolean =>
+  RATED_STATUSES.includes(status);
 
 // Максимально возможный рейтинг для игр
 // Влияет на количество отображаемых звезд на странице игры

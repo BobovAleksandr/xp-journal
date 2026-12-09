@@ -1,4 +1,4 @@
-import { TUserGameStatusKey } from "@/entities/game/model/constants";
+import { isRatedStatus, TUserGameStatusKey } from "@/entities/game/model/constants";
 import { TGameState } from "../GameControls";
 
 export type TAction = "update" | "add" | "delete" | "reset";
@@ -27,8 +27,8 @@ export default function gameReducer(state: TGameState, action: TGamePayload): TG
       return {
         ...state,
         status,
-        // Оценка нужна только игре, в которую играли: у «Хочу пройти» её нет
-        rating: status === "toPlay" ? 0 : (action.payload?.rating ?? state.rating),
+        // Оценка нужна только игре, в которую играли; у «Хочу пройти» и «Не пройдена» её нет
+        rating: isRatedStatus(status) ? (action.payload?.rating ?? state.rating) : 0,
         // Платина бывает только у пройденной игры
         platinum: status === "completed" && (action.payload?.platinum ?? state.platinum),
       };

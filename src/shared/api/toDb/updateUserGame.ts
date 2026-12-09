@@ -2,8 +2,9 @@
 
 import { prisma } from "@/shared/lib/prisma";
 import { requireUserId } from "@/features/Auth/getUserId";
-import { TUserGameStatusKey } from "@/entities/game/model/constants";
+import { isRatedStatus, type TUserGameStatusKey } from "@/entities/game/model/filterOptions";
 import getFirstReleaseDate from "@/shared/api/toIgdb/getFirstReleaseDate";
+import { getUtcDayStart } from "@/shared/api/toIgdb/releases";
 import { parseGameId, parseRating, parseStatus } from "./validation";
 
 export async function updateUserGame(
@@ -29,8 +30,11 @@ export async function updateUserGame(
       releaseNoticePending = false;
     } else if (current?.status !== "toPlay") {
       const releaseDate = await getFirstReleaseDate(id);
-      // IGDB недоступен — лучше не оповещать, чем сообщить о «вышедшей» игре, которая вышла давно
-      releaseNoticePending = releaseDate === null ? false : !releaseDate || releaseDate * 1000 > Date.now();
+      // IGDB недоступен — лучше не оповещать, чем сообщить о «вышедшей» игре, которая вышла давно.
+      // Дата релиза — полночь UTC, поэтому игра, выходящая сегодня, уже «в прошлом» по времени,
+      // но оповестить о ней нужно: сравниваем по началу текущего дня
+      releaseNoticePending =
+        releaseDate === null ? false : !releaseDate || releaseDate >= getUtcDayStart();
     }
 
     const userGame = await prisma.userGame.update({
@@ -42,8 +46,8 @@ export async function updateUserGame(
       },
       data: {
         releaseNoticePending,
-        // У «Хочу пройти» оценки нет
-        rating: parsedStatus === "toPlay" ? 0 : parseRating(rating),
+        // Оценка есть только у игр, в которые играли
+        rating: isRatedStatus(parsedStatus) ? parseRating(rating) : 0,
         status: parsedStatus,
         // Платина возможна только у пройденной игры; не передали — не трогаем
         platinum: parsedStatus === "completed" ? platinum : false,

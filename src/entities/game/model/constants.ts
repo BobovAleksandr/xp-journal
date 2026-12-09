@@ -9,6 +9,7 @@ import notCompletedIcon from "@/shared/assets/xmark-shape.svg";
 import inProgressIcon from "@/shared/assets/pause.svg";
 import completedIcon from "@/shared/assets/check-shape.svg";
 import toPlayIcon from "@/shared/assets/bookmark.svg";
+import playingIcon from "@/shared/assets/infinity.svg";
 import { USER_STATUS_KEYS, type TUserGameStatusKey } from "./filterOptions";
 
 export * from "./filterOptions";
@@ -20,6 +21,11 @@ export const USER_GAME_STATUSES: Record<
   toPlay: {
     value: 'Хочу пройти',
     icon: toPlayIcon,
+  },
+  // Играю постоянно: для игр без конца (MMO, сервисные игры вроде Overwatch)
+  playing: {
+    value: 'Играю',
+    icon: playingIcon,
   },
   completed: {
     value: 'Пройдена',

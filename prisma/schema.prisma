@@ -26,6 +26,7 @@ model User {
 enum UserGameStatus {
   notCompleted
   inProgress
+  playing
   completed
   toPlay
 }
