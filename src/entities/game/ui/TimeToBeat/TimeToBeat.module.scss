@@ -1,0 +1,40 @@
+.time {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  width: 100%;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3.75rem 1fr 3.25rem;
+  align-items: center;
+  gap: var(--space-s);
+  line-height: var(--line-height-m);
+}
+
+.title {
+  color: var(--color-gray-60);
+  font-size: var(--font-size-s);
+}
+
+.track {
+  display: block;
+  height: 0.5rem;
+  border-radius: var(--border-radius-xs);
+  background-color: var(--color-dark-50);
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: var(--border-radius-xs);
+  background: var(--gradient-accent-40-30);
+}
+
+.value {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

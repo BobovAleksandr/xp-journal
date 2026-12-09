@@ -175,3 +175,23 @@ export type TTodayReleases = {
 export type TSimilarGame = TClientGame & {
   sources: string[];
 }
+
+
+// Игра серии: дата релиза нужна, чтобы выстроить части по порядку
+export type TSeriesGame = TClientGame & {
+  releaseDate?: number;
+}
+
+// Другая версия игры: оригинал, ремейк, ремастер или порт
+export type TGameVersionKind = "original" | "remake" | "remaster" | "port";
+
+export type TGameVersion = TSeriesGame & {
+  kind: TGameVersionKind;
+}
+
+// Среднее время прохождения в секундах (по данным игроков IGDB)
+export type TTimeToBeat = {
+  hastily?: number;
+  normally?: number;
+  completely?: number;
+}

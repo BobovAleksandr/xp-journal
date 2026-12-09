@@ -6,7 +6,10 @@ import {
   TCollection,
   TPltaform,
   TGenre,
+  TTimeToBeat,
 } from "@/entities/game/model/types";
+import { GENRES, PLATFORMS } from "@/entities/game/model/constants";
+import TimeToBeat from "@/entities/game/ui/TimeToBeat/TimeToBeat";
 import convertDate from "@/shared/utils/convertDate";
 import { PUBLIC_ROUTES } from "@/app/constants";
 
@@ -20,6 +23,7 @@ type GameFactsProps = {
   daysToRelease?: number;
   platforms: TPltaform[];
   genres: TGenre[];
+  timeToBeat?: TTimeToBeat | null;
 };
 
 const GameFacts = ({
@@ -32,6 +36,7 @@ const GameFacts = ({
   daysToRelease,
   platforms,
   genres,
+  timeToBeat,
 }: GameFactsProps) => {
 
   const developersLinks = developers?.map((dev) => ({
@@ -49,8 +54,13 @@ const GameFacts = ({
   const shouldShowDevelopers = developers && developers.length > 0 && developersLinks && developersLinks.length > 0;
   const shouldShowPublishers = publishers && publishers.length > 0 && publishersLinks && publishersLinks.length > 0;
 
-  const genresStringArray = genres?.map(genre => genre.name)
-  const platformsStringArray = platforms?.map(platform => platform.name)
+  // Названия по-русски из справочников фильтра; для редких жанров и платформ остаётся название IGDB
+  const genresStringArray = genres?.map(
+    (genre) => GENRES[String(genre.id) as keyof typeof GENRES] ?? genre.name
+  )
+  const platformsStringArray = platforms?.map(
+    (platform) => PLATFORMS[String(platform.id) as keyof typeof PLATFORMS] ?? platform.name
+  )
 
   return (
     <div className={cn(styles.facts, className)}>
@@ -106,7 +116,7 @@ const GameFacts = ({
           <Fact
             variant="text"
             title={platformsStringArray.length > 1 ? "Платформы" : "Платформа"}
-            content={platformsStringArray}
+            content={platformsStringArray.join(", ")}
           />
         )}
 
@@ -114,7 +124,15 @@ const GameFacts = ({
           <Fact
             variant="text"
             title={genresStringArray.length > 1 ? "Жанры" : "Жанр"}
-            content={genresStringArray}
+            content={genresStringArray.join(", ")}
+          />
+        )}
+
+        {timeToBeat && (
+          <Fact
+            variant="node"
+            title="Время прохождения"
+            content={<TimeToBeat time={timeToBeat} />}
           />
         )}
 

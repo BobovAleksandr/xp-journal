@@ -21,6 +21,7 @@ export const ENDPOINTS = {
   COMPANIES: 'involved_companies/',
   COMPANIES_LIST: 'companies/',
   POPULARITY: 'popularity_primitives/',
+  TIME_TO_BEAT: 'game_time_to_beats/',
 }
 
 // URL сервера IGDB API

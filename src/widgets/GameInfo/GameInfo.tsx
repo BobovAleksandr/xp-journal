@@ -9,6 +9,7 @@ import {
   TWebsite,
   TPltaform,
   TGenre,
+  TTimeToBeat,
 } from "@/entities/game/model/types";
 import GameSiteLinks from "../GameSiteLinks/GameSiteLinks";
 import { Suspense } from "react";
@@ -31,6 +32,7 @@ type GameInfoProps = {
   platforms: TPltaform[];
   genres: TGenre[];
   summary?: string;
+  timeToBeat?: TTimeToBeat | null;
 };
 
 const GameInfo = ({
@@ -48,6 +50,7 @@ const GameInfo = ({
   platforms,
   genres,
   summary,
+  timeToBeat,
 }: GameInfoProps) => {
   return (
     <section className={cn(styles.game_content, className)}>
@@ -62,6 +65,7 @@ const GameInfo = ({
           collection={collection}
           platforms={platforms}
           genres={genres}
+          timeToBeat={timeToBeat}
         />
         {summary && <P className={styles.game_summary}>{summary}</P>}
         <div className={styles.game_interactives}>

@@ -10,6 +10,10 @@ import Expansions from "@/widgets/Expansions/Expansions";
 import { notFound } from "next/navigation";
 import Screenshots from "@/widgets/Screenshots/Screenshots";
 import Videos from "@/widgets/Videos/Videos";
+import { Suspense } from "react";
+import getTimeToBeat from "@/shared/api/toIgdb/getTimeToBeat";
+import GameSeries from "@/widgets/GameSeries/GameSeries";
+import GameVersions from "@/widgets/GameVersions/GameVersions";
 import BackButton from "@/shared/components/BackButton/BackButton";
 
 type GamePageProps = {
@@ -40,6 +44,8 @@ export default async function GamePage({ params }: GamePageProps) {
     summary,
   } = game;
 
+  const timeToBeat = await getTimeToBeat(id);
+
   const publishers: TCompany[] = companies ? companies.filter((c) => c.publisher).map((c) => c.company) : [];
   const developers: TCompany[] = companies ? companies.filter((c) => c.developer).map((c) => c.company) : [];
   const filteredWebsites = websites?.filter((site) => site.type && WEBSITE_TYPE[site.type]).sort((a, b) => Number(a.type!) - Number(b.type!));
@@ -69,11 +75,22 @@ export default async function GamePage({ params }: GamePageProps) {
         isReleased={isReleased}
         daysToRelease={daysToRelease}
         summary={summary}
+        timeToBeat={timeToBeat}
       />
 
       {expansions && 
         <Expansions expansions={sortedExpansions}
       />}
+
+      {collection && (
+        <Suspense fallback={null}>
+          <GameSeries collection={collection} currentGameId={id} />
+        </Suspense>
+      )}
+
+      <Suspense fallback={null}>
+        <GameVersions gameId={id} />
+      </Suspense>
 
       {screenshots && screenshots.length > 0 && 
         <Screenshots screenshots={screenshots} gameName={name}

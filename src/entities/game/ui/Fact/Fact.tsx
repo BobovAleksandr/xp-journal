@@ -3,6 +3,7 @@ import CustomLink, {
 } from "@/shared/components/CustomLink/CustomLink";
 import styles from "./Fact.module.scss";
 import cn from "classnames";
+import type { ReactNode } from "react";
 import { Span } from "@/shared/components/Typography/Typography";
 import ChipLinks from "@/shared/components/ChipLinks/ChipLinks";
 
@@ -27,7 +28,13 @@ type ChipsFact = BaseFact & {
   content: TCustomLink[];
 };
 
-type GameFactProps = TextFact | LinkFact | ChipsFact;
+// Произвольное содержимое (например, график)
+type NodeFact = BaseFact & {
+  variant: "node";
+  content: ReactNode;
+};
+
+type GameFactProps = TextFact | LinkFact | ChipsFact | NodeFact;
 
 const Fact = (props: GameFactProps) => {
   const { title, content, className, variant } = props;
@@ -38,7 +45,9 @@ const Fact = (props: GameFactProps) => {
         {title}
       </Span>
 
-      {variant === "chips" ? (
+      {variant === "node" ? (
+        <div className={styles.game_fact__single}>{content}</div>
+      ) : variant === "chips" ? (
         <ChipLinks links={content} />
       ) : Array.isArray(content) ? (
         <ul className={styles.game_fact__values}>
