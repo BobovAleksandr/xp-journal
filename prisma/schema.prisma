@@ -37,6 +37,9 @@ model UserGame {
   rating Int
   // Платина — отметка на пройденной игре (только при статусе completed)
   platinum Boolean @default(false)
+  // Игра добавлена в «Хочу пройти» до выхода, и пользователь ещё не видел оповещение о релизе.
+  // Сбрасывается закрытием окна оповещения
+  releaseNoticePending Boolean @default(false)
   userId String
   user   User           @relation(fields: [userId], references: [id], onDelete: Cascade)
 

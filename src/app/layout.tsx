@@ -4,6 +4,7 @@ import "./styles/globals.scss";
 import "./styles/variables.scss";
 import { ReactNode } from "react";
 import Header from "@/widgets/Header/Header";
+import ReleaseNotice from "@/widgets/ReleaseNotice/ReleaseNotice";
 import styles from './layout.module.scss';
 
 const inter = Inter({
@@ -28,6 +29,7 @@ export default function RootLayout({
       <body>
         <Header />
         <main className={styles.main}>{children}</main>
+        <ReleaseNotice />
       </body>
     </html>
   );
