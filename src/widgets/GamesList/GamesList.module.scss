@@ -82,6 +82,8 @@
     margin-inline: calc(-1 * var(--page-inline-padding));
     padding-inline: var(--page-inline-padding);
     scroll-snap-type: x proximity;
+    // Без этого snap прижимает первую вкладку к краю экрана и съедает отступ
+    scroll-padding-inline: var(--page-inline-padding);
     scrollbar-width: none;
 
     &::-webkit-scrollbar {

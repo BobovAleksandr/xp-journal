@@ -68,3 +68,11 @@
 .list {
   @include cards-grid-mobile;
 }
+
+// Телефон: карточка занимает ячейку сетки, а не фиксированные 220px (иначе соседние налезают друг на друга)
+@include mobile {
+  .item {
+    width: auto;
+    min-width: 0;
+  }
+}
