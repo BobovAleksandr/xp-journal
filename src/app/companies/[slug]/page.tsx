@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { truncate } from "@/shared/utils/pageMetadata";
 import styles from "./page.module.scss";
 import PageSection from "@/shared/components/PageSection/PageSection";
 import { notFound } from "next/navigation";
@@ -28,6 +30,19 @@ type CompanyPageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
+
+export async function generateMetadata({ params }: Pick<CompanyPageProps, "params">): Promise<Metadata> {
+  const { slug } = await params;
+  const company = await getCompanyBySlug(slug);
+  if (!company) return { title: "Компания не найдена" };
+
+  return {
+    title: company.name,
+    description: truncate(
+      `Игры компании ${company.name}: что она разработала и издала, её франшизы и даты выхода.`
+    ),
+  };
+}
 
 export default async function CompanyPage({ params, searchParams }: CompanyPageProps) {
   const { slug } = await params;

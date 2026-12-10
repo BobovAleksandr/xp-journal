@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { toDateOnly } from "@/shared/utils/dateOnly";
 import GamesList from "@/widgets/GamesList/GamesList";
 import getUserGames from "@/shared/api/toDb/getUserGames";
@@ -6,6 +7,12 @@ import getCurrentSession from "@/features/Auth/getCurrentSession";
 import { cookies } from "next/headers";
 import { STATUS_KEYS } from "@/entities/game/model/constants";
 import { convertUrlToFilter, getIgdbFilters, matchesName } from "@/features/GamesFilter/actions/convertParams";
+
+export const metadata: Metadata = {
+  title: "Мои игры",
+  description:
+    "Ваша коллекция игр: статусы прохождения, оценки и заметки. Фильтры по платформам, жанрам и годам выхода.",
+};
 
 export default async function Page({
   searchParams,

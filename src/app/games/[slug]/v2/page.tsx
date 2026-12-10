@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { gameDescription, gameTitle } from "@/shared/utils/pageMetadata";
 import getGameBySlug from "@/shared/api/toIgdb/getGameBySlug";
 import GameHero from "@/widgets/GameHero/GameHero";
 import { WEBSITE_TYPE } from "@/entities/game/model/constants";
@@ -12,6 +14,15 @@ import Videos from "@/widgets/Videos/Videos";
 type GamePageProps = {
   params: Promise<{ slug: string }>;
 };
+
+export async function generateMetadata({ params }: GamePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const game = await getGameBySlug(slug);
+  if (!game) return { title: "Игра не найдена" };
+
+  // Экспериментальная версия страницы: в поиск не нужна, чтобы не дублировать основную
+  return { title: gameTitle(game), description: gameDescription(game), robots: { index: false } };
+}
 
 export default async function GamePageV2({ params }: GamePageProps) {
   const { slug } = await params;

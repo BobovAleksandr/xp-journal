@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import PageLoader from "@/shared/components/PageLoader/PageLoader";
@@ -11,6 +12,21 @@ import styles from "./page.module.scss";
 type Props = {
   params: Promise<{ slug: string; index: string }>;
 };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug, index } = await params;
+  const game = await getGameBySlug(slug);
+  const total = game?.screenshots?.length ?? 0;
+  const current = Number(index);
+  if (!game || !Number.isInteger(current) || current < 0 || current >= total) {
+    return { title: "Скриншот не найден" };
+  }
+
+  return {
+    title: `Скриншот ${current + 1} из ${total} — ${game.name}`,
+    description: `Скриншот ${current + 1} из ${total} к игре «${game.name}». Листайте кадры и возвращайтесь на страницу игры.`,
+  };
+}
 
 // Отдельная страница скриншота: прямая ссылка, обновление страницы. Со страницы игры тот же адрес открывается окном
 async function ScreenshotContent({ params }: Props) {

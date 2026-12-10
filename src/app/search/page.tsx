@@ -3,6 +3,7 @@ import styles from "./page.module.scss";
 import { searchGamesPage } from "@/shared/api/toIgdb/searchGamesByName";
 import SearchResults from "./SearchResults";
 import { hasMorePages } from "./pagination";
+import { truncate } from "@/shared/utils/pageMetadata";
 
 const PAGE_SIZE = 24;
 
@@ -17,7 +18,15 @@ export async function generateMetadata({
   searchParams,
 }: SearchPageProps): Promise<Metadata> {
   const q = getFirst((await searchParams).q)?.trim();
-  return { title: q ? `Поиск: ${q} — XP Journal` : "Поиск — XP Journal" };
+  return q
+    ? {
+        title: `Поиск: ${q}`,
+        description: truncate(`Результаты поиска игр по запросу «${q}»: обложки, годы выхода и переход на страницу игры.`),
+      }
+    : {
+        title: "Поиск игр",
+        description: "Найдите игру по названию, чтобы посмотреть дату выхода, платформы, время прохождения и отметить прохождение.",
+      };
 }
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {

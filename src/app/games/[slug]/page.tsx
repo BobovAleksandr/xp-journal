@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { gameDescription, gameTitle } from "@/shared/utils/pageMetadata";
 import getGameBySlug from "@/shared/api/toIgdb/getGameBySlug";
 import GameInfo from "@/widgets/GameInfo/GameInfo";
 import GameTitle from "@/widgets/GameTitle/GameTitle";
@@ -17,6 +19,14 @@ import GameVersions from "@/widgets/GameVersions/GameVersions";
 type GamePageProps = {
   params: Promise<{ slug: string }>;
 };
+
+export async function generateMetadata({ params }: GamePageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const game = await getGameBySlug(slug);
+  if (!game) return { title: "Игра не найдена" };
+
+  return { title: gameTitle(game), description: gameDescription(game) };
+}
 
 export default async function GamePage({ params }: GamePageProps) {
   const { slug } = await params;

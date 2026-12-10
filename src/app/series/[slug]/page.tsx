@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { truncate } from "@/shared/utils/pageMetadata";
 import styles from "./page.module.scss";
 import getGamesByCollection from "@/shared/api/toIgdb/getGamesByCollection";
 import PageSection from "@/shared/components/PageSection/PageSection";
@@ -11,6 +13,19 @@ type GamePageProps = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
+
+export async function generateMetadata({ params }: Pick<GamePageProps, "params">): Promise<Metadata> {
+  const { slug } = await params;
+  const collection = await getGamesByCollection(slug);
+  if (!collection) return { title: "Серия не найдена" };
+
+  return {
+    title: `Игры серии ${collection.name}`,
+    description: truncate(
+      `Все игры серии «${collection.name}» по порядку выхода: обложки, даты релизов и переход на страницу каждой игры.`
+    ),
+  };
+}
 
 export default async function SeriesPage({ params, searchParams }: GamePageProps) {
   const { slug } = await params;
