@@ -119,7 +119,7 @@ const GameNote = ({ note, gameName, onSave }: GameNoteProps) => {
         />
       )}
 
-      <Dialog isOpen={isOpen} onClose={() => setIsOpen(false)}>
+      <Dialog sheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
         <NoteForm
           note={note}
           gameName={gameName}

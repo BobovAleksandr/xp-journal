@@ -52,7 +52,7 @@ const GameInfo = ({
 }: GameInfoProps) => {
   return (
     <section className={cn(styles.game_content, className)}>
-      <GameCover cover={cover?.imageId} name={name} variant="gamePage" />
+      <GameCover cover={cover?.imageId} name={name} variant="gamePage" className={styles.cover} />
       <div className={styles.game_info}>
         <GameFacts
           releaseDate={releaseDate}

@@ -3,3 +3,8 @@
   gap: var(--space-l);
   flex-wrap: wrap;
 }
+
+.screenshots > li {
+  min-width: 0;
+  max-width: 100%;
+}

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Calendar from "@/shared/components/Calendar/Calendar";
+import Dialog from "@/shared/components/Dialog/Dialog";
+import { useIsMobile } from "@/shared/utils/useMediaQuery";
 import { todayIso } from "@/shared/components/Calendar/dateUtils";
 import { formatDateOnly } from "@/shared/utils/dateOnly";
 import styles from "./CompletionDate.module.scss";
@@ -19,10 +21,11 @@ const CompletionDate = ({ date, onSave }: CompletionDateProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const [isOpen, setOpen] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const isMobile = useIsMobile();
 
-  // Закрываем по клику вне календаря и по Escape
+  // Закрываем по клику вне календаря и по Escape. На телефоне календарь в шторке, она закрывается сама
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || isMobile) return;
     const handleMouseDown = (event: MouseEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
     };
@@ -35,7 +38,7 @@ const CompletionDate = ({ date, onSave }: CompletionDateProps) => {
       document.removeEventListener("mousedown", handleMouseDown);
       document.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, isMobile]);
 
   const save = async (next: string) => {
     setOpen(false);
@@ -60,15 +63,28 @@ const CompletionDate = ({ date, onSave }: CompletionDateProps) => {
       </button>
       {hasError && <span className={styles.error}>Не удалось сохранить дату</span>}
 
-      {isOpen && (
-        <div className={styles.popover}>
-          <Calendar value={date} max={todayIso()} onSelect={save} />
-          {date && (
-            <button type="button" className={styles.clear} onClick={() => save("")}>
-              Убрать дату
-            </button>
-          )}
-        </div>
+      {isMobile ? (
+        <Dialog sheet title="Дата прохождения" isOpen={isOpen} onClose={() => setOpen(false)}>
+          <div className={styles.sheet_content}>
+            <Calendar value={date} max={todayIso()} onSelect={save} />
+            {date && (
+              <button type="button" className={styles.clear} onClick={() => save("")}>
+                Убрать дату
+              </button>
+            )}
+          </div>
+        </Dialog>
+      ) : (
+        isOpen && (
+          <div className={styles.popover}>
+            <Calendar value={date} max={todayIso()} onSelect={save} />
+            {date && (
+              <button type="button" className={styles.clear} onClick={() => save("")}>
+                Убрать дату
+              </button>
+            )}
+          </div>
+        )
       )}
     </div>
   );

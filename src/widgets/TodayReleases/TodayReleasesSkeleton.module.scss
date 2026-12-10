@@ -2,6 +2,10 @@
 
 .hero {
   min-height: 420px;
+
+  @include mobile {
+    min-height: 26rem;
+  }
   border-radius: var(--border-radius-m);
   @include loading-skeleton;
 }

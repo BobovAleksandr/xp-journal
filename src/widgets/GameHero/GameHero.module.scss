@@ -108,3 +108,38 @@
     color: var(--color-accent-40);
   }
 }
+
+
+@include tablet {
+  .cover_wrap {
+    flex-basis: 300px;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+}
+
+@include mobile {
+  .hero {
+    gap: var(--space-l);
+  }
+
+  // Обложка над текстом по центру, без «прилипания»
+  .cover_wrap {
+    flex: 0 0 auto;
+    position: static;
+    width: min(100%, 16rem);
+    margin-inline: auto;
+  }
+
+  .info {
+    flex: 1 1 100%;
+    gap: var(--space-l);
+  }
+
+  .facts {
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
+  }
+}

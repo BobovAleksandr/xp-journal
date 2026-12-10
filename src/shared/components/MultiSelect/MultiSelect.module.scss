@@ -95,3 +95,26 @@
     background-color: var(--color-accent-10);
   }
 }
+
+// Телефон: список раскрывается прямо в потоке (внутри шторки абсолютный список обрезался бы),
+// а открытое поле занимает всю строку сетки
+@include mobile {
+  .root_open {
+    grid-column: 1 / -1;
+  }
+
+  .list {
+    position: static;
+    z-index: auto;
+    width: 100%;
+    max-width: 100%;
+    max-height: 16rem;
+    box-shadow: none;
+  }
+
+  .option {
+    min-height: var(--control-height);
+    display: flex;
+    align-items: center;
+  }
+}

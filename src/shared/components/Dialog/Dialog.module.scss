@@ -1,8 +1,13 @@
+@use '@/app/styles/mixins' as *;
+
 .dialog {
   border: none;
   padding: var(--space-xs);
   background: transparent;
   user-select: none;
+  // Окно не шире экрана и не выше него, длинное содержимое прокручивается внутри
+  max-width: calc(100vw - 2 * var(--space-xs));
+  max-height: calc(100dvh - 2 * var(--space-xs));
 
   &::backdrop {
     background: rgba(0,0,0,.7);
@@ -18,5 +23,115 @@
   margin-inline-start: auto;
   &:focus-visible {
     outline: none;
+  }
+}
+
+// Ручка и заголовок нужны только шторке на телефоне
+.dialog_handle,
+.dialog_title {
+  display: none;
+}
+
+// На десктопе содержимое шторки — обычное окно: обёртка не влияет на раскладку
+.dialog_body {
+  display: contents;
+}
+
+@include mobile {
+  // Шторка снизу: на всю ширину, скруглена сверху, под ней безопасная зона жестовой панели
+  .dialog_sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: min(90dvh, 100dvh - 2rem);
+    padding: 0;
+    border-radius: var(--border-radius-m) var(--border-radius-m) 0 0;
+    background-color: var(--color-dark-50);
+    color: var(--color-light-100);
+    overflow: hidden;
+    box-shadow: 0 -8px 32px rgb(0 0 0 / 50%);
+    animation: sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    &[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &::backdrop {
+      animation: backdrop-in 0.28s ease-out;
+    }
+
+    .dialog_header {
+      position: relative;
+      flex: none;
+      align-items: center;
+      gap: var(--space-s);
+      min-height: 3.5rem;
+      margin: 0;
+      padding: var(--space-m) var(--space-s) var(--space-xs) var(--space-m);
+      // Шапка тянется пальцем: браузер не должен перехватывать жест под прокрутку
+      touch-action: none;
+      cursor: grab;
+    }
+
+    // Ручка по центру сверху: подсказка, что шторку можно смахнуть вниз
+    .dialog_handle {
+      position: absolute;
+      top: 0.5rem;
+      left: 50%;
+      display: block;
+      width: 2.5rem;
+      height: 0.25rem;
+      border-radius: 0.125rem;
+      background-color: var(--color-gray-40);
+      transform: translateX(-50%);
+    }
+
+    .dialog_title {
+      display: block;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: var(--font-size-l);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .dialog_body {
+      display: block;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 0 var(--page-inline-padding) calc(var(--space-l) + var(--safe-bottom));
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog_sheet,
+  .dialog_sheet::backdrop {
+    animation: none;
   }
 }

@@ -13,6 +13,7 @@ const ProfileButton = ({ onClick, className }: ProfileButtonProps) => {
     <Button
       variant="default"
       icon={userIcon}
+      collapseLabel
       onClick={onClick}
       className={cn(styles.profile_button, className)}
     >

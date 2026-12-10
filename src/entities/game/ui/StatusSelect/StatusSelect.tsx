@@ -43,6 +43,7 @@ const StatusSelect = ({
 
   return (
     <Select<TUserGameStatusKey>
+      sheetTitle="Статус игры"
       isOpen={dropdownOpen}
       onToggle={setDropdownOpen}
       className={className}

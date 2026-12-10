@@ -1,6 +1,16 @@
+@use '@/app/styles/mixins' as *;
+
 .main {
   max-width: var(--global-max-width);
   margin: 0 auto;
   padding-inline: var(--page-inline-padding);
   padding-block: var(--space-xl);
+  // Контент не уезжает под вырез экрана в альбомной ориентации
+  padding-inline: max(var(--page-inline-padding), env(safe-area-inset-left, 0px)) max(var(--page-inline-padding), env(safe-area-inset-right, 0px));
+}
+
+@include mobile {
+  .main {
+    padding-block-end: calc(var(--space-xl) + var(--safe-bottom));
+  }
 }

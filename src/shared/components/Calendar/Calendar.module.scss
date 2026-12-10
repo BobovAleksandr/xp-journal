@@ -82,3 +82,20 @@
 .selected:hover:not(:disabled) {
   background-color: var(--color-accent-30);
 }
+
+@include mobile {
+  .calendar {
+    width: 100%;
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+
+  .nav {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .day {
+    font-size: var(--font-size-m);
+  }
+}

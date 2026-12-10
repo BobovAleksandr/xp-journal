@@ -20,6 +20,8 @@ type SelectProps<Tkey extends string> = {
   onChange: (value: Tkey) => void;
   onToggle: (open: boolean) => void;
   isOpen: boolean;
+  // Заголовок шторки на телефоне
+  sheetTitle?: string;
 };
 
 const Select = <Tkey extends string>({
@@ -29,6 +31,7 @@ const Select = <Tkey extends string>({
   className,
   onToggle,
   isOpen,
+  sheetTitle = "Выбор",
 }: SelectProps<Tkey>) => {
   const [currentValue, setCurrentValue] = useState<Tkey | null>(
     defaultValue ?? null
@@ -45,7 +48,8 @@ const Select = <Tkey extends string>({
     <>
       <Dropdown
         isOpen={isOpen}
-        onToggle={onToggle}      
+        onToggle={onToggle}
+        sheetTitle={sheetTitle}
         trigger={
           <Button
             icon={currentValue ? selectOptions[currentValue].icon : undefined}

@@ -1,6 +1,38 @@
+@use '@/app/styles/mixins' as *;
+
 .gallery_container {
   position: relative;
   display: flex;
   align-items: center;
   gap: var(--space-xs);
+}
+
+.content {
+  min-width: 0;
+}
+
+// Телефон: кадр на всю ширину, кнопки листания под ним по краям (боковые отняли бы ширину у кадра)
+@include mobile {
+  .gallery_container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "content content"
+      "prev next";
+    gap: var(--space-s);
+  }
+
+  .content {
+    grid-area: content;
+  }
+
+  .prev {
+    grid-area: prev;
+    justify-self: start;
+  }
+
+  .next {
+    grid-area: next;
+    justify-self: end;
+  }
 }

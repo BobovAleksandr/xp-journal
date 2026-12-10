@@ -142,3 +142,33 @@
   gap: var(--space-m);
   margin-inline-start: auto;
 }
+
+
+// Телефон: форма живёт внутри шторки, свой фон и тень ей не нужны; кнопки на всю ширину
+@include mobile {
+  .form {
+    width: 100%;
+    padding: 0;
+    gap: var(--space-m);
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+
+  .title {
+    font-size: var(--font-size-l);
+  }
+
+  .quote {
+    padding-inline: var(--space-l);
+  }
+
+  .actions {
+    width: 100%;
+    margin-inline-start: 0;
+
+    > * {
+      flex: 1;
+    }
+  }
+}

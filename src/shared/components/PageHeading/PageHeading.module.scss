@@ -1,3 +1,5 @@
+@use '@/app/styles/mixins' as *;
+
 .heading {
   display: flex;
   flex-wrap: wrap;
@@ -9,5 +11,21 @@
   .title {
     min-width: 0;
     margin: 0;
+  }
+}
+
+
+// Телефон: стрелка и название в одной строке, плашки типа и статуса под ними
+@include mobile {
+  .heading {
+    margin-block-end: var(--space-l);
+
+    .title {
+      flex: 1 1 0;
+    }
+
+    > :nth-child(n + 3) {
+      flex: 1 1 100%;
+    }
   }
 }

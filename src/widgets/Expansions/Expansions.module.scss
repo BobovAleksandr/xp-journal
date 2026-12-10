@@ -1,5 +1,11 @@
+@use '@/app/styles/mixins' as *;
+
 .expansions {
   display: flex;
   gap: var(--space-l);
   flex-wrap: wrap;
+}
+
+.expansions {
+  @include cards-grid-mobile;
 }

@@ -56,7 +56,7 @@ const MultiSelect = <Tkey extends string>({
         : `Выбрано: ${value.length}`;
 
   return (
-    <div ref={rootRef} className={cn(styles.root, className)}>
+    <div ref={rootRef} className={cn(styles.root, isOpen && styles.root_open, className)}>
       <span className={styles.label}>{label}</span>
       <button
         type="button"

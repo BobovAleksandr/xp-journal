@@ -55,3 +55,15 @@
 .empty {
   color: var(--color-gray-60);
 }
+
+
+.games_list {
+  @include cards-grid-mobile;
+}
+
+
+@include mobile {
+  .role {
+    min-height: var(--control-height);
+  }
+}

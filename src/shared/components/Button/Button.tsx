@@ -15,6 +15,8 @@ type ButtonProps = {
   href?: string;
   // Показывает лоадер вместо содержимого и блокирует кнопку; размер и цвета не меняются
   loading?: boolean;
+  // На телефоне остаётся только иконка (подпись скрыта визуально, но читается скринридером)
+  collapseLabel?: boolean;
 } & Omit<HTMLAttributes<HTMLButtonElement | HTMLAnchorElement>, "href"> & {
   disabled?: boolean;
 };
@@ -28,6 +30,7 @@ const Button = ({
   href,
   type = "button",
   loading = false,
+  collapseLabel = false,
   disabled,
   ...rest
 }: ButtonProps) => {
@@ -37,9 +40,11 @@ const Button = ({
     styles.button,
     styles[variant],
     loading && styles.loading,
+    collapseLabel && icon && styles.collapsible,
     className
   );
   const spinner = loading ? <span className={styles.spinner} aria-hidden /> : null;
+  const label = collapseLabel && icon ? <span className={styles.label}>{children}</span> : children;
   const buttonIcon = Icon ? (
     <Icon width="1em" height="1em" className={styles.icon} />
   ) : null;
@@ -48,7 +53,7 @@ const Button = ({
     return (
       <Link href={href ?? ""} className={buttonClassName} {...rest}>
         {buttonIcon}
-        {children}
+        {label}
         {spinner}
       </Link>
     );
@@ -64,7 +69,7 @@ const Button = ({
         {...rest}
       >
         {buttonIcon}
-        {children}
+        {label}
         {spinner}
       </a>
     );
@@ -79,7 +84,7 @@ const Button = ({
       {...rest}
     >
       {buttonIcon}
-      {children}
+      {label}
       {spinner}
     </button>
   );

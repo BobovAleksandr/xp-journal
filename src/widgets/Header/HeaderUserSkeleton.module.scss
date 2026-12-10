@@ -19,3 +19,15 @@
   border-radius: var(--border-radius-s);
   @include loading-skeleton;
 }
+
+// Телефон: настоящая кнопка профиля сжата до иконки, скелетон повторяет её размер
+@include mobile {
+  .button.button {
+    min-width: var(--control-height);
+    padding-inline: 0;
+  }
+
+  .name {
+    display: none;
+  }
+}

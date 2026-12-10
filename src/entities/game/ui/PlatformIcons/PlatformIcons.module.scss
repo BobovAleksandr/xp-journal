@@ -60,3 +60,26 @@
   color: var(--color-gray-80);
   font-variant-numeric: tabular-nums;
 }
+
+
+// Телефон: подсказка привязана к строке иконок, а не к одной иконке, и не выходит за край экрана
+@include mobile {
+  .platforms {
+    position: relative;
+  }
+
+  .platform {
+    position: static;
+  }
+
+  .tooltip {
+    left: 0;
+    max-width: 100%;
+    transform: translate(0, 4px);
+  }
+
+  .platform:hover .tooltip,
+  .platform:focus-within .tooltip {
+    transform: translate(0, 0);
+  }
+}

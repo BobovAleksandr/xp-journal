@@ -3,6 +3,7 @@
 .root {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-m);
 }
@@ -64,5 +65,18 @@
   &:hover,
   &:focus-visible {
     color: var(--status-notCompleted);
+  }
+}
+
+// Календарь в шторке на телефоне
+.sheet_content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-s);
+
+  .clear {
+    min-height: var(--control-height);
+    font-size: var(--font-size-m);
   }
 }

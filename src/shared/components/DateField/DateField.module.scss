@@ -68,3 +68,16 @@
   inset-inline-start: auto;
   inset-inline-end: 0;
 }
+
+// Телефон: календарь раскрывается в потоке на всю ширину строки
+@include mobile {
+  .root_open {
+    grid-column: 1 / -1;
+  }
+
+  .root .popover {
+    position: static;
+    z-index: auto;
+    margin-inline: 0;
+  }
+}

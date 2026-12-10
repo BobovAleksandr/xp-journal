@@ -6,7 +6,7 @@
 }
 
 .cover {
-  flex-shrink: 0;
+  flex: 0 1 464px;
   width: 464px;
   max-width: 100%;
   aspect-ratio: 464 / 633;
@@ -47,5 +47,25 @@
 
   &:last-child {
     width: 60%;
+  }
+}
+
+
+@include tablet {
+  .cover {
+    flex-basis: 320px;
+  }
+}
+
+@include mobile {
+  .content {
+    flex-direction: column;
+    gap: var(--space-l);
+  }
+
+  .cover {
+    flex: none;
+    width: min(100%, 18rem);
+    align-self: center;
   }
 }

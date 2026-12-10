@@ -17,8 +17,10 @@ const Header = ({ className }: HeaderProps) => {
     <header className={cn(styles.header, className)}>
       <div className={styles.hedaer_wrapper}>
         <Logo />
-        <div className={styles.filters}>
+        <div className={styles.search}>
           <SearchInput />
+        </div>
+        <div className={styles.actions}>
           <Suspense fallback={<GamesFilterSkeleton />}>
             <GamesFilter />
           </Suspense>

@@ -5,7 +5,7 @@ import FilterIcon from "@/shared/assets/funnel.svg";
 const GamesFilterSkeleton = () => {
   return (
     <div>
-      <Button variant="outline" icon={FilterIcon} tabIndex={-1} aria-hidden="true">
+      <Button variant="outline" icon={FilterIcon} collapseLabel tabIndex={-1} aria-hidden="true">
         Фильтры
       </Button>
     </div>

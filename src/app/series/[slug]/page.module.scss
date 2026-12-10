@@ -1,5 +1,11 @@
+@use '@/app/styles/mixins' as *;
+
 .games_list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-l);
+}
+
+.games_list {
+  @include cards-grid-mobile;
 }

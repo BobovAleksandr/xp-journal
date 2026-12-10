@@ -58,6 +58,7 @@ const LoginBlock = ({ user }: LoginBlockProps) => {
         <Dropdown
           isOpen={dropdownOpen}
           onToggle={setDropdownOpen}
+          sheetTitle="Профиль"
           trigger={<ProfileButton />}
         >
           <ProfileMenuHeader name={currentName} userImage={user.image} />

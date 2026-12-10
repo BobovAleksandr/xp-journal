@@ -1,3 +1,5 @@
+@use '@/app/styles/mixins' as *;
+
 // Выпадающее меню фильтра — единая карточка с полями и кнопками.
 // Селектор через корневой класс, чтобы не менять другие выпадающие меню.
 .filter > ul {
@@ -63,4 +65,29 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-s);
+}
+
+// В шторке на телефоне поля идут в одну колонку, кнопки закреплены внизу и всегда под рукой
+@include mobile {
+  .fields {
+    gap: var(--space-m);
+  }
+
+  // Кнопки прижаты к нижнему краю шторки (её нижний отступ снят в Filter.module.scss)
+  .buttons {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-inline: calc(-1 * var(--page-inline-padding));
+    margin-block-start: var(--space-m);
+    padding: var(--space-m) var(--page-inline-padding) calc(var(--space-m) + var(--safe-bottom));
+    border-block-start: 1px solid var(--color-accent-10);
+    background-color: var(--color-dark-50);
+  }
+}
+
+@include xs {
+  .row {
+    grid-template-columns: 1fr;
+  }
 }

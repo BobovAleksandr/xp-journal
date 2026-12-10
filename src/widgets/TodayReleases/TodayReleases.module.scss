@@ -115,14 +115,40 @@
   color: var(--color-gray-60);
 }
 
-@media (max-width: 720px) {
+@include tablet {
+  .title {
+    font-size: 2rem;
+  }
+}
+
+@include mobile {
+  .hero {
+    min-height: 0;
+  }
+
+  // Затемнение идёт сверху вниз: текст под обложкой читается на любом скриншоте
+  .shade {
+    background: linear-gradient(0deg, hsla(210, 17%, 8%, 0.96) 35%, hsla(210, 17%, 8%, 0.6));
+  }
+
   .content {
     flex-direction: column;
     align-items: flex-start;
+    gap: var(--space-m);
     padding: var(--space-m);
+  }
+
+  .cover {
+    width: 8.5rem;
+    height: auto;
   }
 
   .title {
     font-size: var(--font-size-xxl);
+  }
+
+  .link {
+    align-self: stretch;
+    justify-content: center;
   }
 }

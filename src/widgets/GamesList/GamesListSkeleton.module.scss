@@ -35,3 +35,17 @@
   border-radius: var(--border-radius-s);
   @include loading-skeleton;
 }
+
+
+@include mobile {
+  .gamesList {
+    @include cards-grid-mobile;
+  }
+
+  .card {
+    width: auto;
+    height: auto;
+    margin-block-end: 0;
+    aspect-ratio: 220 / 300;
+  }
+}

@@ -46,6 +46,23 @@
   position: relative;
 }
 
+// Поле в шапке на телефоне занимает всю строку
+@include mobile {
+  .input {
+    width: 100%;
+  }
+
+  .menu_container {
+    max-width: 100%;
+  }
+
+  // Длинные названия переносятся, а не уезжают за край экрана
+  ul.menu_container > * {
+    white-space: normal;
+    text-wrap: wrap;
+  }
+}
+
 .loader_container {
   position: absolute;
   top: 50%;

@@ -14,3 +14,18 @@
   border-radius: var(--border-radius-s);
   @include loading-skeleton;
 }
+
+
+@include mobile {
+  .rail {
+    margin-inline: calc(-1 * var(--page-inline-padding));
+    padding-inline: var(--page-inline-padding);
+    gap: var(--space-m);
+  }
+
+  .card {
+    flex: 0 0 9.5rem;
+    height: auto;
+    aspect-ratio: 220 / 300;
+  }
+}

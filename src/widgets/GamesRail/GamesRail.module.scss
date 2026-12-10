@@ -1,3 +1,5 @@
+@use '@/app/styles/mixins' as *;
+
 .rail {
   display: flex;
   gap: var(--space-l);
@@ -52,4 +54,26 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+
+// Телефон: лента идёт от края до края экрана, карточки меньше и «примагничиваются»
+@include mobile {
+  .rail {
+    gap: var(--space-m);
+    margin-inline: calc(-1 * var(--page-inline-padding));
+    padding-inline: var(--page-inline-padding);
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--page-inline-padding);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .item {
+    width: 9.5rem;
+    scroll-snap-align: start;
+  }
 }

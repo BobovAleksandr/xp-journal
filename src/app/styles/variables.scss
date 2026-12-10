@@ -85,3 +85,14 @@
   --border-default: 2px solid var(--color-accent-30);
   --border-transparent: 2px transparent;
 }
+
+// Телефоны: крупнее зоны касания, мельче заголовки
+@media (max-width: 767px) {
+  :root {
+    --control-height: 2.75rem;    // 44px
+    --font-size-xxl: 1.625rem;    // 26px
+    --line-height-xxl: 2rem;
+    --space-xl: 1.5rem;
+    --space-xxl: 2rem;
+  }
+}

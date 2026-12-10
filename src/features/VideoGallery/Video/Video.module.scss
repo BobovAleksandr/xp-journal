@@ -2,6 +2,7 @@
 
 .video_container {
   position: relative;
+  max-width: 100%;
   border-radius: var(--border-radius-s);
   overflow: hidden;
 }
@@ -17,5 +18,10 @@
 }
 
 .video {
-   @include loading-skeleton;
+  display: block;
+  max-width: 100%;
+  height: auto;
+  // Ширина и высота в разметке задают пропорции, а размер подстраивается под экран
+  aspect-ratio: 16 / 9;
+  @include loading-skeleton;
 }

@@ -96,3 +96,15 @@
     transform: rotate(360deg);
   }
 }
+
+// Кнопка с иконкой на телефоне сжимается до квадрата: подпись скрыта визуально
+@include mobile {
+  .collapsible {
+    padding-inline: 0;
+    min-width: var(--control-height);
+
+    .label {
+      @include visually-hidden;
+    }
+  }
+}

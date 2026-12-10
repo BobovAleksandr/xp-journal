@@ -1,3 +1,5 @@
+@use '@/app/styles/mixins' as *;
+
 .game_controls {
   display: flex;
   flex-direction: column;
@@ -27,4 +29,31 @@
   flex-direction: row;
   align-items: center;
   gap: var(--space-l);
+}
+
+// Телефон: оценка и кнопки на всю ширину, действия переносятся на вторую строку
+@include mobile {
+  .game_controls {
+    gap: var(--space-m);
+    padding-block-start: var(--space-l);
+  }
+
+  .game_controls_main {
+    gap: var(--space-m);
+  }
+
+  .game_controls_left {
+    width: 100%;
+    gap: var(--space-m);
+  }
+
+  .game_controls_actions {
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+
+    // Кнопка коллекции — на всю строку, статус, платина и заметка под ней
+    > :first-child {
+      flex: 1 1 100%;
+    }
+  }
 }

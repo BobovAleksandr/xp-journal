@@ -1,3 +1,5 @@
+@use '@/app/styles/mixins' as *;
+
 .game_fact {
   display: flex;
   flex-direction: row;
@@ -26,4 +28,22 @@
   flex: 1;
   min-width: 0;
   line-height: var(--line-height-m);
+}
+
+
+// Телефон: подпись над значением, чтобы значению хватало ширины
+@include mobile {
+  .game_fact {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .game_fact__chips {
+    align-items: stretch;
+  }
+
+  .game_fact__title {
+    min-width: 0;
+    font-size: var(--font-size-s);
+  }
 }

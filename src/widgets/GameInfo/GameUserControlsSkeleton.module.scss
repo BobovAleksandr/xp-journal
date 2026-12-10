@@ -47,3 +47,14 @@
 .select {
   width: 9.875rem;
 }
+
+
+@include mobile {
+  .segment {
+    height: 2rem;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

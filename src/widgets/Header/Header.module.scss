@@ -1,3 +1,5 @@
+@use '@/app/styles/mixins' as *;
+
 .header {
   position: relative;
   z-index: 2;
@@ -5,10 +7,9 @@
   padding-block: var(--space-l);
 }
 
+// Десктоп: логотип слева, поиск и действия справа
 .hedaer_wrapper {
-  margin-inline: auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: var(--space-l);
   max-width: var(--global-max-width);
@@ -16,8 +17,48 @@
   padding-inline: var(--page-inline-padding);
 }
 
-.filters {
+.search {
+  margin-inline-start: auto;
+}
+
+.actions {
   display: flex;
   align-items: center;
   gap: var(--space-l);
+}
+
+// Телефон: в первой строке логотип и иконки действий, во второй поиск на всю ширину
+@include mobile {
+  .header {
+    padding-block: var(--space-m);
+  }
+
+  .hedaer_wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "logo actions"
+      "search search";
+    gap: var(--space-m);
+  }
+
+  .hedaer_wrapper > a {
+    grid-area: logo;
+    min-width: 0;
+  }
+
+  .search {
+    grid-area: search;
+    margin-inline-start: 0;
+
+    // Корень выпадающего списка поиска не ограничен шириной поля
+    > div {
+      max-width: none;
+    }
+  }
+
+  .actions {
+    grid-area: actions;
+    gap: var(--space-s);
+  }
 }

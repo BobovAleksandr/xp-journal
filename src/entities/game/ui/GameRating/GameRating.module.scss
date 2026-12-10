@@ -16,6 +16,7 @@
 
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
   gap: var(--space-m);
@@ -142,4 +143,21 @@
 .disabled {
   visibility: hidden;
   pointer-events: none;
+}
+
+
+// Телефон: блоки оценки выше, чтобы попадать пальцем; подпись-число над ними не обрезается краем экрана
+@include mobile {
+  .group {
+    gap: var(--space-xs);
+  }
+
+  .segment {
+    height: 2rem;
+  }
+
+  .tooltip {
+    min-width: 1.75rem;
+    padding-inline: var(--space-xs);
+  }
 }

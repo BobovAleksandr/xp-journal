@@ -79,3 +79,20 @@
     opacity: 1;
   }
 }
+
+
+// Телефон: карточка занимает ячейку сетки, обложка тянется по ширине
+@include mobile {
+  .card {
+    max-width: none;
+    max-height: none;
+    margin-block-end: 0;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 220 / 300;
+    }
+  }
+}

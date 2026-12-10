@@ -1,3 +1,5 @@
+@use '@/app/styles/mixins' as *;
+
 .notice {
   display: flex;
   gap: calc(var(--space-xl) * 1.5);
@@ -11,9 +13,15 @@
   box-shadow: 0 8px 32px rgb(0 0 0 / 50%);
   user-select: text;
 
-  @media (max-width: 600px) {
+  @include mobile {
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    padding: 0;
+    gap: var(--space-m);
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
     text-align: center;
   }
 }
@@ -23,6 +31,10 @@
   width: 17rem;
   height: auto;
   border-radius: var(--border-radius-s);
+
+  @include mobile {
+    width: 7.5rem;
+  }
 }
 
 .content {
@@ -53,7 +65,7 @@
   gap: var(--space-xs);
   margin-inline: calc(-1 * var(--space-s));
 
-  @media (max-width: 600px) {
+  @include mobile {
     justify-content: center;
   }
 }
@@ -63,4 +75,13 @@
   flex-wrap: wrap;
   gap: var(--space-m);
   margin-block-start: var(--space-m);
+
+  @include mobile {
+    flex-direction: column;
+    margin-block-start: var(--space-s);
+
+    > * {
+      width: 100%;
+    }
+  }
 }

@@ -1,3 +1,36 @@
+// Брейкпоинты. Минимальная поддерживаемая ширина — 360px.
+// mobile: телефоны и узкие окна (до 767px); xs: узкие телефоны (до 479px); tablet: планшеты и небольшие ноутбуки (до 1279px)
+$bp-xs: 479px;
+$bp-mobile: 767px;
+$bp-tablet: 1279px;
+
+@mixin xs {
+  @media (max-width: #{$bp-xs}) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: #{$bp-mobile}) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: #{$bp-tablet}) {
+    @content;
+  }
+}
+
+// Сетка карточек игр на телефоне: колонки тянутся под ширину экрана (на 360px — две)
+@mixin cards-grid-mobile {
+  @include mobile {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: var(--space-m);
+  }
+}
+
 @mixin transition($property: all, $duration: 0.2s, $tFunction: ease-in-out) {
   transition: $property $duration $tFunction;
 }

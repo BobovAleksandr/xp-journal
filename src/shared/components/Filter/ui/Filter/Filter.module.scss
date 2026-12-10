@@ -16,3 +16,17 @@
   background-color: var(--color-accent-30);
   pointer-events: none;
 }
+
+.sheet_trigger {
+  display: inline-flex;
+}
+
+// Шторка фильтров растёт под содержимое, но не выше экрана
+.sheet {
+  min-height: 50dvh;
+
+  // Нижний отступ у прокручиваемой части снят: закреплённые кнопки доходят до самого края шторки
+  > :last-child {
+    padding-block-end: 0;
+  }
+}

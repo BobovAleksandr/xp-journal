@@ -51,7 +51,7 @@ const DateField = ({ label, value, onChange, min, max, align = "start" }: DateFi
   };
 
   return (
-    <div ref={rootRef} className={styles.root}>
+    <div ref={rootRef} className={cn(styles.root, isOpen && styles.root_open)}>
       <span className={styles.label}>{label}</span>
       <div className={styles.field}>
         <input

@@ -1,6 +1,8 @@
 :root {
   --page-inline-padding: 20px;
   --page-width: 1440px;
+  // Нижний отступ под «чёлку» и жестовую панель телефонов
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
   --global-max-width: calc(var(--page-width) + calc(var(--page-inline-padding) * 2));
 }
 
@@ -46,8 +48,32 @@ html {
   overflow-y: scroll;
 }
 
+@media (max-width: 767px) {
+  :root {
+    --page-inline-padding: 16px;
+  }
+
+  html {
+    // Не даём странице уезжать под окном-шторкой и не режем жесты браузера
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  // Пока открыта шторка или окно, страница под ними не прокручивается
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  // iOS приближает страницу при фокусе в поле с шрифтом меньше 16px
+  input, textarea, select {
+    font-size: 16px;
+  }
+}
+
 body {
   margin: 0;
+  overflow-wrap: break-word;
   padding: 0;
   color: var(--color-light-25);
   background-color: var(--color-dark-10);
@@ -82,4 +108,8 @@ button {
 
 iframe {
   border: none;
+}
+
+img {
+  max-width: 100%;
 }

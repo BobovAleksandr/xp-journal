@@ -16,7 +16,7 @@ type ReleaseNoticeDialogProps = {
 
 const ReleaseNoticeDialog = ({ game, onClose }: ReleaseNoticeDialogProps) => {
   return (
-    <Dialog isOpen={game !== null} onClose={onClose}>
+    <Dialog sheet isOpen={game !== null} onClose={onClose}>
       {game && (
         <div className={styles.notice} role="alertdialog" aria-label={`${game.name} вышла`}>
           <GameCover cover={game.coverImageId} name={game.name} variant="gamePage" className={styles.cover} />

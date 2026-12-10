@@ -69,3 +69,28 @@
 .empty {
   color: var(--color-gray-60);
 }
+
+
+.gamesList {
+  @include cards-grid-mobile;
+}
+
+
+// Телефон: вкладки прокручиваются от края до края экрана, без полосы прокрутки
+@include mobile {
+  .tabs {
+    margin-inline: calc(-1 * var(--page-inline-padding));
+    padding-inline: var(--page-inline-padding);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .tab {
+    scroll-snap-align: start;
+    min-height: var(--control-height);
+  }
+}

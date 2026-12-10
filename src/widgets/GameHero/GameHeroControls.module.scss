@@ -81,3 +81,15 @@
     color: var(--status-notCompleted);
   }
 }
+
+
+@include mobile {
+  .controls {
+    gap: var(--space-s) var(--space-m);
+  }
+
+  .primary,
+  .in_collection {
+    min-height: var(--control-height);
+  }
+}
