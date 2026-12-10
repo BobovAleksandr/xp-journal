@@ -10,6 +10,7 @@ type ImageSize =
   | '720p'            // 1280x720
   | 'thumb';          // 90x90
 
+// Источник для next/image — 1080p, не original: оригинал бывает 50+ МБ, и тогда оптимизатор не ресайзит его
 export function buildImageUrl(imageId: string, size: ImageSize = 'cover_big'): string {
   return `https://images.igdb.com/igdb/image/upload/t_${size}/${imageId}.jpg`;
 }

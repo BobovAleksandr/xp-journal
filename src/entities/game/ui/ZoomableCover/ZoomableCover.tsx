@@ -45,7 +45,7 @@ const ZoomableCover = ({ cover, name, className }: ZoomableCoverProps) => {
           <Image
             fill
             className={cn(styles.zoomed, isLoaded && styles.zoomed__loaded)}
-            src={buildImageUrl(cover, "original")}
+            src={buildImageUrl(cover, "1080p")}
             alt={name}
             sizes={ZOOMED_SIZES}
             quality={IMAGE_QUALITY}

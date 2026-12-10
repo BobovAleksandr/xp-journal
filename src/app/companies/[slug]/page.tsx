@@ -99,7 +99,7 @@ export default async function CompanyPage({ params, searchParams }: CompanyPageP
                 alt={`Логотип ${company.name}`}
                 width="328"
                 height="328"
-                src={buildImageUrl(company.logo.imageId, "original")}
+                src={buildImageUrl(company.logo.imageId, "1080p")}
                 sizes="(max-width: 767px) 112px, 208px"
                 quality={IMAGE_QUALITY}
               />

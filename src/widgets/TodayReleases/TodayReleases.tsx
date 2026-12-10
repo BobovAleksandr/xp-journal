@@ -29,7 +29,7 @@ const TodayReleases = async () => {
         {hero.screenshot && (
           <Image
             className={styles.background}
-            src={buildImageUrl(hero.screenshot, "original")}
+            src={buildImageUrl(hero.screenshot, "1080p")}
             alt=""
             fill
             sizes="(max-width: 1480px) 100vw, 1440px"

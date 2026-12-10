@@ -56,7 +56,7 @@ const ScreenshotViewer = ({ slug, gameName, screenshots, initialIndex }: Props) 
         <Image
           fill
           className={styles.thumb}
-          src={buildImageUrl(current.imageId, "original")}
+          src={buildImageUrl(current.imageId, "1080p")}
           alt=""
           sizes={SCREENSHOT_THUMB_SIZES}
           quality={IMAGE_QUALITY}
@@ -66,7 +66,7 @@ const ScreenshotViewer = ({ slug, gameName, screenshots, initialIndex }: Props) 
           key={current.id}
           fill
           className={cn(styles.full, isLoaded && styles.full__loaded)}
-          src={buildImageUrl(current.imageId, "original")}
+          src={buildImageUrl(current.imageId, "1080p")}
           alt={`Скриншот ${gameName}, ${index + 1} из ${total}`}
           sizes={VIEWER_SIZES}
           quality={IMAGE_QUALITY}
@@ -85,7 +85,7 @@ const ScreenshotViewer = ({ slug, gameName, screenshots, initialIndex }: Props) 
           <Image
             key={shot.id}
             fill
-            src={buildImageUrl(shot.imageId, "original")}
+            src={buildImageUrl(shot.imageId, "1080p")}
             alt=""
             sizes={VIEWER_SIZES}
             quality={IMAGE_QUALITY}

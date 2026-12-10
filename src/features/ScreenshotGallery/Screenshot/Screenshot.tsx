@@ -23,7 +23,7 @@ const Screenshot = ({ imageId, alt, href, className }: ScreenshotProps) => {
       <Image
         width={464}
         height={261}
-        src={buildImageUrl(imageId, "original")}
+        src={buildImageUrl(imageId, "1080p")}
         alt={alt}
         sizes={SCREENSHOT_THUMB_SIZES}
         quality={IMAGE_QUALITY}
