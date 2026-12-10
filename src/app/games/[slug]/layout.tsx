@@ -1,6 +1,7 @@
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 
-// @modal — слот для лайтбокса скриншотов: поверх страницы игры он открывается по маршруту screenshots/[index]
+// @modal — слот для лайтбокса скриншотов: поверх страницы игры он открывается по маршруту screenshots/[index].
+// Слот под Suspense: сегмент [...catchAll] динамический, и без границы он блокирует переход на страницу игры
 export default function GameLayout({
   children,
   modal,
@@ -11,7 +12,7 @@ export default function GameLayout({
   return (
     <>
       {children}
-      {modal}
+      <Suspense fallback={null}>{modal}</Suspense>
     </>
   );
 }
