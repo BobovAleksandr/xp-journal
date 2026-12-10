@@ -4,8 +4,10 @@ import cn from "classnames";
 import Image from "next/image";
 import { IMAGE_QUALITY } from "@/shared/utils/imageQuality";
 
-// Размеры width/height задают только пропорции, а картинка грузится оригиналом: Next сам режет её
+// Размеры width/height задают только пропорции. Страница игры грузит оригинал: Next сам режет его
 // под нужную ширину (srcset по sizes, с запасом x2 для ретины).
+// Карточки в лентах и сетках берут cover_big_2x (528x704): у части игр оригинал 4400x5900 (52 МБ),
+// Next отдаёт такой файл без сжатия, и страница с лентой виснет на декодировании.
 // sizes повторяют ширину обложки в вёрстке (карточка 220px, на телефоне колонка сетки; страница игры 464/320/288px)
 const COVER_CONFIG = {
   mainPage: {
@@ -38,7 +40,7 @@ const GameCover = ({ name, cover, className, variant, sizes }: GameCoverProps) =
       className={cn(styles.image, className)}
       src={
         cover
-          ? buildImageUrl(cover, "original")
+          ? buildImageUrl(cover, variant === "mainPage" ? "cover_big_2x" : "original")
           : "/images/Image-error-placeholder.jpg"
       }
       width={width}
