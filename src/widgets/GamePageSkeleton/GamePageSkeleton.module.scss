@@ -6,7 +6,7 @@
 }
 
 .cover {
-  flex: 0 1 464px;
+  flex: 0 0 464px;
   width: 464px;
   max-width: 100%;
   aspect-ratio: 464 / 633;
@@ -18,17 +18,47 @@
   width: 100%;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: var(--space-xl);
 }
 
 .facts {
   display: flex;
+  gap: var(--space-xl);
+  justify-content: space-between;
+}
+
+.facts_group,
+.facts_group__second {
+  display: flex;
   flex-direction: column;
-  gap: var(--space-m);
+  gap: var(--space-xl);
+  min-width: 0;
+}
+
+.facts_group {
+  flex: 1;
+}
+
+.facts_group__second {
+  width: 380px;
 }
 
 .fact {
-  width: min(28rem, 100%);
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+}
+
+.fact_label {
+  flex: 0 0 7rem;
+  height: var(--font-size-s);
+  border-radius: var(--border-radius-xs);
+  @include loading-skeleton;
+}
+
+.fact_value {
+  flex: 0 1 11rem;
   height: var(--font-size-m);
   border-radius: var(--border-radius-xs);
   @include loading-skeleton;
@@ -53,7 +83,15 @@
 
 @include tablet {
   .cover {
-    flex-basis: 320px;
+    flex: 0 0 320px;
+  }
+
+  .facts {
+    flex-direction: column;
+  }
+
+  .facts_group__second {
+    width: 100%;
   }
 }
 
@@ -67,5 +105,15 @@
     flex: none;
     width: min(100%, 18rem);
     align-self: center;
+  }
+
+  .facts,
+  .facts_group,
+  .facts_group__second {
+    gap: var(--space-l);
+  }
+
+  .fact_label {
+    flex-basis: 6rem;
   }
 }

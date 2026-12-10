@@ -28,7 +28,7 @@
 
 // Обложка сжимается вместе с экраном: на ноутбуке уступает место фактам, на телефоне встаёт над ними
 .cover {
-  flex: 0 1 464px;
+  flex: 0 0 464px;
   min-width: 0;
   width: 100%;
   height: auto;
@@ -38,7 +38,7 @@
 
 @include tablet {
   .cover {
-    flex-basis: 320px;
+    flex: 0 0 320px;
   }
 }
 

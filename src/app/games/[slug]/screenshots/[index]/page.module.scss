@@ -1,0 +1,9 @@
+.back {
+  display: inline-block;
+  margin-block-start: var(--space-l);
+  color: var(--color-accent-40);
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

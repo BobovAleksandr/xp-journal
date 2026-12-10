@@ -7,6 +7,7 @@ import convertDate from "@/shared/utils/convertDate";
 import countries from "i18n-iso-countries";
 import ru from "i18n-iso-countries/langs/ru.json";
 import Image from "next/image";
+import { IMAGE_QUALITY } from "@/shared/utils/imageQuality";
 import { buildImageUrl } from "@/shared/utils/buildImageUrl";
 import { COMPANY_STATUSES, TCompanySeries } from "@/entities/company/types";
 import Fact from "@/entities/game/ui/Fact/Fact";
@@ -99,6 +100,8 @@ export default async function CompanyPage({ params, searchParams }: CompanyPageP
                 width="328"
                 height="328"
                 src={buildImageUrl(company.logo.imageId, "original")}
+                sizes="(max-width: 767px) 112px, 208px"
+                quality={IMAGE_QUALITY}
               />
             </div>
           )}

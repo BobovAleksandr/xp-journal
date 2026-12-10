@@ -1,9 +1,7 @@
-import PageLoader from "@/shared/components/PageLoader/PageLoader";
+import CompanyPageSkeleton from "@/widgets/CompanyPageSkeleton/CompanyPageSkeleton";
 
 const Loading = () => {
-  return (
-    <PageLoader />
-  );
+  return <CompanyPageSkeleton />;
 };
 
 export default Loading;

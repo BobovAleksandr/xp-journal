@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { IMAGE_QUALITY } from "@/shared/utils/imageQuality";
 import AvatarPlaceholder from "@/shared/assets/avatar-placeholder.svg";
 import styles from "./ProfileMenuHeader.module.scss";
 
@@ -17,6 +18,7 @@ const ProfileMenuHeader = ({ name, userImage }: ProfileMenuHeaderProps) => {
           alt={`Аватар пользователя ${name}`}
           width={40}
           height={40}
+          quality={IMAGE_QUALITY}
           className={styles.avatar}
         />
       ) : (

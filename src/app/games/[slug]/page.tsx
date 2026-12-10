@@ -89,7 +89,7 @@ export default async function GamePage({ params }: GamePageProps) {
       <GameVersions versions={versions} />
 
       {screenshots && screenshots.length > 0 && 
-        <Screenshots screenshots={screenshots} gameName={name}
+        <Screenshots slug={slug} screenshots={screenshots} gameName={name}
       />}
 
       {videos && videos.length > 0 && 

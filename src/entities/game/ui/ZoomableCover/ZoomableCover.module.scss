@@ -1,0 +1,58 @@
+@use '@/app/styles/mixins' as *;
+
+// Кнопка-обёртка занимает место обложки; курсор-лупа подсказывает, что её можно увеличить
+.trigger {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  border-radius: var(--border-radius-s);
+
+  &:focus-visible {
+    outline: 2px solid var(--color-light-25);
+    outline-offset: 2px;
+  }
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+// Рамка 464:633, целиком помещается в экран; пока постер грузится, это скелетон
+.frame {
+  position: relative;
+  width: min(calc(100vw - 1rem), calc((100dvh - 5rem) * 464 / 633));
+  aspect-ratio: 464 / 633;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--border-radius-s);
+  @include loading-skeleton;
+}
+
+// Превью с карточки растянуто на рамку, слегка размыто
+.thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(4px);
+  transform: scale(1.03);
+}
+
+.zoomed {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+
+  &__loaded {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoomed {
+    transition: none;
+  }
+}

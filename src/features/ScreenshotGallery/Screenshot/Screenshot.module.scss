@@ -7,7 +7,9 @@
   border-radius: var(--border-radius-s);
   @include loading-skeleton;
 
-  &:hover {
-    cursor: pointer;
-  }
+}
+.link {
+  display: block;
+  cursor: zoom-in;
+  border-radius: var(--border-radius-s);
 }

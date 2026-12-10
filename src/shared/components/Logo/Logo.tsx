@@ -3,6 +3,7 @@ import styles from "./Logo.module.scss";
 import cn from "classnames";
 import { PUBLIC_ROUTES } from "@/app/constants";
 import Image from "next/image";
+import { IMAGE_QUALITY } from "@/shared/utils/imageQuality";
 import { Span } from "@/shared/components/Typography/Typography";
 
 type LogoProps = {
@@ -18,6 +19,7 @@ const Logo = ({ className }: LogoProps) => {
         src="/images/logo.png"
         width={38}
         height={38}
+        quality={IMAGE_QUALITY}
       />
       <Span className={styles.logo_text}>XP Journal</Span>
     </Link>

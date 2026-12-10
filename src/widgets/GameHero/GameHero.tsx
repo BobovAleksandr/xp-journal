@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import cn from "classnames";
 import styles from "./GameHero.module.scss";
-import GameCover from "@/entities/game/ui/GameCover/GameCover";
+import ZoomableCover from "@/entities/game/ui/ZoomableCover/ZoomableCover";
 import GameHeroControls from "./GameHeroControls";
 import getCurrentSession from "@/features/Auth/getCurrentSession";
 import { getUserGameById } from "@/shared/api/toDb/getUserGameById";
@@ -114,10 +114,9 @@ const GameHero = async ({
   return (
     <section className={cn(styles.hero, className)}>
       <div className={styles.cover_wrap}>
-        <GameCover
+        <ZoomableCover
           cover={cover?.imageId}
           name={name}
-          variant="gamePage"
           className={styles.cover}
         />
       </div>

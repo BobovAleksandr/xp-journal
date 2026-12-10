@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { IMAGE_QUALITY } from "@/shared/utils/imageQuality";
 import Link from "next/link";
 import { PUBLIC_ROUTES } from "@/app/constants";
 import getReleasesToday from "@/shared/api/toIgdb/getReleasesToday";
@@ -28,11 +29,12 @@ const TodayReleases = async () => {
         {hero.screenshot && (
           <Image
             className={styles.background}
-            src={buildImageUrl(hero.screenshot, "screenshot_huge")}
+            src={buildImageUrl(hero.screenshot, "original")}
             alt=""
             fill
             sizes="(max-width: 1480px) 100vw, 1440px"
             priority
+            quality={IMAGE_QUALITY}
           />
         )}
         <div className={styles.shade} />
@@ -43,6 +45,7 @@ const TodayReleases = async () => {
             cover={hero.cover?.imageId}
             name={hero.name}
             variant="mainPage"
+            sizes="(max-width: 767px) 136px, 220px"
           />
 
           <div className={styles.info}>

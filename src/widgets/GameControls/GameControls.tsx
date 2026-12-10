@@ -16,7 +16,6 @@ import GameNote from "@/entities/game/ui/GameNote/GameNote";
 import { updateUserGameNote } from "@/shared/api/toDb/updateUserGameNote";
 import CompletionDate from "@/entities/game/ui/CompletionDate/CompletionDate";
 import { updateUserGameCompletedAt } from "@/shared/api/toDb/updateUserGameCompletedAt";
-import { todayIso } from "@/shared/components/Calendar/dateUtils";
 import GameRating from "@/entities/game/ui/GameRating/GameRating";
 
 type GameControlsProps = {
@@ -103,11 +102,10 @@ const GameControls = ({
     // локальный оптимистичный апдейт
     dispatch(action);
 
-    // День прохождения: сегодняшний при переходе в «Пройдена», пусто при выходе из неё
+    // День прохождения сам не ставится; при смене статуса (в том числе выходе из «Пройдена») он пуст
     const nextStatus = action.payload?.status;
-    const today = todayIso();
     if (action.action === "update" && nextStatus && nextStatus !== prev.status) {
-      setCompletedAt(nextStatus === "completed" ? today : "");
+      setCompletedAt("");
     }
 
     try {
@@ -128,8 +126,7 @@ const GameControls = ({
           String(gameId),
           action.payload?.rating ?? prev.rating,
           action.payload?.status ?? prev.status,
-          action.payload?.platinum ?? prev.platinum,
-          today
+          action.payload?.platinum ?? prev.platinum
         );
         if (isLatest()) {
           const { completedAt: savedCompletedAt, ...gamePart } = updated;

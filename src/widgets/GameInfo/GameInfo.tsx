@@ -1,4 +1,4 @@
-import GameCover from "@/entities/game/ui/GameCover/GameCover";
+import ZoomableCover from "@/entities/game/ui/ZoomableCover/ZoomableCover";
 import styles from "./GameInfo.module.scss";
 import cn from "classnames";
 import GameFacts from "../GameFacts/GameFacts";
@@ -52,7 +52,7 @@ const GameInfo = ({
 }: GameInfoProps) => {
   return (
     <section className={cn(styles.game_content, className)}>
-      <GameCover cover={cover?.imageId} name={name} variant="gamePage" className={styles.cover} />
+      <ZoomableCover cover={cover?.imageId} name={name} className={styles.cover} />
       <div className={styles.game_info}>
         <GameFacts
           releaseDate={releaseDate}

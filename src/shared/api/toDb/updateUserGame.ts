@@ -5,16 +5,14 @@ import { requireUserId } from "@/features/Auth/getUserId";
 import { isRatedStatus, type TUserGameStatusKey } from "@/entities/game/model/filterOptions";
 import getFirstReleaseDate from "@/shared/api/toIgdb/getFirstReleaseDate";
 import { getUtcDayStart } from "@/shared/api/toIgdb/releases";
-import { parseDateOnly, toDateOnly } from "@/shared/utils/dateOnly";
+import { toDateOnly } from "@/shared/utils/dateOnly";
 import { parseGameId, parseRating, parseStatus } from "./validation";
 
 export async function updateUserGame(
   gameId: string,
   rating: number,
   status: TUserGameStatusKey,
-  platinum?: boolean,
-  // Сегодняшний день пользователя YYYY-MM-DD: «сегодня» считается по его часам, а не по серверным
-  today?: string
+  platinum?: boolean
 ) {
   try {
     const userId = await requireUserId();
@@ -40,14 +38,9 @@ export async function updateUserGame(
         releaseDate === null ? false : !releaseDate || releaseDate >= getUtcDayStart();
     }
 
-    // День прохождения: ставим сегодняшний при переходе в «Пройдена», при выходе из неё очищаем,
-    // а пока игра остаётся пройденной (в том числе при смене оценки), не трогаем указанную вручную
-    let completedAt: Date | null | undefined;
-    if (parsedStatus !== "completed") {
-      completedAt = null;
-    } else if (current?.status !== "completed") {
-      completedAt = (today && parseDateOnly(today)) || parseDateOnly(new Date().toISOString().slice(0, 10));
-    }
+    // День прохождения сам не ставится: его указывают вручную. При выходе из «Пройдена» дата очищается,
+    // пока игра остаётся пройденной (в том числе при смене оценки), указанное не трогаем
+    const completedAt = parsedStatus !== "completed" ? null : undefined;
 
     const userGame = await prisma.userGame.update({
       where: {

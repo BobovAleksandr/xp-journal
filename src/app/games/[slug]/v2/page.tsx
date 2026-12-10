@@ -76,7 +76,7 @@ export default async function GamePageV2({ params }: GamePageProps) {
       {expansions && <Expansions expansions={sortedExpansions} />}
 
       {screenshots && screenshots.length > 0 && (
-        <Screenshots screenshots={screenshots} gameName={name} />
+        <Screenshots slug={slug} screenshots={screenshots} gameName={name} />
       )}
 
       {videos && videos.length > 0 && <Videos videos={videos} />}

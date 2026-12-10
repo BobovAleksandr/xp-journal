@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    // Единственное разрешённое качество: Next 16 не отдаёт другие значения (см. IMAGE_QUALITY)
+    qualities: [80],
     remotePatterns: [
       {
         protocol: "https",

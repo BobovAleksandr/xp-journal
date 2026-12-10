@@ -1,7 +1,9 @@
 import PageHeadingSkeleton from "@/shared/components/PageHeadingSkeleton/PageHeadingSkeleton";
+import GameUserControlsSkeleton from "@/widgets/GameInfo/GameUserControlsSkeleton";
 import styles from "./GamePageSkeleton.module.scss";
 
-const FACTS_COUNT = 5;
+// Факты идут двумя колонками, как в GameFacts: слева основное, справа платформы, жанры, время и ссылки
+const FACT_COLUMNS = [3, 4];
 const SUMMARY_LINES = 4;
 
 // Повторяет раскладку страницы игры: заголовок со стрелкой и плашкой, обложка и описание
@@ -14,8 +16,15 @@ const GamePageSkeleton = () => {
         <span className={styles.cover} />
         <div className={styles.info}>
           <div className={styles.facts}>
-            {Array.from({ length: FACTS_COUNT }, (_, i) => (
-              <span key={i} className={styles.fact} />
+            {FACT_COLUMNS.map((count, column) => (
+              <div key={column} className={column ? styles.facts_group__second : styles.facts_group}>
+                {Array.from({ length: count }, (_, i) => (
+                  <div key={i} className={styles.fact}>
+                    <span className={styles.fact_label} />
+                    <span className={styles.fact_value} />
+                  </div>
+                ))}
+              </div>
             ))}
           </div>
           <div className={styles.summary}>
@@ -23,6 +32,7 @@ const GamePageSkeleton = () => {
               <span key={i} className={styles.summary_line} />
             ))}
           </div>
+          <GameUserControlsSkeleton isReleased />
         </div>
       </section>
     </div>

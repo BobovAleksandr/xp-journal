@@ -1,0 +1,81 @@
+@use '@/app/styles/mixins' as *;
+
+// Кадр 16:9: ширина ограничена и экраном, и высотой (чтобы кадр целиком помещался)
+.frame {
+  position: relative;
+  width: min(calc(100vw - 7rem), 1440px, calc((100dvh - 8rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--border-radius-s);
+  background-color: var(--color-dark-50);
+
+  @include mobile {
+    width: calc(100vw - 1rem);
+  }
+}
+
+.thumb,
+.full {
+  object-fit: cover;
+}
+
+// Превью растянуто на весь кадр: размыто, но сразу что-то показывает вместо пустоты
+.thumb {
+  filter: blur(6px);
+  transform: scale(1.04);
+}
+
+.full {
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+
+  &__loaded {
+    opacity: 1;
+  }
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--color-light-25);
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  animation: viewer-spin 0.8s linear infinite;
+}
+
+.counter {
+  position: absolute;
+  inset-block-end: var(--space-s);
+  inset-inline-end: var(--space-s);
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--border-radius-xs);
+  background-color: rgb(0 0 0 / 0.6);
+  color: var(--color-light-100);
+  font-size: var(--font-size-s);
+  font-variant-numeric: tabular-nums;
+}
+
+// Предзагрузка: картинки есть в DOM, но не занимают места
+.preload {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes viewer-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .full {
+    transition: none;
+  }
+}
