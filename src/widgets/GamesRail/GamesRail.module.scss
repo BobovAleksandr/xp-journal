@@ -6,6 +6,10 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   padding-block-end: var(--space-s);
+  // Запас по бокам: при ховере карточка наклоняется (perspective) и становится шире, а у крайней
+  // она упиралась в край ленты и вызывала горизонтальный скролл
+  padding-inline: var(--space-s);
+  margin-inline: calc(-1 * var(--space-s));
 }
 
 .item {
