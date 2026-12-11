@@ -2,8 +2,7 @@ import Link from "next/link";
 import styles from "./Logo.module.scss";
 import cn from "classnames";
 import { PUBLIC_ROUTES } from "@/app/constants";
-import Image from "next/image";
-import { IMAGE_QUALITY } from "@/shared/utils/imageQuality";
+import LogoMark from "@/shared/assets/logo.svg";
 import { Span } from "@/shared/components/Typography/Typography";
 
 type LogoProps = {
@@ -13,14 +12,7 @@ type LogoProps = {
 const Logo = ({ className }: LogoProps) => {
   return (
     <Link href={PUBLIC_ROUTES.HOME} className={cn(styles.logo, className)}>
-      <Image
-        priority
-        alt="Логотип XP Journal"
-        src="/images/logo.png"
-        width={38}
-        height={38}
-        quality={IMAGE_QUALITY}
-      />
+      <LogoMark className={styles.logo_mark} role="img" aria-label="Логотип XP Journal" />
       <Span className={styles.logo_text}>XP Journal</Span>
     </Link>
   );
